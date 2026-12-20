@@ -1,0 +1,7751 @@
+[
+  {
+    "main_section": "1. Ruang Pelayanan Kesehatan Ibu",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 1,
+        "label": "Doppler untuk jantung janin",
+        "key": "peralatan_q1"
+      },
+      {
+        "q_num": 2,
+        "label": "Doppler ultrasonografi/USG Diagnostik/Ultrasound Scanner",
+        "key": "peralatan_q2"
+      },
+      {
+        "q_num": 3,
+        "label": "Gel pelicin/Pelumas untuk pasien/Lubricant gel",
+        "key": "peralatan_q3"
+      },
+      {
+        "q_num": 4,
+        "label": "Tempat tidur periksa/Examination bed",
+        "key": "peralatan_q4"
+      },
+      {
+        "q_num": 5,
+        "label": "Meja instrumen",
+        "key": "peralatan_q5"
+      },
+      {
+        "q_num": 6,
+        "label": "Tabung oksigen 1 meterkubik",
+        "key": "peralatan_q6"
+      },
+      {
+        "q_num": 7,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q7"
+      },
+      {
+        "q_num": 8,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q8"
+      },
+      {
+        "q_num": 9,
+        "label": "Kanula hidung/Kanula oksigen untuk hidung atau nasal/Nasal oxygen cannula",
+        "key": "peralatan_q9"
+      },
+      {
+        "q_num": 10,
+        "label": "Lemari alat",
+        "key": "peralatan_q10"
+      },
+      {
+        "q_num": 11,
+        "label": "Sekat",
+        "key": "peralatan_q11"
+      }
+    ]
+  },
+  {
+    "main_section": "1. Ruang Pelayanan Kesehatan Ibu",
+    "group_name": "B. Set Pemeriksaan Umum (Kesehatan Ibu)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 12,
+        "label": "Tensimeter",
+        "key": "peralatan_q12"
+      },
+      {
+        "q_num": 13,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q13"
+      },
+      {
+        "q_num": 14,
+        "label": "Termometer digital",
+        "key": "peralatan_q14"
+      },
+      {
+        "q_num": 15,
+        "label": "Stetoskop",
+        "key": "peralatan_q15"
+      },
+      {
+        "q_num": 16,
+        "label": "Stetoskop Janin",
+        "key": "peralatan_q16"
+      },
+      {
+        "q_num": 17,
+        "label": "Palu refleks",
+        "key": "peralatan_q17"
+      },
+      {
+        "q_num": 18,
+        "label": "Penahan Lidah",
+        "key": "peralatan_q18"
+      },
+      {
+        "q_num": 19,
+        "label": "Lampu periksa dengan baterai",
+        "key": "peralatan_q19"
+      },
+      {
+        "q_num": 20,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q20"
+      },
+      {
+        "q_num": 21,
+        "label": "Klem kasa (Korentang)",
+        "key": "peralatan_q21"
+      },
+      {
+        "q_num": 22,
+        "label": "Klem kelly",
+        "key": "peralatan_q22"
+      },
+      {
+        "q_num": 23,
+        "label": "Silinder korentang",
+        "key": "peralatan_q23"
+      },
+      {
+        "q_num": 24,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q24"
+      },
+      {
+        "q_num": 25,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q25"
+      },
+      {
+        "q_num": 26,
+        "label": "Kasa",
+        "key": "peralatan_q26"
+      },
+      {
+        "q_num": 27,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q27"
+      },
+      {
+        "q_num": 28,
+        "label": "Masker medis, masker bedah",
+        "key": "peralatan_q28"
+      },
+      {
+        "q_num": 29,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q29"
+      },
+      {
+        "q_num": 30,
+        "label": "Alkohol",
+        "key": "peralatan_q30"
+      },
+      {
+        "q_num": 31,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q31"
+      },
+      {
+        "q_num": 32,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q32"
+      },
+      {
+        "q_num": 33,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q33"
+      },
+      {
+        "q_num": 34,
+        "label": "Baskom",
+        "key": "peralatan_q34"
+      },
+      {
+        "q_num": 35,
+        "label": "Bantal",
+        "key": "peralatan_q35"
+      },
+      {
+        "q_num": 36,
+        "label": "Sarung bantal",
+        "key": "peralatan_q36"
+      },
+      {
+        "q_num": 37,
+        "label": "Selimut",
+        "key": "peralatan_q37"
+      },
+      {
+        "q_num": 38,
+        "label": "Buku Kesehatan Ibu dan Anak (KIA)",
+        "key": "peralatan_q38"
+      },
+      {
+        "q_num": 39,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q39"
+      }
+    ]
+  },
+  {
+    "main_section": "1. Ruang Pelayanan Kesehatan Ibu",
+    "group_name": "C. Set Antropometri Ibu",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 40,
+        "label": "Timbangan badan",
+        "key": "peralatan_q40"
+      },
+      {
+        "q_num": 41,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q41"
+      },
+      {
+        "q_num": 42,
+        "label": "Meteran",
+        "key": "peralatan_q42"
+      },
+      {
+        "q_num": 43,
+        "label": "Pita pengukur LILA",
+        "key": "peralatan_q43"
+      }
+    ]
+  },
+  {
+    "main_section": "2. Ruang Pelayanan Kesehatan Anak dan Remaja",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 44,
+        "label": "Tempat tidur periksa/Examination bed",
+        "key": "peralatan_q44"
+      },
+      {
+        "q_num": 45,
+        "label": "Meja instrumen",
+        "key": "peralatan_q45"
+      },
+      {
+        "q_num": 46,
+        "label": "CO analyzer",
+        "key": "peralatan_q46"
+      },
+      {
+        "q_num": 47,
+        "label": "X-ray viewing box",
+        "key": "peralatan_q47"
+      },
+      {
+        "q_num": 48,
+        "label": "Lemari alat",
+        "key": "peralatan_q48"
+      },
+      {
+        "q_num": 49,
+        "label": "Sekat",
+        "key": "peralatan_q49"
+      }
+    ]
+  },
+  {
+    "main_section": "2. Ruang Pelayanan Kesehatan Anak dan Remaja",
+    "group_name": "B. Set Pemeriksaan Umum (Kesehatan Anak dan Remaja)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 50,
+        "label": "Tensimeter",
+        "key": "peralatan_q50"
+      },
+      {
+        "q_num": 51,
+        "label": "Manset tensimeter bayi / neonatus",
+        "key": "peralatan_q51"
+      },
+      {
+        "q_num": 52,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q52"
+      },
+      {
+        "q_num": 53,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q53"
+      },
+      {
+        "q_num": 54,
+        "label": "Termometer digital",
+        "key": "peralatan_q54"
+      },
+      {
+        "q_num": 55,
+        "label": "Stetoskop neonatus",
+        "key": "peralatan_q55"
+      },
+      {
+        "q_num": 56,
+        "label": "Stetoskop bayi",
+        "key": "peralatan_q56"
+      },
+      {
+        "q_num": 57,
+        "label": "Stetoskop",
+        "key": "peralatan_q57"
+      },
+      {
+        "q_num": 58,
+        "label": "Palu refleks",
+        "key": "peralatan_q58"
+      },
+      {
+        "q_num": 59,
+        "label": "Penahan Lidah",
+        "key": "peralatan_q59"
+      },
+      {
+        "q_num": 60,
+        "label": "Pulse Oxymetri bayi / neonatus",
+        "key": "peralatan_q60"
+      },
+      {
+        "q_num": 61,
+        "label": "Pulse oxymetri dewasa",
+        "key": "peralatan_q61"
+      },
+      {
+        "q_num": 62,
+        "label": "Acute Respiratory Infection (ARI) timer",
+        "key": "peralatan_q62"
+      },
+      {
+        "q_num": 63,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q63"
+      },
+      {
+        "q_num": 64,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q64"
+      },
+      {
+        "q_num": 65,
+        "label": "Kasa",
+        "key": "peralatan_q65"
+      },
+      {
+        "q_num": 66,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q66"
+      },
+      {
+        "q_num": 67,
+        "label": "Alkohol",
+        "key": "peralatan_q67"
+      },
+      {
+        "q_num": 68,
+        "label": "Kapas Alkohol",
+        "key": "peralatan_q68"
+      },
+      {
+        "q_num": 69,
+        "label": "Cairan desinfektan atau povidone iodine",
+        "key": "peralatan_q69"
+      },
+      {
+        "q_num": 70,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q70"
+      },
+      {
+        "q_num": 71,
+        "label": "Masker medis , masker bedah",
+        "key": "peralatan_q71"
+      },
+      {
+        "q_num": 72,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q72"
+      },
+      {
+        "q_num": 73,
+        "label": "Baskom",
+        "key": "peralatan_q73"
+      },
+      {
+        "q_num": 74,
+        "label": "Bantal",
+        "key": "peralatan_q74"
+      },
+      {
+        "q_num": 75,
+        "label": "Sarung bantal",
+        "key": "peralatan_q75"
+      },
+      {
+        "q_num": 76,
+        "label": "Selimut",
+        "key": "peralatan_q76"
+      },
+      {
+        "q_num": 77,
+        "label": "Buku Kesehatan Ibu dan Anak (KIA)",
+        "key": "peralatan_q77"
+      },
+      {
+        "q_num": 78,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q78"
+      }
+    ]
+  },
+  {
+    "main_section": "2. Ruang Pelayanan Kesehatan Anak dan Remaja",
+    "group_name": "C. Set Antropometri Anak dan Remaja",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 79,
+        "label": "Timbangan bayi dan digital",
+        "key": "peralatan_q79"
+      },
+      {
+        "q_num": 80,
+        "label": "Alat ukur panjang badan",
+        "key": "peralatan_q80"
+      },
+      {
+        "q_num": 81,
+        "label": "Timbangan badan",
+        "key": "peralatan_q81"
+      },
+      {
+        "q_num": 82,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q82"
+      },
+      {
+        "q_num": 83,
+        "label": "Meteran",
+        "key": "peralatan_q83"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 84,
+        "label": "Doppler untuk jantung janin",
+        "key": "peralatan_q84"
+      },
+      {
+        "q_num": 85,
+        "label": "Infant T piece resuscitator dengan katup peep",
+        "key": "peralatan_q85"
+      },
+      {
+        "q_num": 86,
+        "label": "Inkubator bayi/Inkubator neonatus/ Neonatal incubator",
+        "key": "peralatan_q86"
+      },
+      {
+        "q_num": 87,
+        "label": "Lampu periksa (Stand lamp)",
+        "key": "peralatan_q87"
+      },
+      {
+        "q_num": 88,
+        "label": "Laringoskop neonatus bilah lurus",
+        "key": "peralatan_q88"
+      },
+      {
+        "q_num": 89,
+        "label": "Meja resusitasi dengan pemanas/Infant radiant warmer",
+        "key": "peralatan_q89"
+      },
+      {
+        "q_num": 90,
+        "label": "Meja instrumen",
+        "key": "peralatan_q90"
+      },
+      {
+        "q_num": 91,
+        "label": "Suction pump portable",
+        "key": "peralatan_q91"
+      },
+      {
+        "q_num": 92,
+        "label": "Pompa infus/Infusion pump",
+        "key": "peralatan_q92"
+      },
+      {
+        "q_num": 93,
+        "label": "Tabung oksigen 6 meterkubik",
+        "key": "peralatan_q93"
+      },
+      {
+        "q_num": 94,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q94"
+      },
+      {
+        "q_num": 95,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q95"
+      },
+      {
+        "q_num": 96,
+        "label": "Kanula hidung/Kanula oksigen untuk hidung atau nasal/Nasal oxygen cannula",
+        "key": "peralatan_q96"
+      },
+      {
+        "q_num": 97,
+        "label": "Masker oksigen/Oxygen mask dan kanula hidung/Kanula oksigen untuk hidung atau nasal/Nasal oxygen cannula",
+        "key": "peralatan_q97"
+      },
+      {
+        "q_num": 98,
+        "label": "Tempat tidur manual untuk persalinan",
+        "key": "peralatan_q98"
+      },
+      {
+        "q_num": 99,
+        "label": "Tiang infus standar/Infusion stand",
+        "key": "peralatan_q99"
+      },
+      {
+        "q_num": 100,
+        "label": "Troli emergency/Emergency trolley",
+        "key": "peralatan_q100"
+      },
+      {
+        "q_num": 101,
+        "label": "Lemari alat",
+        "key": "peralatan_q101"
+      },
+      {
+        "q_num": 102,
+        "label": "Sekat",
+        "key": "peralatan_q102"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "B. Set Persalinan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 103,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q103"
+      },
+      {
+        "q_num": 104,
+        "label": "Gunting benang",
+        "key": "peralatan_q104"
+      },
+      {
+        "q_num": 105,
+        "label": "Gunting episiotomi",
+        "key": "peralatan_q105"
+      },
+      {
+        "q_num": 106,
+        "label": "Gunting pembalut / verban",
+        "key": "peralatan_q106"
+      },
+      {
+        "q_num": 107,
+        "label": "Klem atau pemegang jarum jahit (Mayo hegar, Needle holder matheiu)",
+        "key": "peralatan_q107"
+      },
+      {
+        "q_num": 108,
+        "label": "Klem pean (klem tali pusar)",
+        "key": "peralatan_q108"
+      },
+      {
+        "q_num": 109,
+        "label": "Gunting tali pusat",
+        "key": "peralatan_q109"
+      },
+      {
+        "q_num": 110,
+        "label": "Penjepit tali pusat",
+        "key": "peralatan_q110"
+      },
+      {
+        "q_num": 111,
+        "label": "Klem pemecah selaput ketuban (1/2 kocher )",
+        "key": "peralatan_q111"
+      },
+      {
+        "q_num": 112,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q112"
+      },
+      {
+        "q_num": 113,
+        "label": "Silinder korentang",
+        "key": "peralatan_q113"
+      },
+      {
+        "q_num": 114,
+        "label": "Pinset anatomis panjang",
+        "key": "peralatan_q114"
+      },
+      {
+        "q_num": 115,
+        "label": "Pinset bedah panjang",
+        "key": "peralatan_q115"
+      },
+      {
+        "q_num": 116,
+        "label": "Pinset bedah pendek",
+        "key": "peralatan_q116"
+      },
+      {
+        "q_num": 117,
+        "label": "Pinset alat, bengkok (Remky)",
+        "key": "peralatan_q117"
+      },
+      {
+        "q_num": 118,
+        "label": "Tromol kasa / Linen",
+        "key": "peralatan_q118"
+      },
+      {
+        "q_num": 119,
+        "label": "Kapas / Kapas serap medis",
+        "key": "peralatan_q119"
+      },
+      {
+        "q_num": 120,
+        "label": "Kasa",
+        "key": "peralatan_q120"
+      },
+      {
+        "q_num": 121,
+        "label": "Kasa Hidrofil steril",
+        "key": "peralatan_q121"
+      },
+      {
+        "q_num": 122,
+        "label": "Toples kapas / kasa steril",
+        "key": "peralatan_q122"
+      },
+      {
+        "q_num": 123,
+        "label": "Apron / celemek plastik",
+        "key": "peralatan_q123"
+      },
+      {
+        "q_num": 124,
+        "label": "Mangkok antiseptik",
+        "key": "peralatan_q124"
+      },
+      {
+        "q_num": 125,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q125"
+      },
+      {
+        "q_num": 126,
+        "label": "Benang Silk",
+        "key": "peralatan_q126"
+      },
+      {
+        "q_num": 127,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 lingkaran penampang bulat",
+        "key": "peralatan_q127"
+      },
+      {
+        "q_num": 128,
+        "label": "Jarum jahit meruncing",
+        "key": "peralatan_q128"
+      },
+      {
+        "q_num": 129,
+        "label": "Jarum jahit Tumpul",
+        "key": "peralatan_q129"
+      },
+      {
+        "q_num": 130,
+        "label": "Gel pelicin",
+        "key": "peralatan_q130"
+      },
+      {
+        "q_num": 131,
+        "label": "Kantong urine",
+        "key": "peralatan_q131"
+      },
+      {
+        "q_num": 132,
+        "label": "Bisturi (Mata pisau bedah )",
+        "key": "peralatan_q132"
+      },
+      {
+        "q_num": 133,
+        "label": "Cairan infus",
+        "key": "peralatan_q133"
+      },
+      {
+        "q_num": 134,
+        "label": "Infus set bayi dan anak",
+        "key": "peralatan_q134"
+      },
+      {
+        "q_num": 135,
+        "label": "Infus set dewasa",
+        "key": "peralatan_q135"
+      },
+      {
+        "q_num": 136,
+        "label": "Kateter intravaskuler 14G",
+        "key": "peralatan_q136"
+      },
+      {
+        "q_num": 137,
+        "label": "Kateter intravaskuler 16G",
+        "key": "peralatan_q137"
+      },
+      {
+        "q_num": 138,
+        "label": "Kateter intravaskuler 18G",
+        "key": "peralatan_q138"
+      },
+      {
+        "q_num": 139,
+        "label": "Kateter intravaskuler 20G",
+        "key": "peralatan_q139"
+      },
+      {
+        "q_num": 140,
+        "label": "Kateter intravskuler 22G",
+        "key": "peralatan_q140"
+      },
+      {
+        "q_num": 141,
+        "label": "Kateter intravskuler 24G",
+        "key": "peralatan_q141"
+      },
+      {
+        "q_num": 142,
+        "label": "Kateter intravaskuler 26G",
+        "key": "peralatan_q142"
+      },
+      {
+        "q_num": 143,
+        "label": "Plester dan pad",
+        "key": "peralatan_q143"
+      },
+      {
+        "q_num": 144,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q144"
+      },
+      {
+        "q_num": 145,
+        "label": "Aqua for injection / water for injection",
+        "key": "peralatan_q145"
+      },
+      {
+        "q_num": 146,
+        "label": "Doek (Drape)",
+        "key": "peralatan_q146"
+      },
+      {
+        "q_num": 147,
+        "label": "Doek bolong ( Drape)",
+        "key": "peralatan_q147"
+      },
+      {
+        "q_num": 148,
+        "label": "Emesis basin (Nierbekken, kidney bowl manual surgical instrumen )",
+        "key": "peralatan_q148"
+      },
+      {
+        "q_num": 149,
+        "label": "Kom tertutup tempat plasenta",
+        "key": "peralatan_q149"
+      },
+      {
+        "q_num": 150,
+        "label": "Baskom",
+        "key": "peralatan_q150"
+      },
+      {
+        "q_num": 151,
+        "label": "Apron (Celemek)",
+        "key": "peralatan_q151"
+      },
+      {
+        "q_num": 152,
+        "label": "Gaggle / Medical gagges",
+        "key": "peralatan_q152"
+      },
+      {
+        "q_num": 153,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q153"
+      },
+      {
+        "q_num": 154,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q154"
+      },
+      {
+        "q_num": 155,
+        "label": "Sarung tangan panjang",
+        "key": "peralatan_q155"
+      },
+      {
+        "q_num": 156,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q156"
+      },
+      {
+        "q_num": 157,
+        "label": "Perlak penyerap",
+        "key": "peralatan_q157"
+      },
+      {
+        "q_num": 158,
+        "label": "Pispot",
+        "key": "peralatan_q158"
+      },
+      {
+        "q_num": 159,
+        "label": "Gelang bayi",
+        "key": "peralatan_q159"
+      },
+      {
+        "q_num": 160,
+        "label": "Kain Bedong",
+        "key": "peralatan_q160"
+      },
+      {
+        "q_num": 161,
+        "label": "Baju kanguru / Kain panjang",
+        "key": "peralatan_q161"
+      },
+      {
+        "q_num": 162,
+        "label": "Kimono atau baju berkancing depan",
+        "key": "peralatan_q162"
+      },
+      {
+        "q_num": 163,
+        "label": "Pisau pencukur",
+        "key": "peralatan_q163"
+      },
+      {
+        "q_num": 164,
+        "label": "Pembalut wanita",
+        "key": "peralatan_q164"
+      },
+      {
+        "q_num": 165,
+        "label": "Sepatu boot",
+        "key": "peralatan_q165"
+      },
+      {
+        "q_num": 166,
+        "label": "Obat obatan ( oksitosin, metergin, Ca glukonas, MgSO4, sulfas atrropin)",
+        "key": "peralatan_q166"
+      },
+      {
+        "q_num": 167,
+        "label": "Spuit ukuran 1 ml",
+        "key": "peralatan_q167"
+      },
+      {
+        "q_num": 168,
+        "label": "Spuit ukuran 2,5 - 3 ml",
+        "key": "peralatan_q168"
+      },
+      {
+        "q_num": 169,
+        "label": "Spuit ukuran 5 ml",
+        "key": "peralatan_q169"
+      },
+      {
+        "q_num": 170,
+        "label": "Kotak penyimpanan jarum atau pisau bekas ( safety box)",
+        "key": "peralatan_q170"
+      },
+      {
+        "q_num": 171,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q171"
+      },
+      {
+        "q_num": 172,
+        "label": "Bantal",
+        "key": "peralatan_q172"
+      },
+      {
+        "q_num": 173,
+        "label": "Sarung bantal",
+        "key": "peralatan_q173"
+      },
+      {
+        "q_num": 174,
+        "label": "Alkohol",
+        "key": "peralatan_q174"
+      },
+      {
+        "q_num": 175,
+        "label": "Kapas Alkohol",
+        "key": "peralatan_q175"
+      },
+      {
+        "q_num": 176,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q176"
+      },
+      {
+        "q_num": 177,
+        "label": "Cairan desinfektan atau povidone Iodine",
+        "key": "peralatan_q177"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "C. Set Pemeriksaan di Ruang Persalinan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 178,
+        "label": "Tensimeter",
+        "key": "peralatan_q178"
+      },
+      {
+        "q_num": 179,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q179"
+      },
+      {
+        "q_num": 180,
+        "label": "Termometer digital",
+        "key": "peralatan_q180"
+      },
+      {
+        "q_num": 181,
+        "label": "Stetoskop",
+        "key": "peralatan_q181"
+      },
+      {
+        "q_num": 182,
+        "label": "Stetoskop Neonatus",
+        "key": "peralatan_q182"
+      },
+      {
+        "q_num": 183,
+        "label": "Palu refleks",
+        "key": "peralatan_q183"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "D. Set Antropometri di Ruang Persalinan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 184,
+        "label": "Timbangan bayi digital",
+        "key": "peralatan_q184"
+      },
+      {
+        "q_num": 185,
+        "label": "Alat ukur panjang badan",
+        "key": "peralatan_q185"
+      },
+      {
+        "q_num": 186,
+        "label": "Meteran",
+        "key": "peralatan_q186"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "E. Set Kegawatdaruratan Maternal dan Neonatal",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 187,
+        "label": "Bag valve mask dengan PEEP untuk neonatus (Balon sungkup dengan katup PEEP)",
+        "key": "peralatan_q187"
+      },
+      {
+        "q_num": 188,
+        "label": "Bag valve mask (Tabung sungkup dengan katup untuk resusitasi) untuk dewasa",
+        "key": "peralatan_q188"
+      },
+      {
+        "q_num": 189,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q189"
+      },
+      {
+        "q_num": 190,
+        "label": "Klem atau Pemegang jarum jahit (Mayo Hegar, Needle holder matheiu)",
+        "key": "peralatan_q190"
+      },
+      {
+        "q_num": 191,
+        "label": "Klem atau penjepit porsio, 25 cm ( Schroder)",
+        "key": "peralatan_q191"
+      },
+      {
+        "q_num": 192,
+        "label": "Klem fenster (Klem ovum)",
+        "key": "peralatan_q192"
+      },
+      {
+        "q_num": 193,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q193"
+      },
+      {
+        "q_num": 194,
+        "label": "Klem linen Backhauss",
+        "key": "peralatan_q194"
+      },
+      {
+        "q_num": 195,
+        "label": "Penghisap lendir neonatus",
+        "key": "peralatan_q195"
+      },
+      {
+        "q_num": 196,
+        "label": "Pinset anatomis panjang",
+        "key": "peralatan_q196"
+      },
+      {
+        "q_num": 197,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q197"
+      },
+      {
+        "q_num": 198,
+        "label": "Pinset bedah panjang",
+        "key": "peralatan_q198"
+      },
+      {
+        "q_num": 199,
+        "label": "Pinset bedah pendek",
+        "key": "peralatan_q199"
+      },
+      {
+        "q_num": 200,
+        "label": "Pulse oximetri bayi/neonatus",
+        "key": "peralatan_q200"
+      },
+      {
+        "q_num": 201,
+        "label": "Pulse oximetri dewasa",
+        "key": "peralatan_q201"
+      },
+      {
+        "q_num": 202,
+        "label": "Skalpel handle",
+        "key": "peralatan_q202"
+      },
+      {
+        "q_num": 203,
+        "label": "Stilet untuk pemasangan Endotracheal Tube (ETT)",
+        "key": "peralatan_q203"
+      },
+      {
+        "q_num": 204,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 2.5",
+        "key": "peralatan_q204"
+      },
+      {
+        "q_num": 205,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 3",
+        "key": "peralatan_q205"
+      },
+      {
+        "q_num": 206,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 3.5",
+        "key": "peralatan_q206"
+      },
+      {
+        "q_num": 207,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 4",
+        "key": "peralatan_q207"
+      },
+      {
+        "q_num": 208,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 6",
+        "key": "peralatan_q208"
+      },
+      {
+        "q_num": 209,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 7",
+        "key": "peralatan_q209"
+      },
+      {
+        "q_num": 210,
+        "label": "Endotracheal Tube Tanpa Cuff (ETT) 8",
+        "key": "peralatan_q210"
+      },
+      {
+        "q_num": 211,
+        "label": "Tang tampon",
+        "key": "peralatan_q211"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "F. Set Akses Umbilical Emergency",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 212,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q212"
+      },
+      {
+        "q_num": 213,
+        "label": "Doek bolong (Drape)",
+        "key": "peralatan_q213"
+      },
+      {
+        "q_num": 214,
+        "label": "Gunting benang",
+        "key": "peralatan_q214"
+      },
+      {
+        "q_num": 215,
+        "label": "Gunting lengkung, ujung tajam (Metzenbaum)",
+        "key": "peralatan_q215"
+      },
+      {
+        "q_num": 216,
+        "label": "Klem arteri jaringan bengkok",
+        "key": "peralatan_q216"
+      },
+      {
+        "q_num": 217,
+        "label": "Klem arteri jaringan lurus",
+        "key": "peralatan_q217"
+      },
+      {
+        "q_num": 218,
+        "label": "Klem atau pemegang jarum jahit (Mayo hegar, Needle holder matheiu)",
+        "key": "peralatan_q218"
+      },
+      {
+        "q_num": 219,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q219"
+      },
+      {
+        "q_num": 220,
+        "label": "Meteran",
+        "key": "peralatan_q220"
+      },
+      {
+        "q_num": 221,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q221"
+      },
+      {
+        "q_num": 222,
+        "label": "Pinset bedah pendek",
+        "key": "peralatan_q222"
+      },
+      {
+        "q_num": 223,
+        "label": "Skalpel handle",
+        "key": "peralatan_q223"
+      },
+      {
+        "q_num": 224,
+        "label": "Kateter umbilikal",
+        "key": "peralatan_q224"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Persalinan",
+    "group_name": "G. Set Alat Kontrasepsi Dalam Rahim (AKDR) Pasca Plasenta",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 225,
+        "label": "Bak Instrumen tertutup",
+        "key": "peralatan_q225"
+      },
+      {
+        "q_num": 226,
+        "label": "Gunting bedah jaringan lengkung ujung tajam",
+        "key": "peralatan_q226"
+      },
+      {
+        "q_num": 227,
+        "label": "Gunting bedah jaringan lengkung ujung tumpul",
+        "key": "peralatan_q227"
+      },
+      {
+        "q_num": 228,
+        "label": "Klem long kelly/Klem fenster bengkok panjang (Kelly placenta sponge forceps)",
+        "key": "peralatan_q228"
+      },
+      {
+        "q_num": 229,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q229"
+      },
+      {
+        "q_num": 230,
+        "label": "Sonde uterus sims (Penduga)",
+        "key": "peralatan_q230"
+      },
+      {
+        "q_num": 231,
+        "label": "Spekulum cocor bebek grave (ukuran kecil)",
+        "key": "peralatan_q231"
+      },
+      {
+        "q_num": 232,
+        "label": "Spekulum cocor bebek grave (ukuran sedang)",
+        "key": "peralatan_q232"
+      },
+      {
+        "q_num": 233,
+        "label": "Spekulum cocor bebek grave (ukuran besar)",
+        "key": "peralatan_q233"
+      },
+      {
+        "q_num": 234,
+        "label": "Spekulum sims (ukuran kecil)",
+        "key": "peralatan_q234"
+      },
+      {
+        "q_num": 235,
+        "label": "Spekulum sims (ukuran sedang)",
+        "key": "peralatan_q235"
+      },
+      {
+        "q_num": 236,
+        "label": "Spekulum sims (ukuran besar)",
+        "key": "peralatan_q236"
+      },
+      {
+        "q_num": 237,
+        "label": "Tenakulum schroeder",
+        "key": "peralatan_q237"
+      },
+      {
+        "q_num": 238,
+        "label": "Alat Kontrasepsi Dalam Rahim (AKDR)",
+        "key": "peralatan_q238"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Pasca Persalinan",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 239,
+        "label": "Boks bayi",
+        "key": "peralatan_q239"
+      },
+      {
+        "q_num": 240,
+        "label": "Tempat tidur manual",
+        "key": "peralatan_q240"
+      },
+      {
+        "q_num": 241,
+        "label": "Tiang infus standar/Infusion stand",
+        "key": "peralatan_q241"
+      },
+      {
+        "q_num": 242,
+        "label": "Tabung oksigen 6 meterkubik",
+        "key": "peralatan_q242"
+      },
+      {
+        "q_num": 243,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q243"
+      },
+      {
+        "q_num": 244,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q244"
+      },
+      {
+        "q_num": 245,
+        "label": "Kanula hidung/Kanula oksigen untuk hidung atau nasal/Nasal oxygen cannula",
+        "key": "peralatan_q245"
+      },
+      {
+        "q_num": 246,
+        "label": "Lemari alat",
+        "key": "peralatan_q246"
+      },
+      {
+        "q_num": 247,
+        "label": "Lemari kecil pasien",
+        "key": "peralatan_q247"
+      },
+      {
+        "q_num": 248,
+        "label": "Sekat",
+        "key": "peralatan_q248"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Pasca Persalinan",
+    "group_name": "B. Set Pemeriksaan di Ruang Pasca Persalinan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 249,
+        "label": "Tensimeter",
+        "key": "peralatan_q249"
+      },
+      {
+        "q_num": 250,
+        "label": "Manset tensimeter bayi/neonatus",
+        "key": "peralatan_q250"
+      },
+      {
+        "q_num": 251,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q251"
+      },
+      {
+        "q_num": 252,
+        "label": "Termometer digital",
+        "key": "peralatan_q252"
+      },
+      {
+        "q_num": 253,
+        "label": "Stetoskop",
+        "key": "peralatan_q253"
+      },
+      {
+        "q_num": 254,
+        "label": "Stetoskop neonatus",
+        "key": "peralatan_q254"
+      },
+      {
+        "q_num": 255,
+        "label": "Acute Respiratory Infections (ARI) timer",
+        "key": "peralatan_q255"
+      },
+      {
+        "q_num": 256,
+        "label": "Timbangan bayi digital",
+        "key": "peralatan_q256"
+      },
+      {
+        "q_num": 257,
+        "label": "Alat ukur panjang badan",
+        "key": "peralatan_q257"
+      },
+      {
+        "q_num": 258,
+        "label": "Meteran",
+        "key": "peralatan_q258"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Pasca Persalinan",
+    "group_name": "C. Set Tindakan Pasca Persalinan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 259,
+        "label": "Troli emergency",
+        "key": "peralatan_q259"
+      },
+      {
+        "q_num": 260,
+        "label": "Baju kanguru/kain panjang",
+        "key": "peralatan_q260"
+      },
+      {
+        "q_num": 261,
+        "label": "Kimono atau baju berkancing depan",
+        "key": "peralatan_q261"
+      },
+      {
+        "q_num": 262,
+        "label": "Pembalut wanita",
+        "key": "peralatan_q262"
+      },
+      {
+        "q_num": 263,
+        "label": "Pembalut wanita",
+        "key": "peralatan_q263"
+      },
+      {
+        "q_num": 264,
+        "label": "Baskom Kecil",
+        "key": "peralatan_q264"
+      },
+      {
+        "q_num": 265,
+        "label": "Handuk pembungkus neonatus",
+        "key": "peralatan_q265"
+      },
+      {
+        "q_num": 266,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q266"
+      },
+      {
+        "q_num": 267,
+        "label": "Toples kapas/ kasa steril",
+        "key": "peralatan_q267"
+      },
+      {
+        "q_num": 268,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q268"
+      },
+      {
+        "q_num": 269,
+        "label": "Kasa",
+        "key": "peralatan_q269"
+      },
+      {
+        "q_num": 270,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q270"
+      },
+      {
+        "q_num": 271,
+        "label": "Infus set dewasa",
+        "key": "peralatan_q271"
+      },
+      {
+        "q_num": 272,
+        "label": "Aqua for injection/Water for injection",
+        "key": "peralatan_q272"
+      },
+      {
+        "q_num": 273,
+        "label": "Kateter intravaskuler 16G",
+        "key": "peralatan_q273"
+      },
+      {
+        "q_num": 274,
+        "label": "Kateter intravaskuler 18G",
+        "key": "peralatan_q274"
+      },
+      {
+        "q_num": 275,
+        "label": "Kateter intravaskuler 20G",
+        "key": "peralatan_q275"
+      },
+      {
+        "q_num": 276,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q276"
+      },
+      {
+        "q_num": 277,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q277"
+      },
+      {
+        "q_num": 278,
+        "label": "Kotak penyimpanan jarum atau pisau bekas (Safety box)",
+        "key": "peralatan_q278"
+      },
+      {
+        "q_num": 279,
+        "label": "Pispot",
+        "key": "peralatan_q279"
+      },
+      {
+        "q_num": 280,
+        "label": "Kateter urine",
+        "key": "peralatan_q280"
+      },
+      {
+        "q_num": 281,
+        "label": "Kantong urine",
+        "key": "peralatan_q281"
+      },
+      {
+        "q_num": 282,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q282"
+      },
+      {
+        "q_num": 283,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q283"
+      },
+      {
+        "q_num": 284,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q284"
+      },
+      {
+        "q_num": 285,
+        "label": "Spuit ukuran 1 ml",
+        "key": "peralatan_q285"
+      },
+      {
+        "q_num": 286,
+        "label": "Spuit ukuran 10 ml",
+        "key": "peralatan_q286"
+      },
+      {
+        "q_num": 287,
+        "label": "Spuit ukuran 2,5 - 3 ml",
+        "key": "peralatan_q287"
+      },
+      {
+        "q_num": 288,
+        "label": "Spuit ukuran 20 ml",
+        "key": "peralatan_q288"
+      },
+      {
+        "q_num": 289,
+        "label": "Spuit ukuran 5 ml",
+        "key": "peralatan_q289"
+      },
+      {
+        "q_num": 290,
+        "label": "Obat-obatan ( Vit.K, B12, vaksin Hb0)",
+        "key": "peralatan_q290"
+      },
+      {
+        "q_num": 291,
+        "label": "Alkohol",
+        "key": "peralatan_q291"
+      },
+      {
+        "q_num": 292,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q292"
+      },
+      {
+        "q_num": 293,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q293"
+      },
+      {
+        "q_num": 294,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q294"
+      },
+      {
+        "q_num": 295,
+        "label": "Bantal",
+        "key": "peralatan_q295"
+      },
+      {
+        "q_num": 296,
+        "label": "Sarung bantal",
+        "key": "peralatan_q296"
+      },
+      {
+        "q_num": 297,
+        "label": "Selimut bayi dan dewasa",
+        "key": "peralatan_q297"
+      },
+      {
+        "q_num": 298,
+        "label": "Seprei",
+        "key": "peralatan_q298"
+      },
+      {
+        "q_num": 299,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q299"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Klaster Pelayanan Kesehatan Dewasa dan Lanjut Usia",
+    "group_name": "A. Set Skrining Dewasa dan Lanjut Usia",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 300,
+        "label": "Tensimeter",
+        "key": "peralatan_q300"
+      },
+      {
+        "q_num": 301,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q301"
+      },
+      {
+        "q_num": 302,
+        "label": "Termometer digital",
+        "key": "peralatan_q302"
+      },
+      {
+        "q_num": 303,
+        "label": "Timbangan badan",
+        "key": "peralatan_q303"
+      },
+      {
+        "q_num": 304,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q304"
+      },
+      {
+        "q_num": 305,
+        "label": "Meteran",
+        "key": "peralatan_q305"
+      },
+      {
+        "q_num": 306,
+        "label": "Buku saku monitoring FR PTM",
+        "key": "peralatan_q306"
+      },
+      {
+        "q_num": 307,
+        "label": "Form skrining layak hamil bagi PUS perempuan",
+        "key": "peralatan_q307"
+      },
+      {
+        "q_num": 308,
+        "label": "Form skrining TBC",
+        "key": "peralatan_q308"
+      },
+      {
+        "q_num": 309,
+        "label": "Instrumen P3G: Abbreviated Mental Test (AMT)",
+        "key": "peralatan_q309"
+      },
+      {
+        "q_num": 310,
+        "label": "Instrumen P3G: Instrumen Activity of Daily Living (ADL)",
+        "key": "peralatan_q310"
+      },
+      {
+        "q_num": 311,
+        "label": "Instrumen P3G: Instrumen Frail/Rapuh",
+        "key": "peralatan_q311"
+      },
+      {
+        "q_num": 312,
+        "label": "Instrumen P3G: Instrumen Geriatri Depression Scale (GDS)",
+        "key": "peralatan_q312"
+      },
+      {
+        "q_num": 313,
+        "label": "Instrumen P3G: Instrumen Mini Nutritional Assessment (MNA)",
+        "key": "peralatan_q313"
+      },
+      {
+        "q_num": 314,
+        "label": "Instrumen SRQ-20",
+        "key": "peralatan_q314"
+      },
+      {
+        "q_num": 315,
+        "label": "Kartu baca untuk presbiopi",
+        "key": "peralatan_q315"
+      },
+      {
+        "q_num": 316,
+        "label": "Kartu dan form deteksi dini kanker payudara, kanker paru, kanker leher rahimr",
+        "key": "peralatan_q316"
+      },
+      {
+        "q_num": 317,
+        "label": "Kuesioner PUMA",
+        "key": "peralatan_q317"
+      },
+      {
+        "q_num": 318,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q318"
+      },
+      {
+        "q_num": 319,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q319"
+      },
+      {
+        "q_num": 320,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q320"
+      },
+      {
+        "q_num": 321,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q321"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Klaster Pelayanan Kesehatan Dewasa dan Lanjut Usia",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 322,
+        "label": "Alat dermoscopy",
+        "key": "peralatan_q322"
+      },
+      {
+        "q_num": 323,
+        "label": "CO analyzer",
+        "key": "peralatan_q323"
+      },
+      {
+        "q_num": 324,
+        "label": "Spirometer",
+        "key": "peralatan_q324"
+      },
+      {
+        "q_num": 325,
+        "label": "Tempat tidur periksa/ Examination bed",
+        "key": "peralatan_q325"
+      },
+      {
+        "q_num": 326,
+        "label": "X-ray viewing box",
+        "key": "peralatan_q326"
+      },
+      {
+        "q_num": 327,
+        "label": "Meja instrumen",
+        "key": "peralatan_q327"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Klaster Pelayanan Kesehatan Dewasa dan Lanjut Usia",
+    "group_name": "B. Set Pemeriksaan Umum di Ruang Pelayanan Dewasa dan Lanjut Usia",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 328,
+        "label": "Stetoskop",
+        "key": "peralatan_q328"
+      },
+      {
+        "q_num": 329,
+        "label": "Pulse oximetri dewasa",
+        "key": "peralatan_q329"
+      },
+      {
+        "q_num": 330,
+        "label": "Palu reflex",
+        "key": "peralatan_q330"
+      },
+      {
+        "q_num": 331,
+        "label": "Penahan lidah",
+        "key": "peralatan_q331"
+      },
+      {
+        "q_num": 332,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q332"
+      },
+      {
+        "q_num": 333,
+        "label": "Emesis basin (Nierbekken, Kidney Bowl Manual Surgical Instrument)",
+        "key": "peralatan_q333"
+      },
+      {
+        "q_num": 334,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q334"
+      },
+      {
+        "q_num": 335,
+        "label": "Klem kasa (korentang) bengkok",
+        "key": "peralatan_q335"
+      },
+      {
+        "q_num": 336,
+        "label": "Silinder korentang",
+        "key": "peralatan_q336"
+      },
+      {
+        "q_num": 337,
+        "label": "Spekulum anus",
+        "key": "peralatan_q337"
+      },
+      {
+        "q_num": 338,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q338"
+      },
+      {
+        "q_num": 339,
+        "label": "Toples kapas/kasa steril",
+        "key": "peralatan_q339"
+      },
+      {
+        "q_num": 340,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q340"
+      },
+      {
+        "q_num": 341,
+        "label": "Kasa",
+        "key": "peralatan_q341"
+      },
+      {
+        "q_num": 342,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q342"
+      },
+      {
+        "q_num": 343,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q343"
+      },
+      {
+        "q_num": 344,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q344"
+      },
+      {
+        "q_num": 345,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q345"
+      },
+      {
+        "q_num": 346,
+        "label": "Baskom",
+        "key": "peralatan_q346"
+      },
+      {
+        "q_num": 347,
+        "label": "Alkohol",
+        "key": "peralatan_q347"
+      },
+      {
+        "q_num": 348,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q348"
+      },
+      {
+        "q_num": 349,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q349"
+      },
+      {
+        "q_num": 350,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q350"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Infeksius",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 351,
+        "label": "Tempat tidur periksa/ examination bed",
+        "key": "peralatan_q351"
+      },
+      {
+        "q_num": 352,
+        "label": "Meja Instrumen",
+        "key": "peralatan_q352"
+      },
+      {
+        "q_num": 353,
+        "label": "Tabung oksigen 1 meterkubik",
+        "key": "peralatan_q353"
+      },
+      {
+        "q_num": 354,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q354"
+      },
+      {
+        "q_num": 355,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q355"
+      },
+      {
+        "q_num": 356,
+        "label": "Lemari alat",
+        "key": "peralatan_q356"
+      },
+      {
+        "q_num": 357,
+        "label": "Sekat",
+        "key": "peralatan_q357"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Infeksius",
+    "group_name": "B. Set Antropometri",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 358,
+        "label": "Timbangan badan",
+        "key": "peralatan_q358"
+      },
+      {
+        "q_num": 359,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q359"
+      },
+      {
+        "q_num": 360,
+        "label": "Meteran",
+        "key": "peralatan_q360"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Infeksius",
+    "group_name": "C. Set Pemeriksaan Umum Ruang Infeksius",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 361,
+        "label": "Tensimeter",
+        "key": "peralatan_q361"
+      },
+      {
+        "q_num": 362,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q362"
+      },
+      {
+        "q_num": 363,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q363"
+      },
+      {
+        "q_num": 364,
+        "label": "Termometer digital",
+        "key": "peralatan_q364"
+      },
+      {
+        "q_num": 365,
+        "label": "Stetoskop",
+        "key": "peralatan_q365"
+      },
+      {
+        "q_num": 366,
+        "label": "Stetoskop bayi",
+        "key": "peralatan_q366"
+      },
+      {
+        "q_num": 367,
+        "label": "Pulse oximetri bayi / neonatus",
+        "key": "peralatan_q367"
+      },
+      {
+        "q_num": 368,
+        "label": "Pulse oximetri dewasa",
+        "key": "peralatan_q368"
+      },
+      {
+        "q_num": 369,
+        "label": "Palu reflex",
+        "key": "peralatan_q369"
+      },
+      {
+        "q_num": 370,
+        "label": "Penahan lidah",
+        "key": "peralatan_q370"
+      },
+      {
+        "q_num": 371,
+        "label": "Acute Respiratory Infections (ARI) timer",
+        "key": "peralatan_q371"
+      },
+      {
+        "q_num": 372,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q372"
+      },
+      {
+        "q_num": 373,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q373"
+      },
+      {
+        "q_num": 374,
+        "label": "Silinder korentang",
+        "key": "peralatan_q374"
+      },
+      {
+        "q_num": 375,
+        "label": "Handle kaca laring",
+        "key": "peralatan_q375"
+      },
+      {
+        "q_num": 376,
+        "label": "Kaca laring",
+        "key": "peralatan_q376"
+      },
+      {
+        "q_num": 377,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q377"
+      },
+      {
+        "q_num": 378,
+        "label": "Kasa",
+        "key": "peralatan_q378"
+      },
+      {
+        "q_num": 379,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q379"
+      },
+      {
+        "q_num": 380,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q380"
+      },
+      {
+        "q_num": 381,
+        "label": "Apron (Celemek)",
+        "key": "peralatan_q381"
+      },
+      {
+        "q_num": 382,
+        "label": "Goggle/Medical goggles",
+        "key": "peralatan_q382"
+      },
+      {
+        "q_num": 383,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q383"
+      },
+      {
+        "q_num": 384,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q384"
+      },
+      {
+        "q_num": 385,
+        "label": "Bantal",
+        "key": "peralatan_q385"
+      },
+      {
+        "q_num": 386,
+        "label": "Sarung bantal",
+        "key": "peralatan_q386"
+      },
+      {
+        "q_num": 387,
+        "label": "Baskom",
+        "key": "peralatan_q387"
+      },
+      {
+        "q_num": 388,
+        "label": "Alkohol",
+        "key": "peralatan_q388"
+      },
+      {
+        "q_num": 389,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q389"
+      },
+      {
+        "q_num": 390,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q390"
+      },
+      {
+        "q_num": 391,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q391"
+      },
+      {
+        "q_num": 392,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q392"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 393,
+        "label": "Bor Intan/Instrumen bor gigi intan/Diamond bur assorted",
+        "key": "peralatan_q393"
+      },
+      {
+        "q_num": 394,
+        "label": "2 Dental hand piece",
+        "key": "peralatan_q394"
+      },
+      {
+        "q_num": 395,
+        "label": "3 Kursi gigi",
+        "key": "peralatan_q395"
+      },
+      {
+        "q_num": 396,
+        "label": "4 Skeler ultrasonik/ Ultrasound scaller",
+        "key": "peralatan_q396"
+      },
+      {
+        "q_num": 397,
+        "label": "5 Meja instrumen",
+        "key": "peralatan_q397"
+      },
+      {
+        "q_num": 398,
+        "label": "Lemari alat",
+        "key": "peralatan_q398"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "B. Set Pemeriksaan Gigi 1 (Atraumatic Restorative Treatment/ART)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 399,
+        "label": "Batu Asah",
+        "key": "peralatan_q399"
+      },
+      {
+        "q_num": 400,
+        "label": "Double ended applier and carver",
+        "key": "peralatan_q400"
+      },
+      {
+        "q_num": 401,
+        "label": "Ekskavator berbentuk sendok ukuran kecil",
+        "key": "peralatan_q401"
+      },
+      {
+        "q_num": 402,
+        "label": "Ekskavator berbentuk sendok ukuran sedang",
+        "key": "peralatan_q402"
+      },
+      {
+        "q_num": 403,
+        "label": "Ekskavator berbentuk sendok ukuran besar",
+        "key": "peralatan_q403"
+      },
+      {
+        "q_num": 404,
+        "label": "Enamel acces cutter",
+        "key": "peralatan_q404"
+      },
+      {
+        "q_num": 405,
+        "label": "Hatchet",
+        "key": "peralatan_q405"
+      },
+      {
+        "q_num": 406,
+        "label": "Spatula Plastik",
+        "key": "peralatan_q406"
+      },
+      {
+        "q_num": 407,
+        "label": "Toples kapas/kasa steril",
+        "key": "peralatan_q407"
+      },
+      {
+        "q_num": 408,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q408"
+      },
+      {
+        "q_num": 409,
+        "label": "Kasa",
+        "key": "peralatan_q409"
+      },
+      {
+        "q_num": 410,
+        "label": "Hazmat",
+        "key": "peralatan_q410"
+      },
+      {
+        "q_num": 411,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q411"
+      },
+      {
+        "q_num": 412,
+        "label": "Alkohol",
+        "key": "peralatan_q412"
+      },
+      {
+        "q_num": 413,
+        "label": "Tempat alkohol",
+        "key": "peralatan_q413"
+      },
+      {
+        "q_num": 414,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q414"
+      },
+      {
+        "q_num": 415,
+        "label": "Sabun tangan atau antiseptic",
+        "key": "peralatan_q415"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "C. Set Pemeriksaan Gigi 2",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 416,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q416"
+      },
+      {
+        "q_num": 417,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q417"
+      },
+      {
+        "q_num": 418,
+        "label": "Kaca mulut datar tanpa tangkai",
+        "key": "peralatan_q418"
+      },
+      {
+        "q_num": 419,
+        "label": "Tangkai kaca mulut",
+        "key": "peralatan_q419"
+      },
+      {
+        "q_num": 420,
+        "label": "Penahan lidah",
+        "key": "peralatan_q420"
+      },
+      {
+        "q_num": 421,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q421"
+      },
+      {
+        "q_num": 422,
+        "label": "Silinder korentang",
+        "key": "peralatan_q422"
+      },
+      {
+        "q_num": 423,
+        "label": "Pinset gigi",
+        "key": "peralatan_q423"
+      },
+      {
+        "q_num": 424,
+        "label": "Sonde bengkok/lengkung",
+        "key": "peralatan_q424"
+      },
+      {
+        "q_num": 425,
+        "label": "Sonde lurus",
+        "key": "peralatan_q425"
+      },
+      {
+        "q_num": 426,
+        "label": "Anestesi lokal",
+        "key": "peralatan_q426"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "D. Set Perawatan Gigi",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 427,
+        "label": "Bein lurus kecil",
+        "key": "peralatan_q427"
+      },
+      {
+        "q_num": 428,
+        "label": "Bein lurus besar",
+        "key": "peralatan_q428"
+      },
+      {
+        "q_num": 429,
+        "label": "Cartridge syringe",
+        "key": "peralatan_q429"
+      },
+      {
+        "q_num": 430,
+        "label": "Jarum K-file (15-40)",
+        "key": "peralatan_q430"
+      },
+      {
+        "q_num": 431,
+        "label": "Jarum K-File (45-80)",
+        "key": "peralatan_q431"
+      },
+      {
+        "q_num": 432,
+        "label": "Light curing",
+        "key": "peralatan_q432"
+      },
+      {
+        "q_num": 433,
+        "label": "Pemegang matriks",
+        "key": "peralatan_q433"
+      },
+      {
+        "q_num": 434,
+        "label": "Penumpat plastis",
+        "key": "peralatan_q434"
+      },
+      {
+        "q_num": 435,
+        "label": "Penumpat semen berujung dua",
+        "key": "peralatan_q435"
+      },
+      {
+        "q_num": 436,
+        "label": "Lempeng kaca pengaduk semen",
+        "key": "peralatan_q436"
+      },
+      {
+        "q_num": 437,
+        "label": "Mixing pad",
+        "key": "peralatan_q437"
+      },
+      {
+        "q_num": 438,
+        "label": "Semen glass ionomer",
+        "key": "peralatan_q438"
+      },
+      {
+        "q_num": 439,
+        "label": "Periodontal probe",
+        "key": "peralatan_q439"
+      },
+      {
+        "q_num": 440,
+        "label": "Polishing bur",
+        "key": "peralatan_q440"
+      },
+      {
+        "q_num": 441,
+        "label": "Reamer set",
+        "key": "peralatan_q441"
+      },
+      {
+        "q_num": 442,
+        "label": "Skeler standar, bentuk bulan sabit (Tipe sickle)",
+        "key": "peralatan_q442"
+      },
+      {
+        "q_num": 443,
+        "label": "Skeler standar, bentuk cangkul kanan (Tipe chisel/mesial)",
+        "key": "peralatan_q443"
+      },
+      {
+        "q_num": 444,
+        "label": "Skeler standar, bentuk tombak (Tipe hoe)",
+        "key": "peralatan_q444"
+      },
+      {
+        "q_num": 445,
+        "label": "Skeler standar, black kiri dan kanan (Tipe hoe)",
+        "key": "peralatan_q445"
+      },
+      {
+        "q_num": 446,
+        "label": "Spatula pengaduk semen gigi",
+        "key": "peralatan_q446"
+      },
+      {
+        "q_num": 447,
+        "label": "Spatula pengaduk semen Ionomer",
+        "key": "peralatan_q447"
+      },
+      {
+        "q_num": 448,
+        "label": "Goggle/Medical goggles",
+        "key": "peralatan_q448"
+      },
+      {
+        "q_num": 449,
+        "label": "Hazmat",
+        "key": "peralatan_q449"
+      },
+      {
+        "q_num": 450,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q450"
+      },
+      {
+        "q_num": 451,
+        "label": "Anestesi lokal",
+        "key": "peralatan_q451"
+      },
+      {
+        "q_num": 452,
+        "label": "Spuit ukuran 0,5 ml",
+        "key": "peralatan_q452"
+      },
+      {
+        "q_num": 453,
+        "label": "Spuit ukuran (steril) 1 ml",
+        "key": "peralatan_q453"
+      },
+      {
+        "q_num": 454,
+        "label": "Toples kapas/kasa steril",
+        "key": "peralatan_q454"
+      },
+      {
+        "q_num": 455,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q455"
+      },
+      {
+        "q_num": 456,
+        "label": "Kasa",
+        "key": "peralatan_q456"
+      },
+      {
+        "q_num": 457,
+        "label": "Sabun tangan atau antiseptic",
+        "key": "peralatan_q457"
+      },
+      {
+        "q_num": 458,
+        "label": "Alkohol",
+        "key": "peralatan_q458"
+      },
+      {
+        "q_num": 459,
+        "label": "Tempat alkohol",
+        "key": "peralatan_q459"
+      },
+      {
+        "q_num": 460,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q460"
+      },
+      {
+        "q_num": 461,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q461"
+      },
+      {
+        "q_num": 462,
+        "label": "Benang silk",
+        "key": "peralatan_q462"
+      },
+      {
+        "q_num": 463,
+        "label": "Pengungkit akar gigi distal/Cryer distal",
+        "key": "peralatan_q463"
+      },
+      {
+        "q_num": 464,
+        "label": "Pengungkit akar gigi mesial/Cryer mesial",
+        "key": "peralatan_q464"
+      },
+      {
+        "q_num": 465,
+        "label": "Skalpel handle",
+        "key": "peralatan_q465"
+      },
+      {
+        "q_num": 466,
+        "label": "Bisturi (Mata pisau bedah)",
+        "key": "peralatan_q466"
+      },
+      {
+        "q_num": 467,
+        "label": "Klem atau Pemegang jarum jahit (Mayo hegar, Needle holder mathieu)",
+        "key": "peralatan_q467"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "E. Set Tang Gigi Anak",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 468,
+        "label": "Tang gigi anterior rahang bawah anak",
+        "key": "peralatan_q468"
+      },
+      {
+        "q_num": 469,
+        "label": "Tang gigi anterior rahang atas anak",
+        "key": "peralatan_q469"
+      },
+      {
+        "q_num": 470,
+        "label": "Tang gigi molar rahang atas anak",
+        "key": "peralatan_q470"
+      },
+      {
+        "q_num": 471,
+        "label": "Tang gigi molar rahang bawah anak",
+        "key": "peralatan_q471"
+      },
+      {
+        "q_num": 472,
+        "label": "Tang gigi molar susu rahang atas anak",
+        "key": "peralatan_q472"
+      },
+      {
+        "q_num": 473,
+        "label": "Tang sisa akar gigi rahang atas anak",
+        "key": "peralatan_q473"
+      },
+      {
+        "q_num": 474,
+        "label": "Tang sisa akar gigi rahang bawah anak",
+        "key": "peralatan_q474"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Kesehatan Gigi dan Mulut",
+    "group_name": "F. Set Tang Gigi Dewasa",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 475,
+        "label": "Tang gigi anterior dan premolar rahang bawah dewasa",
+        "key": "peralatan_q475"
+      },
+      {
+        "q_num": 476,
+        "label": "Tang gigi anterior rahang atas dewasa",
+        "key": "peralatan_q476"
+      },
+      {
+        "q_num": 477,
+        "label": "Tang gigi molar 3 rahang atas dewasa",
+        "key": "peralatan_q477"
+      },
+      {
+        "q_num": 478,
+        "label": "Tang gigi molar 3 rahang bawah dewasa",
+        "key": "peralatan_q478"
+      },
+      {
+        "q_num": 479,
+        "label": "Tang gigi molar kanan rahang atas dewasa",
+        "key": "peralatan_q479"
+      },
+      {
+        "q_num": 480,
+        "label": "Tang gigi molar kiri rahang atas dewasa",
+        "key": "peralatan_q480"
+      },
+      {
+        "q_num": 481,
+        "label": "Tang gigi molar rahang bawah kanan atau kiri dewasa",
+        "key": "peralatan_q481"
+      },
+      {
+        "q_num": 482,
+        "label": "Tang sisa akar gigi anterior rahang atas",
+        "key": "peralatan_q482"
+      },
+      {
+        "q_num": 483,
+        "label": "Tang sisa akar gigi premolar rahang atas dewasa",
+        "key": "peralatan_q483"
+      },
+      {
+        "q_num": 484,
+        "label": "Tang sisa akar gigi posterior rahang atas dewasa",
+        "key": "peralatan_q484"
+      },
+      {
+        "q_num": 485,
+        "label": "Tang bayonet/Tang pencabut akar gigi atas bentuk bayonet",
+        "key": "peralatan_q485"
+      }
+    ]
+  },
+  {
+    "main_section": "3. Ruang Laboratorium",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 486,
+        "label": "Alat hematologi otomatis penghitung sel/Hematologi Analyzer/Automated cell counter",
+        "key": "peralatan_q486"
+      },
+      {
+        "q_num": 487,
+        "label": "Alat Pemeriksaan HB (Point Of Care Testing, POCT)/Hemoglobin meter analyzer",
+        "key": "peralatan_q487"
+      },
+      {
+        "q_num": 488,
+        "label": "Alat test darah portable (Rapid diagnostic test) untuk gula darah",
+        "key": "peralatan_q488"
+      },
+      {
+        "q_num": 489,
+        "label": "Alat test darah portable (Rapid diagnostic test) untuk asam urat",
+        "key": "peralatan_q489"
+      },
+      {
+        "q_num": 490,
+        "label": "Alat test darah portable (Rapid diagnostic test) untuk kolesterol",
+        "key": "peralatan_q490"
+      },
+      {
+        "q_num": 491,
+        "label": "Alat uji Analisa urin otomatis/Urine analyzer/Automated urinalysis system",
+        "key": "peralatan_q491"
+      },
+      {
+        "q_num": 492,
+        "label": "Alat uji kimia klinik multiparameter/Clinical chemistry analyzer/Multi parameter clinical chemistry test system",
+        "key": "peralatan_q492"
+      },
+      {
+        "q_num": 493,
+        "label": "Lemari pendingin penyimpan reagen (Refrigerator)",
+        "key": "peralatan_q493"
+      },
+      {
+        "q_num": 494,
+        "label": "Mikroskop binokuler",
+        "key": "peralatan_q494"
+      },
+      {
+        "q_num": 495,
+        "label": "Pipet mikro/Micropipette",
+        "key": "peralatan_q495"
+      },
+      {
+        "q_num": 496,
+        "label": "Rotator plate",
+        "key": "peralatan_q496"
+      },
+      {
+        "q_num": 497,
+        "label": "Sentrifus",
+        "key": "peralatan_q497"
+      }
+    ]
+  },
+  {
+    "main_section": "3. Ruang Laboratorium",
+    "group_name": "B. Set Laboratorium",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 498,
+        "label": "Bisturi (Mata pisau bedah )",
+        "key": "peralatan_q498"
+      },
+      {
+        "q_num": 499,
+        "label": "Box specimen - vektor dan reservoir",
+        "key": "peralatan_q499"
+      },
+      {
+        "q_num": 500,
+        "label": "Cool box sample",
+        "key": "peralatan_q500"
+      },
+      {
+        "q_num": 501,
+        "label": "Deck glass",
+        "key": "peralatan_q501"
+      },
+      {
+        "q_num": 502,
+        "label": "Kaca objek",
+        "key": "peralatan_q502"
+      },
+      {
+        "q_num": 503,
+        "label": "Tabung reaksi",
+        "key": "peralatan_q503"
+      },
+      {
+        "q_num": 504,
+        "label": "Dehumidifier",
+        "key": "peralatan_q504"
+      },
+      {
+        "q_num": 505,
+        "label": "Pewarna gram",
+        "key": "peralatan_q505"
+      },
+      {
+        "q_num": 506,
+        "label": "Rak dan bak pewarnaan",
+        "key": "peralatan_q506"
+      },
+      {
+        "q_num": 507,
+        "label": "Kato katz kit",
+        "key": "peralatan_q507"
+      },
+      {
+        "q_num": 508,
+        "label": "Kit golongan darah",
+        "key": "peralatan_q508"
+      },
+      {
+        "q_num": 509,
+        "label": "Kit reagen alat dan bahan kontrol berat jenis",
+        "key": "peralatan_q509"
+      },
+      {
+        "q_num": 510,
+        "label": "Kit reagen alat dan bahan kontrol bilirubin",
+        "key": "peralatan_q510"
+      },
+      {
+        "q_num": 511,
+        "label": "Kit reagen alat dan bahan kontrol eritrosit",
+        "key": "peralatan_q511"
+      },
+      {
+        "q_num": 512,
+        "label": "Kit reagen alat dan bahan kontrol glukosa",
+        "key": "peralatan_q512"
+      },
+      {
+        "q_num": 513,
+        "label": "Kit reagen alat dan bahan kontrol hematokrit",
+        "key": "peralatan_q513"
+      },
+      {
+        "q_num": 514,
+        "label": "Kit reagen alat dan bahan kontrol hemoglobin",
+        "key": "peralatan_q514"
+      },
+      {
+        "q_num": 515,
+        "label": "Kit reagen alat dan bahan kontrol indeks eritrosit (MCV, MCH, CHC)",
+        "key": "peralatan_q515"
+      },
+      {
+        "q_num": 516,
+        "label": "Kit reagen alat dan bahan kontrol keton",
+        "key": "peralatan_q516"
+      },
+      {
+        "q_num": 517,
+        "label": "Kit reagen alat dan bahan kontrol kolesterol total",
+        "key": "peralatan_q517"
+      },
+      {
+        "q_num": 518,
+        "label": "Kit reagen alat dan bahan kontrol kreatinin",
+        "key": "peralatan_q518"
+      },
+      {
+        "q_num": 519,
+        "label": "Kit reagen alat dan bahan kontrol laju endap darah",
+        "key": "peralatan_q519"
+      },
+      {
+        "q_num": 520,
+        "label": "Kit reagen alat dan bahan kontrol leukosit",
+        "key": "peralatan_q520"
+      },
+      {
+        "q_num": 521,
+        "label": "Kit reagen alat dan bahan kontrol nitrit",
+        "key": "peralatan_q521"
+      },
+      {
+        "q_num": 522,
+        "label": "Kit reagen alat dan bahan kontrol pH",
+        "key": "peralatan_q522"
+      },
+      {
+        "q_num": 523,
+        "label": "Kit reagen alat dan bahan kontrol protein",
+        "key": "peralatan_q523"
+      },
+      {
+        "q_num": 524,
+        "label": "Kit reagen alat dan bahan kontrol SGOT",
+        "key": "peralatan_q524"
+      },
+      {
+        "q_num": 525,
+        "label": "Kit reagen alat dan bahan kontrol Trigliserida",
+        "key": "peralatan_q525"
+      },
+      {
+        "q_num": 526,
+        "label": "Kit reagen alat dan bahan kontrol Trombosit",
+        "key": "peralatan_q526"
+      },
+      {
+        "q_num": 527,
+        "label": "Kit reagen alat dan bahan kontrol Ureum / BUN",
+        "key": "peralatan_q527"
+      },
+      {
+        "q_num": 528,
+        "label": "Kit reagen alat dan bahan kontrol Urobilinogen",
+        "key": "peralatan_q528"
+      },
+      {
+        "q_num": 529,
+        "label": "Kit reagen alat dan bahan kontrol VDRL / RPR",
+        "key": "peralatan_q529"
+      },
+      {
+        "q_num": 530,
+        "label": "Kit reagen pemeriksaan darah samar",
+        "key": "peralatan_q530"
+      },
+      {
+        "q_num": 531,
+        "label": "Reagen test HbA1c",
+        "key": "peralatan_q531"
+      },
+      {
+        "q_num": 532,
+        "label": "RDT anti HCV",
+        "key": "peralatan_q532"
+      },
+      {
+        "q_num": 533,
+        "label": "RDT anti HIV",
+        "key": "peralatan_q533"
+      },
+      {
+        "q_num": 534,
+        "label": "RDT anti HIV - Sifilis Combo",
+        "key": "peralatan_q534"
+      },
+      {
+        "q_num": 535,
+        "label": "RDT anti Leptospira IgG IgM",
+        "key": "peralatan_q535"
+      },
+      {
+        "q_num": 536,
+        "label": "RDT Antigen Rotavirus",
+        "key": "peralatan_q536"
+      },
+      {
+        "q_num": 537,
+        "label": "RDT Antigen SARS Cov-2",
+        "key": "peralatan_q537"
+      },
+      {
+        "q_num": 538,
+        "label": "RDT antigen IgG IgM",
+        "key": "peralatan_q538"
+      },
+      {
+        "q_num": 539,
+        "label": "RDT HBsAg",
+        "key": "peralatan_q539"
+      },
+      {
+        "q_num": 540,
+        "label": "RDT Malaria",
+        "key": "peralatan_q540"
+      },
+      {
+        "q_num": 541,
+        "label": "RDT NS1 Dengue",
+        "key": "peralatan_q541"
+      },
+      {
+        "q_num": 542,
+        "label": "RDT Salmonella Typhi IgG - IgM",
+        "key": "peralatan_q542"
+      },
+      {
+        "q_num": 543,
+        "label": "RDT Sifilis",
+        "key": "peralatan_q543"
+      },
+      {
+        "q_num": 544,
+        "label": "Strip test asam urat",
+        "key": "peralatan_q544"
+      },
+      {
+        "q_num": 545,
+        "label": "Strip test glukosa",
+        "key": "peralatan_q545"
+      },
+      {
+        "q_num": 546,
+        "label": "Strip test kolesterol",
+        "key": "peralatan_q546"
+      },
+      {
+        "q_num": 547,
+        "label": "Asam asetat",
+        "key": "peralatan_q547"
+      },
+      {
+        "q_num": 548,
+        "label": "Eosin 2%",
+        "key": "peralatan_q548"
+      },
+      {
+        "q_num": 549,
+        "label": "Buffer pH 7,2",
+        "key": "peralatan_q549"
+      },
+      {
+        "q_num": 550,
+        "label": "Imersi oil",
+        "key": "peralatan_q550"
+      },
+      {
+        "q_num": 551,
+        "label": "GPS",
+        "key": "peralatan_q551"
+      },
+      {
+        "q_num": 552,
+        "label": "KOH 10%",
+        "key": "peralatan_q552"
+      },
+      {
+        "q_num": 553,
+        "label": "Pen Lancet",
+        "key": "peralatan_q553"
+      },
+      {
+        "q_num": 554,
+        "label": "Lugol",
+        "key": "peralatan_q554"
+      },
+      {
+        "q_num": 555,
+        "label": "Methanol",
+        "key": "peralatan_q555"
+      },
+      {
+        "q_num": 556,
+        "label": "NaCl 0,9%",
+        "key": "peralatan_q556"
+      },
+      {
+        "q_num": 557,
+        "label": "Sudan III",
+        "key": "peralatan_q557"
+      },
+      {
+        "q_num": 558,
+        "label": "Tes Celup hCG (tes kehamilan)",
+        "key": "peralatan_q558"
+      },
+      {
+        "q_num": 559,
+        "label": "Urine tube",
+        "key": "peralatan_q559"
+      },
+      {
+        "q_num": 560,
+        "label": "Wright / Giemsa",
+        "key": "peralatan_q560"
+      },
+      {
+        "q_num": 561,
+        "label": "Ziehl Neelsen",
+        "key": "peralatan_q561"
+      }
+    ]
+  },
+  {
+    "main_section": "3. Ruang Laboratorium",
+    "group_name": "C. Sanitarian Kit",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 562,
+        "label": "Anemometer (kecepatan aliran udara )",
+        "key": "peralatan_q562"
+      },
+      {
+        "q_num": 563,
+        "label": "Botol sampel",
+        "key": "peralatan_q563"
+      },
+      {
+        "q_num": 564,
+        "label": "Colony counter",
+        "key": "peralatan_q564"
+      },
+      {
+        "q_num": 565,
+        "label": "Compact dry EC",
+        "key": "peralatan_q565"
+      },
+      {
+        "q_num": 566,
+        "label": "Compact dry EC / TC",
+        "key": "peralatan_q566"
+      },
+      {
+        "q_num": 567,
+        "label": "Membran Filter system",
+        "key": "peralatan_q567"
+      },
+      {
+        "q_num": 568,
+        "label": "Coolbox",
+        "key": "peralatan_q568"
+      },
+      {
+        "q_num": 569,
+        "label": "Corong kaca",
+        "key": "peralatan_q569"
+      },
+      {
+        "q_num": 570,
+        "label": "Fotometer",
+        "key": "peralatan_q570"
+      },
+      {
+        "q_num": 571,
+        "label": "Ice pack gel",
+        "key": "peralatan_q571"
+      },
+      {
+        "q_num": 572,
+        "label": "Inkubator portabel",
+        "key": "peralatan_q572"
+      },
+      {
+        "q_num": 573,
+        "label": "Lampu spirtus",
+        "key": "peralatan_q573"
+      },
+      {
+        "q_num": 574,
+        "label": "Luxmeter ( Pencahayaan )",
+        "key": "peralatan_q574"
+      },
+      {
+        "q_num": 575,
+        "label": "pH meter",
+        "key": "peralatan_q575"
+      },
+      {
+        "q_num": 576,
+        "label": "Pengukuran partikular di udara ( low cost sensor)",
+        "key": "peralatan_q576"
+      },
+      {
+        "q_num": 577,
+        "label": "Pinset dan gunting",
+        "key": "peralatan_q577"
+      },
+      {
+        "q_num": 578,
+        "label": "Rak tabung",
+        "key": "peralatan_q578"
+      },
+      {
+        "q_num": 579,
+        "label": "Sound level meter (kebisingan)",
+        "key": "peralatan_q579"
+      },
+      {
+        "q_num": 580,
+        "label": "tabung erlenmeyer",
+        "key": "peralatan_q580"
+      },
+      {
+        "q_num": 581,
+        "label": "Tabung reaksi",
+        "key": "peralatan_q581"
+      },
+      {
+        "q_num": 582,
+        "label": "TDS meter",
+        "key": "peralatan_q582"
+      },
+      {
+        "q_num": 583,
+        "label": "Thermometer pangan",
+        "key": "peralatan_q583"
+      },
+      {
+        "q_num": 584,
+        "label": "Turbiditymeter",
+        "key": "peralatan_q584"
+      },
+      {
+        "q_num": 585,
+        "label": "Pencacah sampel (blender)",
+        "key": "peralatan_q585"
+      },
+      {
+        "q_num": 586,
+        "label": "Mortar dan pestel",
+        "key": "peralatan_q586"
+      },
+      {
+        "q_num": 587,
+        "label": "Timbangan digital",
+        "key": "peralatan_q587"
+      },
+      {
+        "q_num": 588,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q588"
+      },
+      {
+        "q_num": 589,
+        "label": "Aquadest",
+        "key": "peralatan_q589"
+      },
+      {
+        "q_num": 590,
+        "label": "Baterai fotometer / spektrofotometer",
+        "key": "peralatan_q590"
+      },
+      {
+        "q_num": 591,
+        "label": "Baterai pH-meter",
+        "key": "peralatan_q591"
+      },
+      {
+        "q_num": 592,
+        "label": "baterai TDS- meter",
+        "key": "peralatan_q592"
+      },
+      {
+        "q_num": 593,
+        "label": "Kertas saring berabu",
+        "key": "peralatan_q593"
+      },
+      {
+        "q_num": 594,
+        "label": "Kontainer limbah cair / detergen",
+        "key": "peralatan_q594"
+      },
+      {
+        "q_num": 595,
+        "label": "Larutan standar untuk kompa",
+        "key": "peralatan_q595"
+      },
+      {
+        "q_num": 596,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q596"
+      },
+      {
+        "q_num": 597,
+        "label": "Plastik limbah medis",
+        "key": "peralatan_q597"
+      },
+      {
+        "q_num": 598,
+        "label": "Plastik steril",
+        "key": "peralatan_q598"
+      },
+      {
+        "q_num": 599,
+        "label": "Plastik wadah steril",
+        "key": "peralatan_q599"
+      },
+      {
+        "q_num": 600,
+        "label": "Reagensia kimia air",
+        "key": "peralatan_q600"
+      },
+      {
+        "q_num": 601,
+        "label": "Reagensia kimia pangan",
+        "key": "peralatan_q601"
+      },
+      {
+        "q_num": 602,
+        "label": "Salin steril",
+        "key": "peralatan_q602"
+      },
+      {
+        "q_num": 603,
+        "label": "Sarung tangan",
+        "key": "peralatan_q603"
+      },
+      {
+        "q_num": 604,
+        "label": "Syringe steril",
+        "key": "peralatan_q604"
+      },
+      {
+        "q_num": 605,
+        "label": "Pipet transfer /spuit",
+        "key": "peralatan_q605"
+      },
+      {
+        "q_num": 606,
+        "label": "Tips Mikropipet disposeble",
+        "key": "peralatan_q606"
+      },
+      {
+        "q_num": 607,
+        "label": "Tisu",
+        "key": "peralatan_q607"
+      },
+      {
+        "q_num": 608,
+        "label": "Wadah sampel",
+        "key": "peralatan_q608"
+      },
+      {
+        "q_num": 609,
+        "label": "Wadah steril untuk sampel",
+        "key": "peralatan_q609"
+      }
+    ]
+  },
+  {
+    "main_section": "3. Ruang Laboratorium",
+    "group_name": "D. Entomologi Kit",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 610,
+        "label": "Alat Pengukur suhu min - max",
+        "key": "peralatan_q610"
+      },
+      {
+        "q_num": 611,
+        "label": "Aspirator",
+        "key": "peralatan_q611"
+      },
+      {
+        "q_num": 612,
+        "label": "Botol jentik / vial larva",
+        "key": "peralatan_q612"
+      },
+      {
+        "q_num": 613,
+        "label": "Botol plastik ( penyimpanan spesimen )",
+        "key": "peralatan_q613"
+      },
+      {
+        "q_num": 614,
+        "label": "Cidukan Larva",
+        "key": "peralatan_q614"
+      },
+      {
+        "q_num": 615,
+        "label": "Deck glass",
+        "key": "peralatan_q615"
+      },
+      {
+        "q_num": 616,
+        "label": "Entelan new",
+        "key": "peralatan_q616"
+      },
+      {
+        "q_num": 617,
+        "label": "Gunting",
+        "key": "peralatan_q617"
+      },
+      {
+        "q_num": 618,
+        "label": "Hand counter",
+        "key": "peralatan_q618"
+      },
+      {
+        "q_num": 619,
+        "label": "Handuk cotton",
+        "key": "peralatan_q619"
+      },
+      {
+        "q_num": 620,
+        "label": "Hygrometer (alat pengukur suhu dan kelembaban udara )",
+        "key": "peralatan_q620"
+      },
+      {
+        "q_num": 621,
+        "label": "Jaring serangga",
+        "key": "peralatan_q621"
+      },
+      {
+        "q_num": 622,
+        "label": "Jarum seksi",
+        "key": "peralatan_q622"
+      },
+      {
+        "q_num": 623,
+        "label": "Jarum serangga stainless steel",
+        "key": "peralatan_q623"
+      },
+      {
+        "q_num": 624,
+        "label": "Kain Kasa",
+        "key": "peralatan_q624"
+      },
+      {
+        "q_num": 625,
+        "label": "Kandang nyamuk",
+        "key": "peralatan_q625"
+      },
+      {
+        "q_num": 626,
+        "label": "Kantong plastik sampah",
+        "key": "peralatan_q626"
+      },
+      {
+        "q_num": 627,
+        "label": "Kantong sampah medis",
+        "key": "peralatan_q627"
+      },
+      {
+        "q_num": 628,
+        "label": "Kantong tikus",
+        "key": "peralatan_q628"
+      },
+      {
+        "q_num": 629,
+        "label": "Kapas",
+        "key": "peralatan_q629"
+      },
+      {
+        "q_num": 630,
+        "label": "Karet gelang",
+        "key": "peralatan_q630"
+      },
+      {
+        "q_num": 631,
+        "label": "Kertas label / stiker label",
+        "key": "peralatan_q631"
+      },
+      {
+        "q_num": 632,
+        "label": "Kertas tisu roll",
+        "key": "peralatan_q632"
+      },
+      {
+        "q_num": 633,
+        "label": "Kerrtas tisu motif serat",
+        "key": "peralatan_q633"
+      },
+      {
+        "q_num": 634,
+        "label": "Kobokan plastik",
+        "key": "peralatan_q634"
+      },
+      {
+        "q_num": 635,
+        "label": "Liver powder",
+        "key": "peralatan_q635"
+      },
+      {
+        "q_num": 636,
+        "label": "Mosquito box",
+        "key": "peralatan_q636"
+      },
+      {
+        "q_num": 637,
+        "label": "Naptalen kristal / kamper",
+        "key": "peralatan_q637"
+      },
+      {
+        "q_num": 638,
+        "label": "Nuct vial Elisa",
+        "key": "peralatan_q638"
+      },
+      {
+        "q_num": 639,
+        "label": "Paper cup",
+        "key": "peralatan_q639"
+      },
+      {
+        "q_num": 640,
+        "label": "Perangkap tikus (trap tikus)",
+        "key": "peralatan_q640"
+      },
+      {
+        "q_num": 641,
+        "label": "Perlak /taplak (underpads)",
+        "key": "peralatan_q641"
+      },
+      {
+        "q_num": 642,
+        "label": "Petridish ( cawan )",
+        "key": "peralatan_q642"
+      },
+      {
+        "q_num": 643,
+        "label": "Pinset ujung runcing",
+        "key": "peralatan_q643"
+      },
+      {
+        "q_num": 644,
+        "label": "Pipet Plastik",
+        "key": "peralatan_q644"
+      },
+      {
+        "q_num": 645,
+        "label": "Refractometer",
+        "key": "peralatan_q645"
+      },
+      {
+        "q_num": 646,
+        "label": "sarung tangan medis",
+        "key": "peralatan_q646"
+      },
+      {
+        "q_num": 647,
+        "label": "Senter swat ( led tactical )",
+        "key": "peralatan_q647"
+      },
+      {
+        "q_num": 648,
+        "label": "Silika gel",
+        "key": "peralatan_q648"
+      },
+      {
+        "q_num": 649,
+        "label": "Slide box",
+        "key": "peralatan_q649"
+      },
+      {
+        "q_num": 650,
+        "label": "Slide glass prosted (dapat ditulis)",
+        "key": "peralatan_q650"
+      },
+      {
+        "q_num": 651,
+        "label": "Spidol permanen",
+        "key": "peralatan_q651"
+      },
+      {
+        "q_num": 652,
+        "label": "Termometer untuk air",
+        "key": "peralatan_q652"
+      },
+      {
+        "q_num": 653,
+        "label": "Tray plastik",
+        "key": "peralatan_q653"
+      },
+      {
+        "q_num": 654,
+        "label": "ABT (Animal Bait Trap ) / Kelambu",
+        "key": "peralatan_q654"
+      },
+      {
+        "q_num": 655,
+        "label": "Alkohol",
+        "key": "peralatan_q655"
+      },
+      {
+        "q_num": 656,
+        "label": "Kapas Alkohol",
+        "key": "peralatan_q656"
+      },
+      {
+        "q_num": 657,
+        "label": "Batang Pengaduk",
+        "key": "peralatan_q657"
+      },
+      {
+        "q_num": 658,
+        "label": "Cawan Porselen",
+        "key": "peralatan_q658"
+      },
+      {
+        "q_num": 659,
+        "label": "Corong Kaca",
+        "key": "peralatan_q659"
+      },
+      {
+        "q_num": 660,
+        "label": "Cryotube",
+        "key": "peralatan_q660"
+      },
+      {
+        "q_num": 661,
+        "label": "Erlenmeyer",
+        "key": "peralatan_q661"
+      },
+      {
+        "q_num": 662,
+        "label": "Ethanol Absolut",
+        "key": "peralatan_q662"
+      },
+      {
+        "q_num": 663,
+        "label": "Gelas Ukur",
+        "key": "peralatan_q663"
+      },
+      {
+        "q_num": 664,
+        "label": "Masker medis, masker bedah",
+        "key": "peralatan_q664"
+      },
+      {
+        "q_num": 665,
+        "label": "Masker N95",
+        "key": "peralatan_q665"
+      },
+      {
+        "q_num": 666,
+        "label": "Ovi trap/ lavi trap",
+        "key": "peralatan_q666"
+      },
+      {
+        "q_num": 667,
+        "label": "Alat pengambil sample pinjal",
+        "key": "peralatan_q667"
+      }
+    ]
+  },
+  {
+    "main_section": "4. Ruang Farmasi",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 668,
+        "label": "Lemari pendingin vaksin (Vaccine refrigerator)",
+        "key": "peralatan_q668"
+      },
+      {
+        "q_num": 669,
+        "label": "Voltage stabilizer",
+        "key": "peralatan_q669"
+      },
+      {
+        "q_num": 670,
+        "label": "Meja peracikan",
+        "key": "peralatan_q670"
+      },
+      {
+        "q_num": 671,
+        "label": "Lemari dan rak untuk menyimpan obat",
+        "key": "peralatan_q671"
+      },
+      {
+        "q_num": 672,
+        "label": "Penanda label high alert",
+        "key": "peralatan_q672"
+      },
+      {
+        "q_num": 673,
+        "label": "Penanda label LASA",
+        "key": "peralatan_q673"
+      },
+      {
+        "q_num": 674,
+        "label": "Lemari untuk penyimpanan narkotika",
+        "key": "peralatan_q674"
+      },
+      {
+        "q_num": 675,
+        "label": "Rak tempat pengeringan alat",
+        "key": "peralatan_q675"
+      }
+    ]
+  },
+  {
+    "main_section": "4. Ruang Farmasi",
+    "group_name": "B. Set Farmasi",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 676,
+        "label": "Alat pemantau dan perekam suhu kontinyu 30 hari/Temperature logger",
+        "key": "peralatan_q676"
+      },
+      {
+        "q_num": 677,
+        "label": "Higro termometer",
+        "key": "peralatan_q677"
+      },
+      {
+        "q_num": 678,
+        "label": "Timbangan analitik",
+        "key": "peralatan_q678"
+      },
+      {
+        "q_num": 679,
+        "label": "Mortir",
+        "key": "peralatan_q679"
+      },
+      {
+        "q_num": 680,
+        "label": "Gelas Piala / gelas pengukur",
+        "key": "peralatan_q680"
+      },
+      {
+        "q_num": 681,
+        "label": "Vaccine carrier",
+        "key": "peralatan_q681"
+      },
+      {
+        "q_num": 682,
+        "label": "Cool Pack ( kotak dingin cair )",
+        "key": "peralatan_q682"
+      },
+      {
+        "q_num": 683,
+        "label": "Batang penduduk",
+        "key": "peralatan_q683"
+      },
+      {
+        "q_num": 684,
+        "label": "Corong",
+        "key": "peralatan_q684"
+      },
+      {
+        "q_num": 685,
+        "label": "Shaker",
+        "key": "peralatan_q685"
+      },
+      {
+        "q_num": 686,
+        "label": "Etiket",
+        "key": "peralatan_q686"
+      },
+      {
+        "q_num": 687,
+        "label": "Kertas perkamen",
+        "key": "peralatan_q687"
+      },
+      {
+        "q_num": 688,
+        "label": "Wadah pengemas untuk penyerahan obat",
+        "key": "peralatan_q688"
+      },
+      {
+        "q_num": 689,
+        "label": "Obat obatan dan vitamin",
+        "key": "peralatan_q689"
+      },
+      {
+        "q_num": 690,
+        "label": "Psikotropika dan bahan obat berbahaya lainnya",
+        "key": "peralatan_q690"
+      },
+      {
+        "q_num": 691,
+        "label": "Alat kontrasepsi",
+        "key": "peralatan_q691"
+      },
+      {
+        "q_num": 692,
+        "label": "Vaksin BCG",
+        "key": "peralatan_q692"
+      },
+      {
+        "q_num": 693,
+        "label": "Pelarut vaksin BCG",
+        "key": "peralatan_q693"
+      },
+      {
+        "q_num": 694,
+        "label": "Vaksin bOP ( Polio Tetes)",
+        "key": "peralatan_q694"
+      },
+      {
+        "q_num": 695,
+        "label": "Dropper bOPV",
+        "key": "peralatan_q695"
+      },
+      {
+        "q_num": 696,
+        "label": "Vaksin Campak Rubela ( MR )",
+        "key": "peralatan_q696"
+      },
+      {
+        "q_num": 697,
+        "label": "Pelarut vaksin campak rubela, dan japanese encephalitis (JE)",
+        "key": "peralatan_q697"
+      },
+      {
+        "q_num": 698,
+        "label": "Vaksin DPT-HB_Hib ( Pentabio)",
+        "key": "peralatan_q698"
+      },
+      {
+        "q_num": 699,
+        "label": "Vaksin HepB Uniject",
+        "key": "peralatan_q699"
+      },
+      {
+        "q_num": 700,
+        "label": "Vaksin IPV",
+        "key": "peralatan_q700"
+      },
+      {
+        "q_num": 701,
+        "label": "Vaksin japanese Encephalitis (JE)",
+        "key": "peralatan_q701"
+      },
+      {
+        "q_num": 702,
+        "label": "Vaksin PCV ( Pneumococcal Conjugate Vaccine )",
+        "key": "peralatan_q702"
+      },
+      {
+        "q_num": 703,
+        "label": "Vaksin penyakit menular lainnya ( rabies, covid-19, influenza, dll)",
+        "key": "peralatan_q703"
+      },
+      {
+        "q_num": 704,
+        "label": "Vaksin Rotarius",
+        "key": "peralatan_q704"
+      },
+      {
+        "q_num": 705,
+        "label": "Vaksin Td, DT dan HPV ( Human Papiloma Virus )",
+        "key": "peralatan_q705"
+      },
+      {
+        "q_num": 706,
+        "label": "Lembar distribusi",
+        "key": "peralatan_q706"
+      },
+      {
+        "q_num": 707,
+        "label": "Lembar penerimaan",
+        "key": "peralatan_q707"
+      },
+      {
+        "q_num": 708,
+        "label": "Lembar pengeluaran obat bebas",
+        "key": "peralatan_q708"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 709,
+        "label": "Elektrokardigraf (EKG)",
+        "key": "peralatan_q709"
+      },
+      {
+        "q_num": 710,
+        "label": "Kertas EKG",
+        "key": "peralatan_q710"
+      },
+      {
+        "q_num": 711,
+        "label": "Tempat tidur periksa/examination bed",
+        "key": "peralatan_q711"
+      },
+      {
+        "q_num": 712,
+        "label": "Tiang infus standar/infusion stand",
+        "key": "peralatan_q712"
+      },
+      {
+        "q_num": 713,
+        "label": "Lampu periksa (Stand lamp)",
+        "key": "peralatan_q713"
+      },
+      {
+        "q_num": 714,
+        "label": "Meja instrumen",
+        "key": "peralatan_q714"
+      },
+      {
+        "q_num": 715,
+        "label": "X-ray viewing box",
+        "key": "peralatan_q715"
+      },
+      {
+        "q_num": 716,
+        "label": "Kursi roda standar",
+        "key": "peralatan_q716"
+      },
+      {
+        "q_num": 717,
+        "label": "Direct Current Counter Shock (DC Shock)",
+        "key": "peralatan_q717"
+      },
+      {
+        "q_num": 718,
+        "label": "Laringoskop dewasa",
+        "key": "peralatan_q718"
+      },
+      {
+        "q_num": 719,
+        "label": "Laringoskop anak",
+        "key": "peralatan_q719"
+      },
+      {
+        "q_num": 720,
+        "label": "Laringoskop neonatus bilah lurus",
+        "key": "peralatan_q720"
+      },
+      {
+        "q_num": 721,
+        "label": "Tabung oksigen 1 meterkubik",
+        "key": "peralatan_q721"
+      },
+      {
+        "q_num": 722,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q722"
+      },
+      {
+        "q_num": 723,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q723"
+      },
+      {
+        "q_num": 724,
+        "label": "Brankar (stretcher, manual patient transfer device)",
+        "key": "peralatan_q724"
+      },
+      {
+        "q_num": 725,
+        "label": "Nebulizer",
+        "key": "peralatan_q725"
+      },
+      {
+        "q_num": 726,
+        "label": "Lemari alat",
+        "key": "peralatan_q726"
+      },
+      {
+        "q_num": 727,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q727"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "B. Set Tindakan Medis",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 728,
+        "label": "Bak instrumen tutup",
+        "key": "peralatan_q728"
+      },
+      {
+        "q_num": 729,
+        "label": "Emesis basin ( Nierbekken Kidney Bowl Manual Surgical Instrumen )",
+        "key": "peralatan_q729"
+      },
+      {
+        "q_num": 730,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q730"
+      },
+      {
+        "q_num": 731,
+        "label": "Klem kasa ( korentang ) bengkok",
+        "key": "peralatan_q731"
+      },
+      {
+        "q_num": 732,
+        "label": "Silinder korentang",
+        "key": "peralatan_q732"
+      },
+      {
+        "q_num": 733,
+        "label": "Tang tampon",
+        "key": "peralatan_q733"
+      },
+      {
+        "q_num": 734,
+        "label": "Lampu kepala",
+        "key": "peralatan_q734"
+      },
+      {
+        "q_num": 735,
+        "label": "Torniket, pembendung pembuluh darah vena / torniquet",
+        "key": "peralatan_q735"
+      },
+      {
+        "q_num": 736,
+        "label": "Pispot",
+        "key": "peralatan_q736"
+      },
+      {
+        "q_num": 737,
+        "label": "Infus set anak",
+        "key": "peralatan_q737"
+      },
+      {
+        "q_num": 738,
+        "label": "Infus set dewasa",
+        "key": "peralatan_q738"
+      },
+      {
+        "q_num": 739,
+        "label": "Kateter intravaskuler 16G",
+        "key": "peralatan_q739"
+      },
+      {
+        "q_num": 740,
+        "label": "Kateter intravaskuler 18G",
+        "key": "peralatan_q740"
+      },
+      {
+        "q_num": 741,
+        "label": "kateter intravaskuler 20G",
+        "key": "peralatan_q741"
+      },
+      {
+        "q_num": 742,
+        "label": "Kateter Intravaskuler 22G",
+        "key": "peralatan_q742"
+      },
+      {
+        "q_num": 743,
+        "label": "Kateter intravaskuler 24G",
+        "key": "peralatan_q743"
+      },
+      {
+        "q_num": 744,
+        "label": "Kateter intravaskuler 26G",
+        "key": "peralatan_q744"
+      },
+      {
+        "q_num": 745,
+        "label": "Kotak penyimpanan jarum atau pisau bekas (safety box)",
+        "key": "peralatan_q745"
+      },
+      {
+        "q_num": 746,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q746"
+      },
+      {
+        "q_num": 747,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q747"
+      },
+      {
+        "q_num": 748,
+        "label": "Tromol kasa / linen",
+        "key": "peralatan_q748"
+      },
+      {
+        "q_num": 749,
+        "label": "Toples kapas / Kasa steril",
+        "key": "peralatan_q749"
+      },
+      {
+        "q_num": 750,
+        "label": "Kapas / Kapas serap medis",
+        "key": "peralatan_q750"
+      },
+      {
+        "q_num": 751,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q751"
+      },
+      {
+        "q_num": 752,
+        "label": "Kasa",
+        "key": "peralatan_q752"
+      },
+      {
+        "q_num": 753,
+        "label": "Gogle / medical gaggles",
+        "key": "peralatan_q753"
+      },
+      {
+        "q_num": 754,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q754"
+      },
+      {
+        "q_num": 755,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q755"
+      },
+      {
+        "q_num": 756,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q756"
+      },
+      {
+        "q_num": 757,
+        "label": "Bantal",
+        "key": "peralatan_q757"
+      },
+      {
+        "q_num": 758,
+        "label": "Sarung bantal",
+        "key": "peralatan_q758"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "C. Set Tindakan Minor Surgery di Ruang Gawat Darurat",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 759,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q759"
+      },
+      {
+        "q_num": 760,
+        "label": "Gunting bedah jaringan lurus ujung tajam",
+        "key": "peralatan_q760"
+      },
+      {
+        "q_num": 761,
+        "label": "Gunting bedah jaringan lurus ujung tumpul",
+        "key": "peralatan_q761"
+      },
+      {
+        "q_num": 762,
+        "label": "Gunting bedah jaringan lengkung ujung tajam",
+        "key": "peralatan_q762"
+      },
+      {
+        "q_num": 763,
+        "label": "Gunting bedah jaringan lengkung ujung tumpul",
+        "key": "peralatan_q763"
+      },
+      {
+        "q_num": 764,
+        "label": "Gunting benang",
+        "key": "peralatan_q764"
+      },
+      {
+        "q_num": 765,
+        "label": "Gunting benang angkat jahitan",
+        "key": "peralatan_q765"
+      },
+      {
+        "q_num": 766,
+        "label": "Gunting pembalut / verband",
+        "key": "peralatan_q766"
+      },
+      {
+        "q_num": 767,
+        "label": "Klem arteri jaringan bengkok",
+        "key": "peralatan_q767"
+      },
+      {
+        "q_num": 768,
+        "label": "Klem arteri jaringan lurus",
+        "key": "peralatan_q768"
+      },
+      {
+        "q_num": 769,
+        "label": "Klem atau pemegang jarum jahit ( Mayo Hegar, Needle holder mathieu)",
+        "key": "peralatan_q769"
+      },
+      {
+        "q_num": 770,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 ligkaran penampang bulat",
+        "key": "peralatan_q770"
+      },
+      {
+        "q_num": 771,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 ligkaran penampang bulat",
+        "key": "peralatan_q771"
+      },
+      {
+        "q_num": 772,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 ligkaran penampang bulat",
+        "key": "peralatan_q772"
+      },
+      {
+        "q_num": 773,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 3/8 ligkaran penampang bulat",
+        "key": "peralatan_q773"
+      },
+      {
+        "q_num": 774,
+        "label": "Jarum jahit untuk operasi mata, 1/2 lingkaran",
+        "key": "peralatan_q774"
+      },
+      {
+        "q_num": 775,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q775"
+      },
+      {
+        "q_num": 776,
+        "label": "Benang silk",
+        "key": "peralatan_q776"
+      },
+      {
+        "q_num": 777,
+        "label": "Pinset anatomis panjang",
+        "key": "peralatan_q777"
+      },
+      {
+        "q_num": 778,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q778"
+      },
+      {
+        "q_num": 779,
+        "label": "Pinset bedah panjang",
+        "key": "peralatan_q779"
+      },
+      {
+        "q_num": 780,
+        "label": "Pinset bedah pendek",
+        "key": "peralatan_q780"
+      },
+      {
+        "q_num": 781,
+        "label": "Pinset epilepsi",
+        "key": "peralatan_q781"
+      },
+      {
+        "q_num": 782,
+        "label": "Pinset alat, bengkok (Remky)",
+        "key": "peralatan_q782"
+      },
+      {
+        "q_num": 783,
+        "label": "Skalpel handle",
+        "key": "peralatan_q783"
+      },
+      {
+        "q_num": 784,
+        "label": "Bisturi (Mata pisau bedah )",
+        "key": "peralatan_q784"
+      },
+      {
+        "q_num": 785,
+        "label": "Spuit irigasi",
+        "key": "peralatan_q785"
+      },
+      {
+        "q_num": 786,
+        "label": "Aqua for injection / water for injection",
+        "key": "peralatan_q786"
+      },
+      {
+        "q_num": 787,
+        "label": "Doek (Drape)",
+        "key": "peralatan_q787"
+      },
+      {
+        "q_num": 788,
+        "label": "Doek bolong ( Drape)",
+        "key": "peralatan_q788"
+      },
+      {
+        "q_num": 789,
+        "label": "Perlak penyerap",
+        "key": "peralatan_q789"
+      },
+      {
+        "q_num": 790,
+        "label": "Perban elastis",
+        "key": "peralatan_q790"
+      },
+      {
+        "q_num": 791,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q791"
+      },
+      {
+        "q_num": 792,
+        "label": "Tromol kasa / linen",
+        "key": "peralatan_q792"
+      },
+      {
+        "q_num": 793,
+        "label": "Toples kapas / Kasa steril",
+        "key": "peralatan_q793"
+      },
+      {
+        "q_num": 794,
+        "label": "Kapas / Kapas serap medis",
+        "key": "peralatan_q794"
+      },
+      {
+        "q_num": 795,
+        "label": "Kasa",
+        "key": "peralatan_q795"
+      },
+      {
+        "q_num": 796,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q796"
+      },
+      {
+        "q_num": 797,
+        "label": "Spuit ukuran 1 ml",
+        "key": "peralatan_q797"
+      },
+      {
+        "q_num": 798,
+        "label": "Spuit ukuran 2,5 – 3 ml",
+        "key": "peralatan_q798"
+      },
+      {
+        "q_num": 799,
+        "label": "Spuit ukuran 5 ml",
+        "key": "peralatan_q799"
+      },
+      {
+        "q_num": 800,
+        "label": "Spuit ukuran 10 ml",
+        "key": "peralatan_q800"
+      },
+      {
+        "q_num": 801,
+        "label": "Spuit ukuran 20 ml",
+        "key": "peralatan_q801"
+      },
+      {
+        "q_num": 802,
+        "label": "Spuit ukuran 30 ml",
+        "key": "peralatan_q802"
+      },
+      {
+        "q_num": 803,
+        "label": "Spuit ukuran 50 ml",
+        "key": "peralatan_q803"
+      },
+      {
+        "q_num": 804,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q804"
+      },
+      {
+        "q_num": 805,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q805"
+      },
+      {
+        "q_num": 806,
+        "label": "Surgical tape",
+        "key": "peralatan_q806"
+      },
+      {
+        "q_num": 807,
+        "label": "Apron / Celemek plastik",
+        "key": "peralatan_q807"
+      },
+      {
+        "q_num": 808,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q808"
+      },
+      {
+        "q_num": 809,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q809"
+      },
+      {
+        "q_num": 810,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q810"
+      },
+      {
+        "q_num": 811,
+        "label": "Sikat tangan",
+        "key": "peralatan_q811"
+      },
+      {
+        "q_num": 812,
+        "label": "Baskam",
+        "key": "peralatan_q812"
+      },
+      {
+        "q_num": 813,
+        "label": "Alkohol",
+        "key": "peralatan_q813"
+      },
+      {
+        "q_num": 814,
+        "label": "Kapas Alkohol",
+        "key": "peralatan_q814"
+      },
+      {
+        "q_num": 815,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q815"
+      },
+      {
+        "q_num": 816,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q816"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "D. Set Pemeriksaan Umum",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 817,
+        "label": "Tensimeter",
+        "key": "peralatan_q817"
+      },
+      {
+        "q_num": 818,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q818"
+      },
+      {
+        "q_num": 819,
+        "label": "Manset tensimeter bayi / neonatus",
+        "key": "peralatan_q819"
+      },
+      {
+        "q_num": 820,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q820"
+      },
+      {
+        "q_num": 821,
+        "label": "Termometer digital",
+        "key": "peralatan_q821"
+      },
+      {
+        "q_num": 822,
+        "label": "Stetoskop",
+        "key": "peralatan_q822"
+      },
+      {
+        "q_num": 823,
+        "label": "Stetoskop bayi",
+        "key": "peralatan_q823"
+      },
+      {
+        "q_num": 824,
+        "label": "Stetoskop janin / Laennec ,Pinard",
+        "key": "peralatan_q824"
+      },
+      {
+        "q_num": 825,
+        "label": "Palu refleks",
+        "key": "peralatan_q825"
+      },
+      {
+        "q_num": 826,
+        "label": "Penahan lidah",
+        "key": "peralatan_q826"
+      },
+      {
+        "q_num": 827,
+        "label": "Acute Respiratory Infection (ARI) timer",
+        "key": "peralatan_q827"
+      },
+      {
+        "q_num": 828,
+        "label": "Lampu periksa dengan baterai",
+        "key": "peralatan_q828"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "E. Set Emergency",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 829,
+        "label": "Bag valve mask dengan peep untuk neonatus ( balon sungkup dengan katup",
+        "key": "peralatan_q829"
+      },
+      {
+        "q_num": 830,
+        "label": "Bag valve mask dengan sungkup katup untuk resusitasi ) untuk anak",
+        "key": "peralatan_q830"
+      },
+      {
+        "q_num": 831,
+        "label": "Bag valve mask ( tabung sungkup dengan katup untuk resusitasi ) untuk dewasa",
+        "key": "peralatan_q831"
+      },
+      {
+        "q_num": 833,
+        "label": "Saluran udara orofaring",
+        "key": "peralatan_q833"
+      },
+      {
+        "q_num": 834,
+        "label": "Selang lambung / Nasogastric tube, NGT / Orogastric tube",
+        "key": "peralatan_q834"
+      },
+      {
+        "q_num": 836,
+        "label": "Stilet untuk pemasangan Endotracheal Tube ( ETT)",
+        "key": "peralatan_q836"
+      },
+      {
+        "q_num": 837,
+        "label": "Endotracheal tube tanpa cuff (ETT) 2.5",
+        "key": "peralatan_q837"
+      },
+      {
+        "q_num": 838,
+        "label": "Endotracheal tube tanpa cuff (ETT) 3",
+        "key": "peralatan_q838"
+      },
+      {
+        "q_num": 839,
+        "label": "Endotracheal tube tanpa cuff (ETT) 3.5",
+        "key": "peralatan_q839"
+      },
+      {
+        "q_num": 840,
+        "label": "Endotracheal tube tanpa cuff (ETT) 4",
+        "key": "peralatan_q840"
+      },
+      {
+        "q_num": 841,
+        "label": "Endotracheal tube tanpa cuff (ETT) 6",
+        "key": "peralatan_q841"
+      },
+      {
+        "q_num": 842,
+        "label": "Endotracheal tube tanpa cuff (ETT) 7",
+        "key": "peralatan_q842"
+      },
+      {
+        "q_num": 843,
+        "label": "Endotracheal tube tanpa cuff (ETT) 8",
+        "key": "peralatan_q843"
+      },
+      {
+        "q_num": 844,
+        "label": "Kain balut segitiga ( Mitella )",
+        "key": "peralatan_q844"
+      },
+      {
+        "q_num": 845,
+        "label": "Kateter urine anak",
+        "key": "peralatan_q845"
+      },
+      {
+        "q_num": 846,
+        "label": "Kateter urine dewasa",
+        "key": "peralatan_q846"
+      },
+      {
+        "q_num": 847,
+        "label": "Kateter nelaton no 10",
+        "key": "peralatan_q847"
+      },
+      {
+        "q_num": 848,
+        "label": "Kateter nelaton no 12",
+        "key": "peralatan_q848"
+      },
+      {
+        "q_num": 849,
+        "label": "Kateter nelaton no 14",
+        "key": "peralatan_q849"
+      },
+      {
+        "q_num": 850,
+        "label": "Gel pelicin",
+        "key": "peralatan_q850"
+      },
+      {
+        "q_num": 851,
+        "label": "Penyangga leher anak",
+        "key": "peralatan_q851"
+      },
+      {
+        "q_num": 852,
+        "label": "Penyangga leher dewasa",
+        "key": "peralatan_q852"
+      },
+      {
+        "q_num": 853,
+        "label": "Spalk",
+        "key": "peralatan_q853"
+      },
+      {
+        "q_num": 854,
+        "label": "Set anafilaktik",
+        "key": "peralatan_q854"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "F. Set Antropometri di Ruang Gawat Darurat",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 855,
+        "label": "Timbangan bayi digital",
+        "key": "peralatan_q855"
+      },
+      {
+        "q_num": 856,
+        "label": "Alat ukur panjang badan",
+        "key": "peralatan_q856"
+      },
+      {
+        "q_num": 857,
+        "label": "Timbangan badan",
+        "key": "peralatan_q857"
+      },
+      {
+        "q_num": 858,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q858"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Gawat Darurat",
+    "group_name": "G. Rape Kit",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 859,
+        "label": "Amplop minimal ukuran A3",
+        "key": "peralatan_q859"
+      },
+      {
+        "q_num": 860,
+        "label": "Amplop ukuran minimal A4",
+        "key": "peralatan_q860"
+      },
+      {
+        "q_num": 861,
+        "label": "Amplop ukuran minimal11 cm x 23 cm",
+        "key": "peralatan_q861"
+      },
+      {
+        "q_num": 862,
+        "label": "Amplop ukuran minimal 11 cm x 7 cm",
+        "key": "peralatan_q862"
+      },
+      {
+        "q_num": 863,
+        "label": "Aquabides minimal 25 ml",
+        "key": "peralatan_q863"
+      },
+      {
+        "q_num": 864,
+        "label": "Celana dalam sekali pakai atau disposable",
+        "key": "peralatan_q864"
+      },
+      {
+        "q_num": 865,
+        "label": "Cotton bud",
+        "key": "peralatan_q865"
+      },
+      {
+        "q_num": 866,
+        "label": "Form alur pelayanan korban kekerasan terhadap perempuan dan anak",
+        "key": "peralatan_q866"
+      },
+      {
+        "q_num": 867,
+        "label": "Form informed consent / surat persetujuan pemeriksaan kedokteran untuk kepentingan penyedikan",
+        "key": "peralatan_q867"
+      },
+      {
+        "q_num": 868,
+        "label": "Form riwayat kasus atau hasil anamnesis",
+        "key": "peralatan_q868"
+      },
+      {
+        "q_num": 869,
+        "label": "Form tata cara pemeriksaan dan pengumpulan barang bukti kasus perkosaan",
+        "key": "peralatan_q869"
+      },
+      {
+        "q_num": 870,
+        "label": "Gunting kecil",
+        "key": "peralatan_q870"
+      },
+      {
+        "q_num": 871,
+        "label": "Gunting kuku",
+        "key": "peralatan_q871"
+      },
+      {
+        "q_num": 872,
+        "label": "Kaca objek",
+        "key": "peralatan_q872"
+      },
+      {
+        "q_num": 873,
+        "label": "Lidi kapas steril",
+        "key": "peralatan_q873"
+      },
+      {
+        "q_num": 874,
+        "label": "Kertas flip chart atau kain putih ukuran minimal 60 cm x 85 cm",
+        "key": "peralatan_q874"
+      },
+      {
+        "q_num": 875,
+        "label": "Kertas label / stiker label",
+        "key": "peralatan_q875"
+      },
+      {
+        "q_num": 876,
+        "label": "Kota kardus ukuran minimal 45 cm x 35 cm x 30 cm",
+        "key": "peralatan_q876"
+      },
+      {
+        "q_num": 877,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q877"
+      },
+      {
+        "q_num": 878,
+        "label": "Plastik klip ukuran 15 cm x 10 cm",
+        "key": "peralatan_q878"
+      },
+      {
+        "q_num": 879,
+        "label": "Plastik klip ukuran 7 cm x 10 cm",
+        "key": "peralatan_q879"
+      },
+      {
+        "q_num": 880,
+        "label": "Pot spesimen urin",
+        "key": "peralatan_q880"
+      },
+      {
+        "q_num": 881,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q881"
+      },
+      {
+        "q_num": 882,
+        "label": "Sarung serit / sisir yang rapat",
+        "key": "peralatan_q882"
+      },
+      {
+        "q_num": 883,
+        "label": "Spuit ukuran 20 ml",
+        "key": "peralatan_q883"
+      },
+      {
+        "q_num": 884,
+        "label": "Spuit ukuran 5 ml",
+        "key": "peralatan_q884"
+      },
+      {
+        "q_num": 885,
+        "label": "Tusuk gigi",
+        "key": "peralatan_q885"
+      },
+      {
+        "q_num": 886,
+        "label": "Vacutainer EDTA",
+        "key": "peralatan_q886"
+      },
+      {
+        "q_num": 887,
+        "label": "Kertas flip chart atau kain putih ukuran minimal 60 cm x 42 cm",
+        "key": "peralatan_q887"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 889,
+        "label": "Tempat tidur manual untuk persalinan",
+        "key": "peralatan_q889"
+      },
+      {
+        "q_num": 890,
+        "label": "Tempat tidur periksa/Examination bed",
+        "key": "peralatan_q890"
+      },
+      {
+        "q_num": 891,
+        "label": "Lampu periksa (Stand lamp)",
+        "key": "peralatan_q891"
+      },
+      {
+        "q_num": 892,
+        "label": "Meja instrumen",
+        "key": "peralatan_q892"
+      },
+      {
+        "q_num": 893,
+        "label": "Electrosurgery/Electro cauterisasi",
+        "key": "peralatan_q893"
+      },
+      {
+        "q_num": 894,
+        "label": "Thermal ablation (Cervical Cold Coagulation)",
+        "key": "peralatan_q894"
+      },
+      {
+        "q_num": 895,
+        "label": "Tongometer non kontak",
+        "key": "peralatan_q895"
+      },
+      {
+        "q_num": 896,
+        "label": "X-ray viewing box",
+        "key": "peralatan_q896"
+      },
+      {
+        "q_num": 897,
+        "label": "Tabung oksigen 1 meterkubik",
+        "key": "peralatan_q897"
+      },
+      {
+        "q_num": 898,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q898"
+      },
+      {
+        "q_num": 899,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q899"
+      },
+      {
+        "q_num": 900,
+        "label": "Kanula hidung/Kanula oksigen untuk hidung",
+        "key": "peralatan_q900"
+      },
+      {
+        "q_num": 901,
+        "label": "Suction pump portable",
+        "key": "peralatan_q901"
+      },
+      {
+        "q_num": 902,
+        "label": "Kateter penghisap lendir/Mucous suction no 8",
+        "key": "peralatan_q902"
+      },
+      {
+        "q_num": 903,
+        "label": "Kateter penghisap lendir/Mucous suction no 10",
+        "key": "peralatan_q903"
+      },
+      {
+        "q_num": 904,
+        "label": "Kateter penghisap lendir/Mucous suction no 12",
+        "key": "peralatan_q904"
+      },
+      {
+        "q_num": 905,
+        "label": "Kateter penghisap lendir/Mucous suction no 14",
+        "key": "peralatan_q905"
+      },
+      {
+        "q_num": 906,
+        "label": "Kateter penghisap lendir/Mucous suction no 16",
+        "key": "peralatan_q906"
+      },
+      {
+        "q_num": 907,
+        "label": "Adaptor telinga/Suction tubes",
+        "key": "peralatan_q907"
+      },
+      {
+        "q_num": 908,
+        "label": "Kanula suction telinga (Ear Suction Cannula)",
+        "key": "peralatan_q908"
+      },
+      {
+        "q_num": 909,
+        "label": "Kanula suction hidung (Nose suction",
+        "key": "peralatan_q909"
+      },
+      {
+        "q_num": 916,
+        "label": "Lemari alat",
+        "key": "peralatan_q916"
+      },
+      {
+        "q_num": 917,
+        "label": "Sekat",
+        "key": "peralatan_q917"
+      },
+      {
+        "q_num": 918,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q918"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "B. Set Implan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 919,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q919"
+      },
+      {
+        "q_num": 920,
+        "label": "Klem halsted mosquito lengkung",
+        "key": "peralatan_q920"
+      },
+      {
+        "q_num": 921,
+        "label": "Klem halsted mosquito lurus",
+        "key": "peralatan_q921"
+      },
+      {
+        "q_num": 922,
+        "label": "Klem pemegang batang implan / klem U",
+        "key": "peralatan_q922"
+      },
+      {
+        "q_num": 923,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q923"
+      },
+      {
+        "q_num": 924,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q924"
+      },
+      {
+        "q_num": 925,
+        "label": "Skalpel handle",
+        "key": "peralatan_q925"
+      },
+      {
+        "q_num": 926,
+        "label": "Implan",
+        "key": "peralatan_q926"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "C. Set Alat Kontrasepsi Dalam Rahim (AKDR)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 927,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q927"
+      },
+      {
+        "q_num": 928,
+        "label": "Emesis basin ( Nierbekken, kidney bowl manual surgical instrumen)",
+        "key": "peralatan_q928"
+      },
+      {
+        "q_num": 929,
+        "label": "Forceps aligator AKDR",
+        "key": "peralatan_q929"
+      },
+      {
+        "q_num": 930,
+        "label": "Gunting benang",
+        "key": "peralatan_q930"
+      },
+      {
+        "q_num": 931,
+        "label": "Klem kasa ( Korentang ) bengkok",
+        "key": "peralatan_q931"
+      },
+      {
+        "q_num": 932,
+        "label": "Klem Long Kelly / Klem Fenster bengkok panjang ( Kelly placenta sponge forcep)",
+        "key": "peralatan_q932"
+      },
+      {
+        "q_num": 933,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q933"
+      },
+      {
+        "q_num": 934,
+        "label": "pengait AKDR",
+        "key": "peralatan_q934"
+      },
+      {
+        "q_num": 935,
+        "label": "Sonde uterus sims ( Penduga )",
+        "key": "peralatan_q935"
+      },
+      {
+        "q_num": 936,
+        "label": "Spekulum sims ( ukuran kecil )",
+        "key": "peralatan_q936"
+      },
+      {
+        "q_num": 937,
+        "label": "Spekulum sims (ukuran sedang )",
+        "key": "peralatan_q937"
+      },
+      {
+        "q_num": 938,
+        "label": "Spekulum sims ( ukuran besar )",
+        "key": "peralatan_q938"
+      },
+      {
+        "q_num": 939,
+        "label": "Spekulum cocor bebek grave ( ukuran kecil )",
+        "key": "peralatan_q939"
+      },
+      {
+        "q_num": 940,
+        "label": "Spekulum cocor bebek grave (ukuran sedang)",
+        "key": "peralatan_q940"
+      },
+      {
+        "q_num": 941,
+        "label": "Spekulum cocor bebek grave ( ukuran besar )",
+        "key": "peralatan_q941"
+      },
+      {
+        "q_num": 942,
+        "label": "Tenakulum schroeder",
+        "key": "peralatan_q942"
+      },
+      {
+        "q_num": 943,
+        "label": "Alat Kontrasepsi dalam rahim (AKDR)",
+        "key": "peralatan_q943"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "D. Set Imunisasi",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 944,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q944"
+      },
+      {
+        "q_num": 945,
+        "label": "Emesis basin ( Nierbekken, kidney bowl manual surgical instrument)",
+        "key": "peralatan_q945"
+      },
+      {
+        "q_num": 946,
+        "label": "Kotak penyimpanan jarum atau pisau bekas ( safety box)",
+        "key": "peralatan_q946"
+      },
+      {
+        "q_num": 947,
+        "label": "Spuit 0,05 cc",
+        "key": "peralatan_q947"
+      },
+      {
+        "q_num": 948,
+        "label": "Spuit 0,5 cc",
+        "key": "peralatan_q948"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "E. Set Tindakan Untuk Merawat Luka",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 950,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q950"
+      },
+      {
+        "q_num": 951,
+        "label": "Emesis basin ( Nierbekken, Kidney bowl manual surgical instrumen)",
+        "key": "peralatan_q951"
+      },
+      {
+        "q_num": 952,
+        "label": "Hooked ( Retraktor)",
+        "key": "peralatan_q952"
+      },
+      {
+        "q_num": 953,
+        "label": "Klem kasa ( Korentang ) bengkok",
+        "key": "peralatan_q953"
+      },
+      {
+        "q_num": 954,
+        "label": "Lampu kepala",
+        "key": "peralatan_q954"
+      },
+      {
+        "q_num": 955,
+        "label": "Silinder korentang",
+        "key": "peralatan_q955"
+      },
+      {
+        "q_num": 956,
+        "label": "Tang tampon",
+        "key": "peralatan_q956"
+      },
+      {
+        "q_num": 957,
+        "label": "Benang silk",
+        "key": "peralatan_q957"
+      },
+      {
+        "q_num": 958,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q958"
+      },
+      {
+        "q_num": 959,
+        "label": "Jarum dan benang jahit non traumatik, lengkung 1/2 lingkaran penampang bulat",
+        "key": "peralatan_q959"
+      },
+      {
+        "q_num": 960,
+        "label": "Jarum dan benang jahit non traumatik, lengkung 1/2 lingkaran penampang segitiga",
+        "key": "peralatan_q960"
+      },
+      {
+        "q_num": 961,
+        "label": "Jarum dan benang jahit non traumatik, lengkung 3/8 lingkaran penampang bulat",
+        "key": "peralatan_q961"
+      },
+      {
+        "q_num": 962,
+        "label": "Jarum dan benang jahit non traumatik, lengkung 3/8 lingkaran penampang segitiga",
+        "key": "peralatan_q962"
+      },
+      {
+        "q_num": 963,
+        "label": "Jarum jahit untuk operasi mata, 1/2 lingkaran",
+        "key": "peralatan_q963"
+      },
+      {
+        "q_num": 964,
+        "label": "Klem atau pemegang jarum jahit ( Mayo hegar, Needle holder mathieu)",
+        "key": "peralatan_q964"
+      },
+      {
+        "q_num": 965,
+        "label": "Gunting benang",
+        "key": "peralatan_q965"
+      },
+      {
+        "q_num": 966,
+        "label": "Bisturi ( mata pisau bedah ) besar",
+        "key": "peralatan_q966"
+      },
+      {
+        "q_num": 967,
+        "label": "Bisturi (mata pisau bedah ) kecil",
+        "key": "peralatan_q967"
+      },
+      {
+        "q_num": 968,
+        "label": "Doek (Drape)",
+        "key": "peralatan_q968"
+      },
+      {
+        "q_num": 969,
+        "label": "Doek bolong (Drape)",
+        "key": "peralatan_q969"
+      },
+      {
+        "q_num": 970,
+        "label": "Perlak penyerap",
+        "key": "peralatan_q970"
+      },
+      {
+        "q_num": 971,
+        "label": "Probe doyen lengkung / Curved doyen probe",
+        "key": "peralatan_q971"
+      },
+      {
+        "q_num": 972,
+        "label": "Kapas / Kapas serap medis",
+        "key": "peralatan_q972"
+      },
+      {
+        "q_num": 973,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q973"
+      },
+      {
+        "q_num": 974,
+        "label": "Tromol",
+        "key": "peralatan_q974"
+      },
+      {
+        "q_num": 975,
+        "label": "Toples kapas / Kasa steril",
+        "key": "peralatan_q975"
+      },
+      {
+        "q_num": 976,
+        "label": "Kasa",
+        "key": "peralatan_q976"
+      },
+      {
+        "q_num": 977,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q977"
+      },
+      {
+        "q_num": 978,
+        "label": "Perban elastis",
+        "key": "peralatan_q978"
+      },
+      {
+        "q_num": 979,
+        "label": "Anestesi lokal",
+        "key": "peralatan_q979"
+      },
+      {
+        "q_num": 980,
+        "label": "Aqua for injection / water for injection",
+        "key": "peralatan_q980"
+      },
+      {
+        "q_num": 981,
+        "label": "Spuit ukuran 1 ml",
+        "key": "peralatan_q981"
+      },
+      {
+        "q_num": 982,
+        "label": "Spuit ukuran 2,5 - 3 ml",
+        "key": "peralatan_q982"
+      },
+      {
+        "q_num": 983,
+        "label": "Spuit ukuran 5 ml",
+        "key": "peralatan_q983"
+      },
+      {
+        "q_num": 984,
+        "label": "Spuit ukuran 10 ml",
+        "key": "peralatan_q984"
+      },
+      {
+        "q_num": 985,
+        "label": "Spuit ukuran 20 ml",
+        "key": "peralatan_q985"
+      },
+      {
+        "q_num": 986,
+        "label": "Spuit ukuran 30 ml",
+        "key": "peralatan_q986"
+      },
+      {
+        "q_num": 987,
+        "label": "Spuit ukuran 50 ml",
+        "key": "peralatan_q987"
+      },
+      {
+        "q_num": 988,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q988"
+      },
+      {
+        "q_num": 989,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q989"
+      },
+      {
+        "q_num": 990,
+        "label": "Micropore surgical tape",
+        "key": "peralatan_q990"
+      },
+      {
+        "q_num": 991,
+        "label": "Baskom",
+        "key": "peralatan_q991"
+      },
+      {
+        "q_num": 992,
+        "label": "Sikat tangan",
+        "key": "peralatan_q992"
+      },
+      {
+        "q_num": 993,
+        "label": "Goggle / medical goggles",
+        "key": "peralatan_q993"
+      },
+      {
+        "q_num": 994,
+        "label": "Apron ( celemek)",
+        "key": "peralatan_q994"
+      },
+      {
+        "q_num": 995,
+        "label": "Masker medis, masker bedah",
+        "key": "peralatan_q995"
+      },
+      {
+        "q_num": 996,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q996"
+      },
+      {
+        "q_num": 997,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q997"
+      },
+      {
+        "q_num": 998,
+        "label": "Bantal",
+        "key": "peralatan_q998"
+      },
+      {
+        "q_num": 999,
+        "label": "Sarung bantal",
+        "key": "peralatan_q999"
+      },
+      {
+        "q_num": 1000,
+        "label": "Selimut",
+        "key": "peralatan_q1000"
+      },
+      {
+        "q_num": 1001,
+        "label": "Alkohol",
+        "key": "peralatan_q1001"
+      },
+      {
+        "q_num": 1002,
+        "label": "Kapas Alkohol",
+        "key": "peralatan_q1002"
+      },
+      {
+        "q_num": 1003,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1003"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "F. Set Gangguan Indera Penglihatan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1004,
+        "label": "Bingkai uji coba untuk pemeriksaan refraksi (trial frame)",
+        "key": "peralatan_q1004"
+      },
+      {
+        "q_num": 1005,
+        "label": "Buku tes Ishihara",
+        "key": "peralatan_q1005"
+      },
+      {
+        "q_num": 1006,
+        "label": "Lensa uji coba untuk pemeriksaan refraksi/ Ophthalmic trial lens set",
+        "key": "peralatan_q1006"
+      },
+      {
+        "q_num": 1007,
+        "label": "Lup Binokuler (lensa pembesar) 3-5 dioptri",
+        "key": "peralatan_q1007"
+      },
+      {
+        "q_num": 1008,
+        "label": "Oftalmoskop",
+        "key": "peralatan_q1008"
+      },
+      {
+        "q_num": 1009,
+        "label": "Pinhole",
+        "key": "peralatan_q1009"
+      },
+      {
+        "q_num": 1010,
+        "label": "Snellen",
+        "key": "peralatan_q1010"
+      },
+      {
+        "q_num": 1011,
+        "label": "Spekulum mata",
+        "key": "peralatan_q1011"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "G. Set Gangguan Indera Pendengaran",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1012,
+        "label": "Corong telinga (Spekulum telinga) kecil",
+        "key": "peralatan_q1012"
+      },
+      {
+        "q_num": 1013,
+        "label": "Corong telinga (Spekulum telinga) sedang",
+        "key": "peralatan_q1013"
+      },
+      {
+        "q_num": 1014,
+        "label": "Corong telinga (Spekulum telinga) besar",
+        "key": "peralatan_q1014"
+      },
+      {
+        "q_num": 1015,
+        "label": "Garputala 512 Hz",
+        "key": "peralatan_q1015"
+      },
+      {
+        "q_num": 1016,
+        "label": "Garputala 1024 Hz",
+        "key": "peralatan_q1016"
+      },
+      {
+        "q_num": 1017,
+        "label": "Garputala 2048 Hz",
+        "key": "peralatan_q1017"
+      },
+      {
+        "q_num": 1018,
+        "label": "Lampu kepala",
+        "key": "peralatan_q1018"
+      },
+      {
+        "q_num": 1019,
+        "label": "Otoendoskop",
+        "key": "peralatan_q1019"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "H. Set Pemeriksaan THT",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1020,
+        "label": "Handle kaca laring",
+        "key": "peralatan_q1020"
+      },
+      {
+        "q_num": 1021,
+        "label": "Kaca laring",
+        "key": "peralatan_q1021"
+      },
+      {
+        "q_num": 1022,
+        "label": "Kait dan kuret serumen",
+        "key": "peralatan_q1022"
+      },
+      {
+        "q_num": 1023,
+        "label": "Pinset bayonet",
+        "key": "peralatan_q1023"
+      },
+      {
+        "q_num": 1024,
+        "label": "Pinset telinga",
+        "key": "peralatan_q1024"
+      },
+      {
+        "q_num": 1025,
+        "label": "Spekulum hidung",
+        "key": "peralatan_q1025"
+      },
+      {
+        "q_num": 1026,
+        "label": "H2O2 3% (cuci telinga)",
+        "key": "peralatan_q1026"
+      },
+      {
+        "q_num": 1027,
+        "label": "Spuit irigasi liang telinga",
+        "key": "peralatan_q1027"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "I. Set Tindakan Lainnya",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1028,
+        "label": "Kateter urine anak",
+        "key": "peralatan_q1028"
+      },
+      {
+        "q_num": 1029,
+        "label": "Kateter urine dewasa",
+        "key": "peralatan_q1029"
+      },
+      {
+        "q_num": 1030,
+        "label": "Kantong urine",
+        "key": "peralatan_q1030"
+      },
+      {
+        "q_num": 1031,
+        "label": "Kateter Nelaton No. 10",
+        "key": "peralatan_q1031"
+      },
+      {
+        "q_num": 1032,
+        "label": "Kateter Nelaton No. 12",
+        "key": "peralatan_q1032"
+      },
+      {
+        "q_num": 1033,
+        "label": "Kateter Nelaton No. 14",
+        "key": "peralatan_q1033"
+      },
+      {
+        "q_num": 1034,
+        "label": "Gel pelicin",
+        "key": "peralatan_q1034"
+      },
+      {
+        "q_num": 1035,
+        "label": "Asam asetat 3-5%",
+        "key": "peralatan_q1035"
+      },
+      {
+        "q_num": 1036,
+        "label": "Asam asetat 25%",
+        "key": "peralatan_q1036"
+      },
+      {
+        "q_num": 1037,
+        "label": "Lidi kapas steril",
+        "key": "peralatan_q1037"
+      },
+      {
+        "q_num": 1038,
+        "label": "Peluit kapas",
+        "key": "peralatan_q1038"
+      },
+      {
+        "q_num": 1039,
+        "label": "Semprit gliserin",
+        "key": "peralatan_q1039"
+      },
+      {
+        "q_num": 1040,
+        "label": "Cairan infus",
+        "key": "peralatan_q1040"
+      },
+      {
+        "q_num": 1041,
+        "label": "Infus set anak",
+        "key": "peralatan_q1041"
+      },
+      {
+        "q_num": 1042,
+        "label": "Infus set dewasa",
+        "key": "peralatan_q1042"
+      },
+      {
+        "q_num": 1043,
+        "label": "Kateter intravaskuler 16G",
+        "key": "peralatan_q1043"
+      },
+      {
+        "q_num": 1044,
+        "label": "Kateter intravaskuler 14G",
+        "key": "peralatan_q1044"
+      },
+      {
+        "q_num": 1045,
+        "label": "Kateter intravaskuler 18G",
+        "key": "peralatan_q1045"
+      },
+      {
+        "q_num": 1046,
+        "label": "Kateter intravaskuler 20G",
+        "key": "peralatan_q1046"
+      },
+      {
+        "q_num": 1047,
+        "label": "Kateter intravaskuler 22G",
+        "key": "peralatan_q1047"
+      },
+      {
+        "q_num": 1048,
+        "label": "Kateter intravaskuler 24G",
+        "key": "peralatan_q1048"
+      },
+      {
+        "q_num": 1049,
+        "label": "Kateter intravaskuler 26G",
+        "key": "peralatan_q1049"
+      },
+      {
+        "q_num": 1050,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q1050"
+      },
+      {
+        "q_num": 1051,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q1051"
+      },
+      {
+        "q_num": 1052,
+        "label": "Selang lambung",
+        "key": "peralatan_q1052"
+      },
+      {
+        "q_num": 1053,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q1053"
+      },
+      {
+        "q_num": 1054,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q1054"
+      },
+      {
+        "q_num": 1055,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q1055"
+      },
+      {
+        "q_num": 1056,
+        "label": "Alkohol",
+        "key": "peralatan_q1056"
+      },
+      {
+        "q_num": 1057,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q1057"
+      },
+      {
+        "q_num": 1058,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1058"
+      },
+      {
+        "q_num": 1059,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q1059"
+      }
+    ]
+  },
+  {
+    "main_section": "5. Ruang Tindakan",
+    "group_name": "J. Set Vasektomi Tanpa Pisau (VTP)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1060,
+        "label": "Klem fiksasi “Li”",
+        "key": "peralatan_q1060"
+      },
+      {
+        "q_num": 1061,
+        "label": "Klem pungi “Li”",
+        "key": "peralatan_q1061"
+      },
+      {
+        "q_num": 1062,
+        "label": "Klem arteri jaringan lurus",
+        "key": "peralatan_q1062"
+      },
+      {
+        "q_num": 1063,
+        "label": "Gunting runcing",
+        "key": "peralatan_q1063"
+      },
+      {
+        "q_num": 1064,
+        "label": "Mangkok antiseptik",
+        "key": "peralatan_q1064"
+      },
+      {
+        "q_num": 1065,
+        "label": "Doek bolong (Drape)",
+        "key": "peralatan_q1065"
+      },
+      {
+        "q_num": 1066,
+        "label": "Taplak alas instrumen 50x60 cm",
+        "key": "peralatan_q1066"
+      },
+      {
+        "q_num": 1067,
+        "label": "Sarung tangan operator &amp; asisten",
+        "key": "peralatan_q1067"
+      },
+      {
+        "q_num": 1068,
+        "label": "Larutan anestesi lokal (tanpa adrenalin)",
+        "key": "peralatan_q1068"
+      },
+      {
+        "q_num": 1069,
+        "label": "Larutan antiseptik (tidak merangsang)",
+        "key": "peralatan_q1069"
+      },
+      {
+        "q_num": 1070,
+        "label": "Benang Silk",
+        "key": "peralatan_q1070"
+      },
+      {
+        "q_num": 1071,
+        "label": "Semprit disposible 5 cc",
+        "key": "peralatan_q1071"
+      },
+      {
+        "q_num": 1072,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q1072"
+      },
+      {
+        "q_num": 1073,
+        "label": "Plester obat",
+        "key": "peralatan_q1073"
+      },
+      {
+        "q_num": 1074,
+        "label": "Plester gulung",
+        "key": "peralatan_q1074"
+      },
+      {
+        "q_num": 1075,
+        "label": "Obat analgetika",
+        "key": "peralatan_q1075"
+      },
+      {
+        "q_num": 1076,
+        "label": "Obat dan alat untuk keadaan darurat",
+        "key": "peralatan_q1076"
+      },
+      {
+        "q_num": 1077,
+        "label": "Adrenalin injeksi",
+        "key": "peralatan_q1077"
+      },
+      {
+        "q_num": 1078,
+        "label": "Diazepam injeksi",
+        "key": "peralatan_q1078"
+      },
+      {
+        "q_num": 1079,
+        "label": "Kortison injeksi",
+        "key": "peralatan_q1079"
+      },
+      {
+        "q_num": 1080,
+        "label": "Aquabidest",
+        "key": "peralatan_q1080"
+      },
+      {
+        "q_num": 1081,
+        "label": "Semprit 1 cc dan 10 cc",
+        "key": "peralatan_q1081"
+      },
+      {
+        "q_num": 1082,
+        "label": "Infus set",
+        "key": "peralatan_q1082"
+      },
+      {
+        "q_num": 1083,
+        "label": "Cairan infus",
+        "key": "peralatan_q1083"
+      },
+      {
+        "q_num": 1084,
+        "label": "Ambubag",
+        "key": "peralatan_q1084"
+      },
+      {
+        "q_num": 1085,
+        "label": "Set bedah minor steril",
+        "key": "peralatan_q1085"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Sterilisasi",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 1086,
+        "label": "Autoklaf (Sterilisator Uap Bertekanan Tinggi, Autoclave)",
+        "key": "peralatan_q1086"
+      },
+      {
+        "q_num": 1087,
+        "label": "Lemari alat untuk alat yang sudah steril",
+        "key": "peralatan_q1087"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Sterilisasi",
+    "group_name": "B. Set Sterilisasi",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1088,
+        "label": "Dressing forceps",
+        "key": "peralatan_q1088"
+      },
+      {
+        "q_num": 1089,
+        "label": "Apron/Celemek karet",
+        "key": "peralatan_q1089"
+      },
+      {
+        "q_num": 1090,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q1090"
+      },
+      {
+        "q_num": 1091,
+        "label": "Duk pembungkus alat",
+        "key": "peralatan_q1091"
+      },
+      {
+        "q_num": 1092,
+        "label": "Ember plastik untuk merendam alat",
+        "key": "peralatan_q1092"
+      },
+      {
+        "q_num": 1093,
+        "label": "Larutan Klorin 0,5%",
+        "key": "peralatan_q1093"
+      },
+      {
+        "q_num": 1094,
+        "label": "Sarung tangan rumah tangga dari lateks",
+        "key": "peralatan_q1094"
+      },
+      {
+        "q_num": 1095,
+        "label": "Sikat pembersih alat",
+        "key": "peralatan_q1095"
+      },
+      {
+        "q_num": 1096,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1096"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Rawat Inap",
+    "group_name": "A. Alat Tunggal",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 1097,
+        "label": "Tempat tidur manual",
+        "key": "peralatan_q1097"
+      },
+      {
+        "q_num": 1098,
+        "label": "Tiang infus standar/infusion stand",
+        "key": "peralatan_q1098"
+      },
+      {
+        "q_num": 1099,
+        "label": "Lampu periksa (Stand lamp)",
+        "key": "peralatan_q1099"
+      },
+      {
+        "q_num": 1100,
+        "label": "Meja instrumen",
+        "key": "peralatan_q1100"
+      },
+      {
+        "q_num": 1101,
+        "label": "Kursi roda standar",
+        "key": "peralatan_q1101"
+      },
+      {
+        "q_num": 1102,
+        "label": "Nebulizer",
+        "key": "peralatan_q1102"
+      },
+      {
+        "q_num": 1103,
+        "label": "Suction pump portable",
+        "key": "peralatan_q1103"
+      },
+      {
+        "q_num": 1104,
+        "label": "Kateter penghisap lendir/Mucous suction",
+        "key": "peralatan_q1104"
+      },
+      {
+        "q_num": 1105,
+        "label": "Tabung oksigen 6 meterkubik",
+        "key": "peralatan_q1105"
+      },
+      {
+        "q_num": 1106,
+        "label": "Klep pengatur oksigen (Regulator oksigen) dengan humidifer",
+        "key": "peralatan_q1106"
+      },
+      {
+        "q_num": 1107,
+        "label": "Dorongan tabung oksigen dengan tali pengaman",
+        "key": "peralatan_q1107"
+      },
+      {
+        "q_num": 1108,
+        "label": "Kanula suction hidung (Nose suction cannula)",
+        "key": "peralatan_q1108"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Rawat Inap",
+    "group_name": "B. Set Kegawatdaruratan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1109,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q1109"
+      },
+      {
+        "q_num": 1110,
+        "label": "Gunting bedah jaringan lengkung ujung tajam",
+        "key": "peralatan_q1110"
+      },
+      {
+        "q_num": 1111,
+        "label": "Gunting bedah jaringan lengkung ujung tumpul",
+        "key": "peralatan_q1111"
+      },
+      {
+        "q_num": 1112,
+        "label": "Gunting bedah jaringan lurus ujung tumpul",
+        "key": "peralatan_q1112"
+      },
+      {
+        "q_num": 1113,
+        "label": "Gunting bedah jaringan lurus ujung tajam",
+        "key": "peralatan_q1113"
+      },
+      {
+        "q_num": 1114,
+        "label": "Gunting benang",
+        "key": "peralatan_q1114"
+      },
+      {
+        "q_num": 1115,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q1115"
+      },
+      {
+        "q_num": 1116,
+        "label": "Bisturi (Mata pisau bedah)",
+        "key": "peralatan_q1116"
+      },
+      {
+        "q_num": 1117,
+        "label": "Termometer digital",
+        "key": "peralatan_q1117"
+      },
+      {
+        "q_num": 1118,
+        "label": "Klem arteri jaringan bengkok",
+        "key": "peralatan_q1118"
+      },
+      {
+        "q_num": 1119,
+        "label": "Klem arteri jaringan lurus",
+        "key": "peralatan_q1119"
+      },
+      {
+        "q_num": 1120,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q1120"
+      },
+      {
+        "q_num": 1121,
+        "label": "Klem atau Pemegang jarum jahit (Mayo hegar, Needle holder matheiu)",
+        "key": "peralatan_q1121"
+      },
+      {
+        "q_num": 1122,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q1122"
+      },
+      {
+        "q_num": 1123,
+        "label": "Skalpel handle",
+        "key": "peralatan_q1123"
+      },
+      {
+        "q_num": 1124,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 lingkaran penampang bulat",
+        "key": "peralatan_q1124"
+      },
+      {
+        "q_num": 1125,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 1/2 lingkaran penampang segitiga",
+        "key": "peralatan_q1125"
+      },
+      {
+        "q_num": 1126,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 3/8 lingkaran penampang bulat",
+        "key": "peralatan_q1126"
+      },
+      {
+        "q_num": 1127,
+        "label": "Jarum dan benang jahit non traumatik, lengkung, 3/8 lingkaran penampang segitiga",
+        "key": "peralatan_q1127"
+      },
+      {
+        "q_num": 1128,
+        "label": "Kotak penyimpanan jarum atau pisau bekas (Safety box)",
+        "key": "peralatan_q1128"
+      },
+      {
+        "q_num": 1129,
+        "label": "Pinset anatomis panjang",
+        "key": "peralatan_q1129"
+      },
+      {
+        "q_num": 1130,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q1130"
+      },
+      {
+        "q_num": 1131,
+        "label": "Pinset bedah panjang",
+        "key": "peralatan_q1131"
+      },
+      {
+        "q_num": 1132,
+        "label": "Pinset bedah pendek",
+        "key": "peralatan_q1132"
+      },
+      {
+        "q_num": 1133,
+        "label": "Klem linen Backhauss",
+        "key": "peralatan_q1133"
+      },
+      {
+        "q_num": 1134,
+        "label": "Bag valve mask dengan peep untuk neonatus (balon sungkup dengan katup peep)",
+        "key": "peralatan_q1134"
+      },
+      {
+        "q_num": 1135,
+        "label": "Bag valve mask (tabung sungkup dengan katup untuk resusitasi) untuk anak",
+        "key": "peralatan_q1135"
+      },
+      {
+        "q_num": 1136,
+        "label": "Bag valve mask (tabung sungkup dengan katup untuk resusitasi) untuk dewasa",
+        "key": "peralatan_q1136"
+      },
+      {
+        "q_num": 1137,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q1137"
+      },
+      {
+        "q_num": 1138,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q1138"
+      },
+      {
+        "q_num": 1139,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q1139"
+      },
+      {
+        "q_num": 1140,
+        "label": "Kasa non steril",
+        "key": "peralatan_q1140"
+      },
+      {
+        "q_num": 1141,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q1141"
+      },
+      {
+        "q_num": 1142,
+        "label": "Pispot anak",
+        "key": "peralatan_q1142"
+      },
+      {
+        "q_num": 1143,
+        "label": "Pispot dewasa",
+        "key": "peralatan_q1143"
+      },
+      {
+        "q_num": 1144,
+        "label": "Pispot fraktur",
+        "key": "peralatan_q1144"
+      },
+      {
+        "q_num": 1145,
+        "label": "Pispot pria/urinal",
+        "key": "peralatan_q1145"
+      },
+      {
+        "q_num": 1146,
+        "label": "Torniket, Pembendung pembuluh darah vena/Tourniquet",
+        "key": "peralatan_q1146"
+      },
+      {
+        "q_num": 1147,
+        "label": "Alkohol",
+        "key": "peralatan_q1147"
+      },
+      {
+        "q_num": 1148,
+        "label": "Bantal",
+        "key": "peralatan_q1148"
+      },
+      {
+        "q_num": 1149,
+        "label": "Baskom",
+        "key": "peralatan_q1149"
+      },
+      {
+        "q_num": 1150,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1150"
+      },
+      {
+        "q_num": 1151,
+        "label": "Handuk Kecil",
+        "key": "peralatan_q1151"
+      },
+      {
+        "q_num": 1152,
+        "label": "Doek (Drape) kecil",
+        "key": "peralatan_q1152"
+      },
+      {
+        "q_num": 1153,
+        "label": "Doek (Drape) sedang",
+        "key": "peralatan_q1153"
+      },
+      {
+        "q_num": 1154,
+        "label": "Doek (Drape) besar",
+        "key": "peralatan_q1154"
+      },
+      {
+        "q_num": 1155,
+        "label": "Doek bolong (Drape) kecil",
+        "key": "peralatan_q1155"
+      },
+      {
+        "q_num": 1156,
+        "label": "Doek bolong (Drape) sedang",
+        "key": "peralatan_q1156"
+      },
+      {
+        "q_num": 1157,
+        "label": "Doek bolong (Drape) besar",
+        "key": "peralatan_q1157"
+      },
+      {
+        "q_num": 1158,
+        "label": "Handuk Bayi",
+        "key": "peralatan_q1158"
+      },
+      {
+        "q_num": 1159,
+        "label": "Kaca pembesar",
+        "key": "peralatan_q1159"
+      },
+      {
+        "q_num": 1160,
+        "label": "Kain penutup meja mayo",
+        "key": "peralatan_q1160"
+      },
+      {
+        "q_num": 1161,
+        "label": "Lap untuk mandi pasien",
+        "key": "peralatan_q1161"
+      },
+      {
+        "q_num": 1162,
+        "label": "Lemari kecil pasien",
+        "key": "peralatan_q1162"
+      },
+      {
+        "q_num": 1163,
+        "label": "Perlak penyerap",
+        "key": "peralatan_q1163"
+      },
+      {
+        "q_num": 1164,
+        "label": "Plester dengan pad",
+        "key": "peralatan_q1164"
+      },
+      {
+        "q_num": 1165,
+        "label": "Plester perekat non pad",
+        "key": "peralatan_q1165"
+      },
+      {
+        "q_num": 1166,
+        "label": "Sarung bantal",
+        "key": "peralatan_q1166"
+      },
+      {
+        "q_num": 1167,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q1167"
+      },
+      {
+        "q_num": 1168,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q1168"
+      },
+      {
+        "q_num": 1169,
+        "label": "Selimut",
+        "key": "peralatan_q1169"
+      },
+      {
+        "q_num": 1170,
+        "label": "Selimut bayi",
+        "key": "peralatan_q1170"
+      },
+      {
+        "q_num": 1171,
+        "label": "Sikat tangan",
+        "key": "peralatan_q1171"
+      },
+      {
+        "q_num": 1172,
+        "label": "Spalk",
+        "key": "peralatan_q1172"
+      },
+      {
+        "q_num": 1173,
+        "label": "Sprei",
+        "key": "peralatan_q1173"
+      },
+      {
+        "q_num": 1174,
+        "label": "Sprei kecil",
+        "key": "peralatan_q1174"
+      },
+      {
+        "q_num": 1175,
+        "label": "Spuit ukuran 1 cc",
+        "key": "peralatan_q1175"
+      },
+      {
+        "q_num": 1176,
+        "label": "Spuit ukuran 3 cc",
+        "key": "peralatan_q1176"
+      },
+      {
+        "q_num": 1177,
+        "label": "Spuit ukuran 5 cc",
+        "key": "peralatan_q1177"
+      },
+      {
+        "q_num": 1178,
+        "label": "Spuit ukuran 10 cc",
+        "key": "peralatan_q1178"
+      },
+      {
+        "q_num": 1179,
+        "label": "Spuit ukuran 20 cc",
+        "key": "peralatan_q1179"
+      },
+      {
+        "q_num": 1180,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1180"
+      },
+      {
+        "q_num": 1181,
+        "label": "Wing needle",
+        "key": "peralatan_q1181"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Rawat Inap",
+    "group_name": "C. Set Pemeriksaan",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1182,
+        "label": "Tensimeter",
+        "key": "peralatan_q1182"
+      },
+      {
+        "q_num": 1183,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q1183"
+      },
+      {
+        "q_num": 1184,
+        "label": "Manset tensimeter bayi/neonatus",
+        "key": "peralatan_q1184"
+      },
+      {
+        "q_num": 1185,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q1185"
+      },
+      {
+        "q_num": 1186,
+        "label": "Termometer digital",
+        "key": "peralatan_q1186"
+      },
+      {
+        "q_num": 1187,
+        "label": "Stetoskop",
+        "key": "peralatan_q1187"
+      },
+      {
+        "q_num": 1188,
+        "label": "Stetoskop bayi",
+        "key": "peralatan_q1188"
+      },
+      {
+        "q_num": 1189,
+        "label": "Stetoskop neonatus",
+        "key": "peralatan_q1189"
+      },
+      {
+        "q_num": 1190,
+        "label": "Acute Respiratory Infection (ARI)",
+        "key": "peralatan_q1190"
+      },
+      {
+        "q_num": 1191,
+        "label": "Lampu periksa dengan baterai",
+        "key": "peralatan_q1191"
+      }
+    ]
+  },
+  {
+    "main_section": "Ruang Klaster Penanggulangan Penyakit Menular",
+    "group_name": "Set Penanggulangan Penyakit Menular",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1192,
+        "label": "Spray Can*",
+        "key": "peralatan_q1192"
+      },
+      {
+        "q_num": 1193,
+        "label": "Goggle/Medical goggles",
+        "key": "peralatan_q1193"
+      },
+      {
+        "q_num": 1194,
+        "label": "Hazmat",
+        "key": "peralatan_q1194"
+      },
+      {
+        "q_num": 1195,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q1195"
+      },
+      {
+        "q_num": 1196,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q1196"
+      },
+      {
+        "q_num": 1197,
+        "label": "Sarung tangan steril/Surgical glove",
+        "key": "peralatan_q1197"
+      },
+      {
+        "q_num": 1198,
+        "label": "Sepatu boot",
+        "key": "peralatan_q1198"
+      },
+      {
+        "q_num": 1199,
+        "label": "Cairan antiseptik tangan (Hand hygiene, Handsrub antiseptic)",
+        "key": "peralatan_q1199"
+      },
+      {
+        "q_num": 1200,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q1200"
+      },
+      {
+        "q_num": 1201,
+        "label": "Buku pedoman PE/Buku saku tracing",
+        "key": "peralatan_q1201"
+      },
+      {
+        "q_num": 1202,
+        "label": "Form WASH",
+        "key": "peralatan_q1202"
+      },
+      {
+        "q_num": 1203,
+        "label": "Alat tulis",
+        "key": "peralatan_q1203"
+      }
+    ]
+  },
+  {
+    "main_section": "9. Ruang Fisioterapi**",
+    "group_name": "A. Set Pengkajian Fisik Dasar Penyandang Disabilitas",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1204,
+        "label": "Tensimeter",
+        "key": "peralatan_q1204"
+      },
+      {
+        "q_num": 1205,
+        "label": "Stetoskop",
+        "key": "peralatan_q1205"
+      },
+      {
+        "q_num": 1206,
+        "label": "Timbangan kursi roda",
+        "key": "peralatan_q1206"
+      },
+      {
+        "q_num": 1207,
+        "label": "Palu refleks",
+        "key": "peralatan_q1207"
+      },
+      {
+        "q_num": 1208,
+        "label": "Skinfold calliper",
+        "key": "peralatan_q1208"
+      },
+      {
+        "q_num": 1209,
+        "label": "Goniometer",
+        "key": "peralatan_q1209"
+      },
+      {
+        "q_num": 1210,
+        "label": "Termometer digital",
+        "key": "peralatan_q1210"
+      },
+      {
+        "q_num": 1211,
+        "label": "Torniket, Pembendung pembuluh darah vena/Tourniquet",
+        "key": "peralatan_q1211"
+      },
+      {
+        "q_num": 1212,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q1212"
+      },
+      {
+        "q_num": 1213,
+        "label": "Cermin Sikap",
+        "key": "peralatan_q1213"
+      },
+      {
+        "q_num": 1214,
+        "label": "Meteran",
+        "key": "peralatan_q1214"
+      },
+      {
+        "q_num": 1215,
+        "label": "Snorboard",
+        "key": "peralatan_q1215"
+      },
+      {
+        "q_num": 1216,
+        "label": "Pulse oximetri dewasa",
+        "key": "peralatan_q1216"
+      },
+      {
+        "q_num": 1217,
+        "label": "Timbangan badan",
+        "key": "peralatan_q1217"
+      }
+    ]
+  },
+  {
+    "main_section": "9. Ruang Fisioterapi**",
+    "group_name": "B. Set Terapi Latih/Modalitas Penyandang Disabilitas",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1218,
+        "label": "Kruk",
+        "key": "peralatan_q1218"
+      },
+      {
+        "q_num": 1219,
+        "label": "Tripod",
+        "key": "peralatan_q1219"
+      },
+      {
+        "q_num": 1220,
+        "label": "Walker Anak",
+        "key": "peralatan_q1220"
+      },
+      {
+        "q_num": 1221,
+        "label": "Walker Dewasa",
+        "key": "peralatan_q1221"
+      },
+      {
+        "q_num": 1222,
+        "label": "Kursi Roda",
+        "key": "peralatan_q1222"
+      },
+      {
+        "q_num": 1223,
+        "label": "Bosu/Wobble Board",
+        "key": "peralatan_q1223"
+      },
+      {
+        "q_num": 1224,
+        "label": "Finger Ladder",
+        "key": "peralatan_q1224"
+      },
+      {
+        "q_num": 1225,
+        "label": "Sand Bag",
+        "key": "peralatan_q1225"
+      },
+      {
+        "q_num": 1226,
+        "label": "Gym ball",
+        "key": "peralatan_q1226"
+      },
+      {
+        "q_num": 1227,
+        "label": "Matras",
+        "key": "peralatan_q1227"
+      },
+      {
+        "q_num": 1228,
+        "label": "Flash card",
+        "key": "peralatan_q1228"
+      },
+      {
+        "q_num": 1229,
+        "label": "Model Konsep Bentuk, Warna dan Ukuran, buah, hewan, alat transportasi, tumbuhan",
+        "key": "peralatan_q1229"
+      },
+      {
+        "q_num": 1230,
+        "label": "Hot/Cold Pack",
+        "key": "peralatan_q1230"
+      },
+      {
+        "q_num": 1231,
+        "label": "Infra red",
+        "key": "peralatan_q1231"
+      },
+      {
+        "q_num": 1232,
+        "label": "TENS Portable",
+        "key": "peralatan_q1232"
+      }
+    ]
+  },
+  {
+    "main_section": "10. Ruang Pelayanan Kesehatan Tradisional**",
+    "group_name": "A. Set Kesehatan Tradisional",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1233,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q1233"
+      },
+      {
+        "q_num": 1234,
+        "label": "Kotak penyimpanan jarum atau pisau bekas (Safety box)",
+        "key": "peralatan_q1234"
+      },
+      {
+        "q_num": 1235,
+        "label": "Jarum Akupunktur 0.5 cun",
+        "key": "peralatan_q1235"
+      },
+      {
+        "q_num": 1236,
+        "label": "Jarum akupunktur 1 cun",
+        "key": "peralatan_q1236"
+      },
+      {
+        "q_num": 1237,
+        "label": "Jarum akupunktur 1.5 cun",
+        "key": "peralatan_q1237"
+      },
+      {
+        "q_num": 1238,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q1238"
+      },
+      {
+        "q_num": 1239,
+        "label": "Elektrostimulator",
+        "key": "peralatan_q1239"
+      },
+      {
+        "q_num": 1240,
+        "label": "Minyak Atsiri (Essential Oil)",
+        "key": "peralatan_q1240"
+      },
+      {
+        "q_num": 1241,
+        "label": "Minyak zaitun (Extra virgin olive oil)",
+        "key": "peralatan_q1241"
+      },
+      {
+        "q_num": 1242,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q1242"
+      },
+      {
+        "q_num": 1243,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1243"
+      }
+    ]
+  },
+  {
+    "main_section": "11. Ruang Komunikasi, Informasi dan Edukasi (KIE)",
+    "group_name": "A. Set KIE",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1244,
+        "label": "Pompa ASI",
+        "key": "peralatan_q1244"
+      },
+      {
+        "q_num": 1245,
+        "label": "Alat deteksi dini perkembangan/SDIDTK",
+        "key": "peralatan_q1245"
+      },
+      {
+        "q_num": 1246,
+        "label": "Alat peraga cara menyusui yang benar (boneka dan fantom payudara)",
+        "key": "peralatan_q1246"
+      },
+      {
+        "q_num": 1247,
+        "label": "Konseling menyusui Kit (PP33 tahun 2012) (boneka, model payudara, cup feeder, gelas, NGT, Spuit 20 cc sebanyak 2 buah)",
+        "key": "peralatan_q1247"
+      },
+      {
+        "q_num": 1248,
+        "label": "Baju kangguru/Kain panjang",
+        "key": "peralatan_q1248"
+      },
+      {
+        "q_num": 1249,
+        "label": "Kain bedong",
+        "key": "peralatan_q1249"
+      },
+      {
+        "q_num": 1250,
+        "label": "Alat Permainan Edukatif (APE)",
+        "key": "peralatan_q1250"
+      },
+      {
+        "q_num": 1251,
+        "label": "Bagan dan Form HEEADSSS (Home, Education&amp;Employement, Eating&amp;Exercise, Activities&amp;Peer Relationship, Drug Used, Sexuality, Suicide&amp;Depression, Safety)",
+        "key": "peralatan_q1251"
+      },
+      {
+        "q_num": 1252,
+        "label": "Boneka bayi",
+        "key": "peralatan_q1252"
+      },
+      {
+        "q_num": 1253,
+        "label": "Boneka kespro",
+        "key": "peralatan_q1253"
+      },
+      {
+        "q_num": 1254,
+        "label": "Celemek kespro perempuan dan lakilaki",
+        "key": "peralatan_q1254"
+      },
+      {
+        "q_num": 1255,
+        "label": "Fantom panggul pria",
+        "key": "peralatan_q1255"
+      },
+      {
+        "q_num": 1256,
+        "label": "Fantom panggul wanita",
+        "key": "peralatan_q1256"
+      },
+      {
+        "q_num": 1257,
+        "label": "Gambar panggul laki-laki dan perempuan",
+        "key": "peralatan_q1257"
+      },
+      {
+        "q_num": 1258,
+        "label": "Gambar anatomi gigi",
+        "key": "peralatan_q1258"
+      },
+      {
+        "q_num": 1259,
+        "label": "Fantom gigi anak",
+        "key": "peralatan_q1259"
+      },
+      {
+        "q_num": 1260,
+        "label": "Fantom gigi dewasa",
+        "key": "peralatan_q1260"
+      },
+      {
+        "q_num": 1261,
+        "label": "Gambar anatomi mata",
+        "key": "peralatan_q1261"
+      },
+      {
+        "q_num": 1262,
+        "label": "Fantom mata ukuran asli",
+        "key": "peralatan_q1262"
+      },
+      {
+        "q_num": 1263,
+        "label": "Fantom mata ukuran besar (Fiberglass)",
+        "key": "peralatan_q1263"
+      },
+      {
+        "q_num": 1264,
+        "label": "Kartu catin sehat",
+        "key": "peralatan_q1264"
+      },
+      {
+        "q_num": 1265,
+        "label": "Kartu KB",
+        "key": "peralatan_q1265"
+      },
+      {
+        "q_num": 1266,
+        "label": "KLOP KB",
+        "key": "peralatan_q1266"
+      },
+      {
+        "q_num": 1267,
+        "label": "Food model",
+        "key": "peralatan_q1267"
+      },
+      {
+        "q_num": 1268,
+        "label": "Model Isi Piringku",
+        "key": "peralatan_q1268"
+      },
+      {
+        "q_num": 1269,
+        "label": "Home economic set (gelas ukur, termos, sendok, piring, gelas dengan penutup, panci, kompor, spuit 10 cc)",
+        "key": "peralatan_q1269"
+      },
+      {
+        "q_num": 1270,
+        "label": "Biblioterapi",
+        "key": "peralatan_q1270"
+      },
+      {
+        "q_num": 1271,
+        "label": "Papan tulis Putih",
+        "key": "peralatan_q1271"
+      },
+      {
+        "q_num": 1272,
+        "label": "FlipChart dan Stand",
+        "key": "peralatan_q1272"
+      },
+      {
+        "q_num": 1273,
+        "label": "Laptop",
+        "key": "peralatan_q1273"
+      },
+      {
+        "q_num": 1274,
+        "label": "Proyektor/LCD Proyektor",
+        "key": "peralatan_q1274"
+      },
+      {
+        "q_num": 1275,
+        "label": "Screen/Layar",
+        "key": "peralatan_q1275"
+      },
+      {
+        "q_num": 1276,
+        "label": "Kabel tambahan 20 meter",
+        "key": "peralatan_q1276"
+      },
+      {
+        "q_num": 1277,
+        "label": "Megaphone/Public address system",
+        "key": "peralatan_q1277"
+      },
+      {
+        "q_num": 1278,
+        "label": "Kamera",
+        "key": "peralatan_q1278"
+      },
+      {
+        "q_num": 1279,
+        "label": "Lemari alat",
+        "key": "peralatan_q1279"
+      },
+      {
+        "q_num": 1280,
+        "label": "Banner",
+        "key": "peralatan_q1280"
+      },
+      {
+        "q_num": 1281,
+        "label": "Brosur",
+        "key": "peralatan_q1281"
+      },
+      {
+        "q_num": 1282,
+        "label": "Leaflet",
+        "key": "peralatan_q1282"
+      },
+      {
+        "q_num": 1283,
+        "label": "Lembar balik terkait program",
+        "key": "peralatan_q1283"
+      },
+      {
+        "q_num": 1284,
+        "label": "Media KIE terkait program",
+        "key": "peralatan_q1284"
+      },
+      {
+        "q_num": 1285,
+        "label": "Buku pedoman terkait program",
+        "key": "peralatan_q1285"
+      },
+      {
+        "q_num": 1286,
+        "label": "Papan informasi",
+        "key": "peralatan_q1286"
+      },
+      {
+        "q_num": 1287,
+        "label": "Media audiovisual",
+        "key": "peralatan_q1287"
+      },
+      {
+        "q_num": 1288,
+        "label": "Poster",
+        "key": "peralatan_q1288"
+      },
+      {
+        "q_num": 1289,
+        "label": "Portable generator",
+        "key": "peralatan_q1289"
+      },
+      {
+        "q_num": 1290,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1290"
+      },
+      {
+        "q_num": 1291,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1291"
+      }
+    ]
+  },
+  {
+    "main_section": "12. Ruang ASI",
+    "group_name": "A. Set ASI",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1292,
+        "label": "Pompa ASI",
+        "key": "peralatan_q1292"
+      },
+      {
+        "q_num": 1293,
+        "label": "Lemari pendingin",
+        "key": "peralatan_q1293"
+      },
+      {
+        "q_num": 1294,
+        "label": "Sterilisator botol",
+        "key": "peralatan_q1294"
+      },
+      {
+        "q_num": 1295,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1295"
+      },
+      {
+        "q_num": 1296,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q1296"
+      },
+      {
+        "q_num": 1297,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1297"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "a. Kit Puskesmas Keliling",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 1298,
+        "label": "Kursi gigi lapangan",
+        "key": "peralatan_q1298"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "Set Pemeriksaan Luar Gedung",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1299,
+        "label": "Tensimeter",
+        "key": "peralatan_q1299"
+      },
+      {
+        "q_num": 1300,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q1300"
+      },
+      {
+        "q_num": 1301,
+        "label": "Manset tensimeter bayi/neonatus",
+        "key": "peralatan_q1301"
+      },
+      {
+        "q_num": 1302,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q1302"
+      },
+      {
+        "q_num": 1303,
+        "label": "Termometer digital",
+        "key": "peralatan_q1303"
+      },
+      {
+        "q_num": 1304,
+        "label": "Stetoskop bayi",
+        "key": "peralatan_q1304"
+      },
+      {
+        "q_num": 1305,
+        "label": "Stetoskop",
+        "key": "peralatan_q1305"
+      },
+      {
+        "q_num": 1306,
+        "label": "Penahan lidah",
+        "key": "peralatan_q1306"
+      },
+      {
+        "q_num": 1307,
+        "label": "Timbangan bayi digital",
+        "key": "peralatan_q1307"
+      },
+      {
+        "q_num": 1308,
+        "label": "Alat ukur panjang badan",
+        "key": "peralatan_q1308"
+      },
+      {
+        "q_num": 1309,
+        "label": "Timbangan badan",
+        "key": "peralatan_q1309"
+      },
+      {
+        "q_num": 1310,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q1310"
+      },
+      {
+        "q_num": 1311,
+        "label": "Meteran",
+        "key": "peralatan_q1311"
+      },
+      {
+        "q_num": 1312,
+        "label": "Lampu periksa dengan baterai",
+        "key": "peralatan_q1312"
+      },
+      {
+        "q_num": 1313,
+        "label": "Generator set mini",
+        "key": "peralatan_q1313"
+      },
+      {
+        "q_num": 1314,
+        "label": "Laptop",
+        "key": "peralatan_q1314"
+      },
+      {
+        "q_num": 1315,
+        "label": "LCD Projector",
+        "key": "peralatan_q1315"
+      },
+      {
+        "q_num": 1316,
+        "label": "Microphone tanpa kabel",
+        "key": "peralatan_q1316"
+      },
+      {
+        "q_num": 1317,
+        "label": "Pemutar VCD/DVD dan karaoke yang kompatibel dengan berbagai media",
+        "key": "peralatan_q1317"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "Set Kegawatdaruratan Luar Gedung",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1319,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q1319"
+      },
+      {
+        "q_num": 1320,
+        "label": "Emesis basin (Nierbekken, Kidney Bowl Manual Surgical Instrument)",
+        "key": "peralatan_q1320"
+      },
+      {
+        "q_num": 1321,
+        "label": "Benang Silk",
+        "key": "peralatan_q1321"
+      },
+      {
+        "q_num": 1322,
+        "label": "Benang chromic catgut",
+        "key": "peralatan_q1322"
+      },
+      {
+        "q_num": 1323,
+        "label": "Gunting bedah jaringan lengkung ujung tajam",
+        "key": "peralatan_q1323"
+      },
+      {
+        "q_num": 1324,
+        "label": "Gunting bedah jaringan lengkung ujung tumpul",
+        "key": "peralatan_q1324"
+      },
+      {
+        "q_num": 1325,
+        "label": "Gunting pembalut/Verband",
+        "key": "peralatan_q1325"
+      },
+      {
+        "q_num": 1326,
+        "label": "Skalpel handle",
+        "key": "peralatan_q1326"
+      },
+      {
+        "q_num": 1327,
+        "label": "Klem atau Pemegang jarum jahit (Mayo Hegar, Needle holder Matheiu)",
+        "key": "peralatan_q1327"
+      },
+      {
+        "q_num": 1328,
+        "label": "Klem kasa (Korentang) bengkok",
+        "key": "peralatan_q1328"
+      },
+      {
+        "q_num": 1329,
+        "label": "Silinder korentang",
+        "key": "peralatan_q1329"
+      },
+      {
+        "q_num": 1330,
+        "label": "Pinset anatomis Panjang",
+        "key": "peralatan_q1330"
+      },
+      {
+        "q_num": 1331,
+        "label": "Pinset anatomis pendek",
+        "key": "peralatan_q1331"
+      },
+      {
+        "q_num": 1332,
+        "label": "Kom dengan tutup",
+        "key": "peralatan_q1332"
+      },
+      {
+        "q_num": 1333,
+        "label": "Pen lancet",
+        "key": "peralatan_q1333"
+      },
+      {
+        "q_num": 1334,
+        "label": "Kotak penyimpan jarum atau pisau bekas (Safety box)",
+        "key": "peralatan_q1334"
+      },
+      {
+        "q_num": 1335,
+        "label": "Semprit gliserin",
+        "key": "peralatan_q1335"
+      },
+      {
+        "q_num": 1336,
+        "label": "Torniket, Pembendung pembuluh darah vena/Tourniquet",
+        "key": "peralatan_q1336"
+      },
+      {
+        "q_num": 1337,
+        "label": "Baskom",
+        "key": "peralatan_q1337"
+      },
+      {
+        "q_num": 1338,
+        "label": "Kain balut segitiga (Mitella)",
+        "key": "peralatan_q1338"
+      },
+      {
+        "q_num": 1339,
+        "label": "Kateter urine",
+        "key": "peralatan_q1339"
+      },
+      {
+        "q_num": 1340,
+        "label": "Lidi kapas steril",
+        "key": "peralatan_q1340"
+      },
+      {
+        "q_num": 1341,
+        "label": "Pot spesimen",
+        "key": "peralatan_q1341"
+      },
+      {
+        "q_num": 1342,
+        "label": "Spalk",
+        "key": "peralatan_q1342"
+      },
+      {
+        "q_num": 1343,
+        "label": "Spuit",
+        "key": "peralatan_q1343"
+      },
+      {
+        "q_num": 1344,
+        "label": "Tromol kasa/linen",
+        "key": "peralatan_q1344"
+      },
+      {
+        "q_num": 1345,
+        "label": "Toples kapas/Kasa steril",
+        "key": "peralatan_q1345"
+      },
+      {
+        "q_num": 1346,
+        "label": "Kapas/Kapas serap medis",
+        "key": "peralatan_q1346"
+      },
+      {
+        "q_num": 1347,
+        "label": "Kasa hidrofil steril",
+        "key": "peralatan_q1347"
+      },
+      {
+        "q_num": 1348,
+        "label": "Kasa",
+        "key": "peralatan_q1348"
+      },
+      {
+        "q_num": 1349,
+        "label": "Tandu Lipat",
+        "key": "peralatan_q1349"
+      },
+      {
+        "q_num": 1350,
+        "label": "Botol mulut lebar",
+        "key": "peralatan_q1350"
+      },
+      {
+        "q_num": 1351,
+        "label": "Botol mulut semprit dengan tutup ulir",
+        "key": "peralatan_q1351"
+      },
+      {
+        "q_num": 1352,
+        "label": "Gelas pengukur",
+        "key": "peralatan_q1352"
+      },
+      {
+        "q_num": 1353,
+        "label": "Apron (Celemek)",
+        "key": "peralatan_q1353"
+      },
+      {
+        "q_num": 1354,
+        "label": "Masker medis, Masker bedah",
+        "key": "peralatan_q1354"
+      },
+      {
+        "q_num": 1355,
+        "label": "Sarung tangan non steril",
+        "key": "peralatan_q1355"
+      },
+      {
+        "q_num": 1356,
+        "label": "Sarung tangan steril",
+        "key": "peralatan_q1356"
+      },
+      {
+        "q_num": 1357,
+        "label": "Alkohol",
+        "key": "peralatan_q1357"
+      },
+      {
+        "q_num": 1358,
+        "label": "Kapas alkohol",
+        "key": "peralatan_q1358"
+      },
+      {
+        "q_num": 1359,
+        "label": "Cairan desinfektan atau Povidone Iodine",
+        "key": "peralatan_q1359"
+      },
+      {
+        "q_num": 1360,
+        "label": "Cairan antiseptik tangan",
+        "key": "peralatan_q1360"
+      },
+      {
+        "q_num": 1361,
+        "label": "Mangkuk untuk larutan (Dappen glas)",
+        "key": "peralatan_q1361"
+      },
+      {
+        "q_num": 1362,
+        "label": "Sabun tangan atau antiseptic",
+        "key": "peralatan_q1362"
+      },
+      {
+        "q_num": 1363,
+        "label": "Tempat sampah tertutup yang dilengkapi dengan injakan pembuka tutup",
+        "key": "peralatan_q1363"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "Set Peralatan Gigi dan Mulut di Luar Gedung - 1. Atraumatic Restorative Treatment (ART)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1364,
+        "label": "Batu Asah",
+        "key": "peralatan_q1364"
+      },
+      {
+        "q_num": 1365,
+        "label": "Double ended applier and carver",
+        "key": "peralatan_q1365"
+      },
+      {
+        "q_num": 1366,
+        "label": "Ekskavator berbentuk sendok ukuran kecil (Spoon Excavator Small)",
+        "key": "peralatan_q1366"
+      },
+      {
+        "q_num": 1367,
+        "label": "Ekskavator berbentuk sendok ukuran sedang (Spoon Excavator Medium)",
+        "key": "peralatan_q1367"
+      },
+      {
+        "q_num": 1368,
+        "label": "Ekskavator berbentuk sendok ukuran besar (Spoon Excavator Large)",
+        "key": "peralatan_q1368"
+      },
+      {
+        "q_num": 1369,
+        "label": "Enamel acces cutter",
+        "key": "peralatan_q1369"
+      },
+      {
+        "q_num": 1370,
+        "label": "Hatchet",
+        "key": "peralatan_q1370"
+      },
+      {
+        "q_num": 1371,
+        "label": "Spatula Plastik",
+        "key": "peralatan_q1371"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "Set Peralatan Gigi dan Mulut di Luar Gedung - 2. Pembersihan karang gigi (Scaling)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1372,
+        "label": "Bein lurus besar",
+        "key": "peralatan_q1372"
+      },
+      {
+        "q_num": 1373,
+        "label": "Bein lurus kecil",
+        "key": "peralatan_q1373"
+      },
+      {
+        "q_num": 1374,
+        "label": "Kaca mulut datar tanpa tangkai",
+        "key": "peralatan_q1374"
+      },
+      {
+        "q_num": 1375,
+        "label": "Pinset gigi",
+        "key": "peralatan_q1375"
+      },
+      {
+        "q_num": 1376,
+        "label": "Skeler standar, bentuk bulan sabit (Tipe sickle)",
+        "key": "peralatan_q1376"
+      },
+      {
+        "q_num": 1377,
+        "label": "Skeler standar, bentuk cangkul kanan (Tipe chisel/mesial)",
+        "key": "peralatan_q1377"
+      },
+      {
+        "q_num": 1378,
+        "label": "Skeler standar, bentuk cangkul kiri (Tipe chisel/distal)",
+        "key": "peralatan_q1378"
+      },
+      {
+        "q_num": 1379,
+        "label": "Skeler standar, bentuk tombak (Tipe hoe)",
+        "key": "peralatan_q1379"
+      },
+      {
+        "q_num": 1380,
+        "label": "Skeler standar, black kiri dan kanan (Tipe hoe)",
+        "key": "peralatan_q1380"
+      },
+      {
+        "q_num": 1381,
+        "label": "Sonde bengkok/lengkung",
+        "key": "peralatan_q1381"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "B. Kit Usaha Kesehatan Sekolah (UKS)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1382,
+        "label": "Tensimeter",
+        "key": "peralatan_q1382"
+      },
+      {
+        "q_num": 1383,
+        "label": "Manset tensimeter anak",
+        "key": "peralatan_q1383"
+      },
+      {
+        "q_num": 1384,
+        "label": "Manset tensimeter dewasa",
+        "key": "peralatan_q1384"
+      },
+      {
+        "q_num": 1385,
+        "label": "Termometer digital",
+        "key": "peralatan_q1385"
+      },
+      {
+        "q_num": 1386,
+        "label": "Stetoskop",
+        "key": "peralatan_q1386"
+      },
+      {
+        "q_num": 1387,
+        "label": "Palu refleks",
+        "key": "peralatan_q1387"
+      },
+      {
+        "q_num": 1388,
+        "label": "Penahan lidah",
+        "key": "peralatan_q1388"
+      },
+      {
+        "q_num": 1389,
+        "label": "Timbangan badan",
+        "key": "peralatan_q1389"
+      },
+      {
+        "q_num": 1390,
+        "label": "Alat ukur tinggi badan",
+        "key": "peralatan_q1390"
+      },
+      {
+        "q_num": 1391,
+        "label": "Meteran",
+        "key": "peralatan_q1391"
+      },
+      {
+        "q_num": 1392,
+        "label": "Lampu Periksa dengan baterai",
+        "key": "peralatan_q1392"
+      },
+      {
+        "q_num": 1393,
+        "label": "Toples Kapas/Kasa Steril",
+        "key": "peralatan_q1393"
+      },
+      {
+        "q_num": 1394,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q1394"
+      },
+      {
+        "q_num": 1395,
+        "label": "Corong telinga (Spekulum telinga) kecil",
+        "key": "peralatan_q1395"
+      },
+      {
+        "q_num": 1396,
+        "label": "Corong telinga (Spekulum telinga) sedang",
+        "key": "peralatan_q1396"
+      },
+      {
+        "q_num": 1397,
+        "label": "Corong telinga (Spekulum telinga) besar",
+        "key": "peralatan_q1397"
+      },
+      {
+        "q_num": 1398,
+        "label": "Garputala 512 Hz",
+        "key": "peralatan_q1398"
+      },
+      {
+        "q_num": 1399,
+        "label": "Garputala 1024 Hz",
+        "key": "peralatan_q1399"
+      },
+      {
+        "q_num": 1400,
+        "label": "Garputala 2048 Hz",
+        "key": "peralatan_q1400"
+      },
+      {
+        "q_num": 1401,
+        "label": "Kait dan kuret serumen",
+        "key": "peralatan_q1401"
+      },
+      {
+        "q_num": 1402,
+        "label": "Pinhole",
+        "key": "peralatan_q1402"
+      },
+      {
+        "q_num": 1403,
+        "label": "Otoskop",
+        "key": "peralatan_q1403"
+      },
+      {
+        "q_num": 1404,
+        "label": "Spekulum hidung",
+        "key": "peralatan_q1404"
+      },
+      {
+        "q_num": 1405,
+        "label": "Lembar Snellen",
+        "key": "peralatan_q1405"
+      },
+      {
+        "q_num": 1406,
+        "label": "Buku tes Ishihara",
+        "key": "peralatan_q1406"
+      },
+      {
+        "q_num": 1407,
+        "label": "Mortir",
+        "key": "peralatan_q1407"
+      },
+      {
+        "q_num": 1408,
+        "label": "Buku Rapor Kesehatanku",
+        "key": "peralatan_q1408"
+      },
+      {
+        "q_num": 1409,
+        "label": "Kuesioner SDQ",
+        "key": "peralatan_q1409"
+      },
+      {
+        "q_num": 1410,
+        "label": "Tes tempat kit",
+        "key": "peralatan_q1410"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "C. Kit Usaha Kesehatan Gigi Sekolah (UKGS)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1411,
+        "label": "Ekskavator berbentuk sendok ukuran kecil",
+        "key": "peralatan_q1411"
+      },
+      {
+        "q_num": 1412,
+        "label": "Ekskavator berbentuk sendok ukuran sedang",
+        "key": "peralatan_q1412"
+      },
+      {
+        "q_num": 1413,
+        "label": "Ekskavator berbentuk sendok ukuran besar",
+        "key": "peralatan_q1413"
+      },
+      {
+        "q_num": 1414,
+        "label": "Hatchet",
+        "key": "peralatan_q1414"
+      },
+      {
+        "q_num": 1415,
+        "label": "Spatula Plastik",
+        "key": "peralatan_q1415"
+      },
+      {
+        "q_num": 1416,
+        "label": "Batu asah",
+        "key": "peralatan_q1416"
+      },
+      {
+        "q_num": 1417,
+        "label": "Double ended applier and carver",
+        "key": "peralatan_q1417"
+      },
+      {
+        "q_num": 1418,
+        "label": "Enamel acces cutter",
+        "key": "peralatan_q1418"
+      },
+      {
+        "q_num": 1419,
+        "label": "Bak instrumen tertutup",
+        "key": "peralatan_q1419"
+      },
+      {
+        "q_num": 1420,
+        "label": "Emesis basin (Nierbekken, Kidney bowl manual surgical instrument)",
+        "key": "peralatan_q1420"
+      },
+      {
+        "q_num": 1421,
+        "label": "Kaca mulut datar tanpa tangkai",
+        "key": "peralatan_q1421"
+      },
+      {
+        "q_num": 1422,
+        "label": "Tangkai kaca mulut",
+        "key": "peralatan_q1422"
+      },
+      {
+        "q_num": 1423,
+        "label": "Pinset gigi",
+        "key": "peralatan_q1423"
+      },
+      {
+        "q_num": 1424,
+        "label": "Skeler standar, bentuk bulan sabit (Tipe sickle)",
+        "key": "peralatan_q1424"
+      },
+      {
+        "q_num": 1425,
+        "label": "Skeler standar, bentuk cangkul kanan (Tipe chisel/mesial)",
+        "key": "peralatan_q1425"
+      },
+      {
+        "q_num": 1426,
+        "label": "Skeler standar, bentuk cangkul kiri (Tipe chisel/distal)",
+        "key": "peralatan_q1426"
+      },
+      {
+        "q_num": 1427,
+        "label": "Skeler standar, bentuk tombak (Tipe hoe)",
+        "key": "peralatan_q1427"
+      },
+      {
+        "q_num": 1428,
+        "label": "Skeler standar, bentuk black kiri dan kanan",
+        "key": "peralatan_q1428"
+      },
+      {
+        "q_num": 1429,
+        "label": "Sonde bengkok/lengkung",
+        "key": "peralatan_q1429"
+      },
+      {
+        "q_num": 1430,
+        "label": "Sonde lurus",
+        "key": "peralatan_q1430"
+      },
+      {
+        "q_num": 1431,
+        "label": "Fantom gigi anak",
+        "key": "peralatan_q1431"
+      },
+      {
+        "q_num": 1432,
+        "label": "Fantom gigi dewasa",
+        "key": "peralatan_q1432"
+      },
+      {
+        "q_num": 1433,
+        "label": "Gambar anatomi gigi",
+        "key": "peralatan_q1433"
+      },
+      {
+        "q_num": 1434,
+        "label": "Mangkuk untuk larutan (Dappen glas)",
+        "key": "peralatan_q1434"
+      },
+      {
+        "q_num": 1435,
+        "label": "Tas tempat kit",
+        "key": "peralatan_q1435"
+      }
+    ]
+  },
+  {
+    "main_section": "13. Luar Gedung",
+    "group_name": "D. Kit Stimulasi Deteksi dan Intervensi Dini Tumbuh Kembang (SDIDTK)",
+    "group_type": "set",
+    "questions": [
+      {
+        "q_num": 1436,
+        "label": "Benang wol merah",
+        "key": "peralatan_q1436"
+      },
+      {
+        "q_num": 1437,
+        "label": "Bola sepak",
+        "key": "peralatan_q1437"
+      },
+      {
+        "q_num": 1438,
+        "label": "Bola tenis",
+        "key": "peralatan_q1438"
+      },
+      {
+        "q_num": 1439,
+        "label": "Boneka plastik berbaju",
+        "key": "peralatan_q1439"
+      },
+      {
+        "q_num": 1440,
+        "label": "Botol ulir",
+        "key": "peralatan_q1440"
+      },
+      {
+        "q_num": 1441,
+        "label": "Cangkir plastik",
+        "key": "peralatan_q1441"
+      },
+      {
+        "q_num": 1442,
+        "label": "Kartu bergambar MDF",
+        "key": "peralatan_q1442"
+      },
+      {
+        "q_num": 1443,
+        "label": "Kartu E 6/12 ukuran huruf E 17,6 mm, 16,8 mm, 3,52 mm",
+        "key": "peralatan_q1443"
+      },
+      {
+        "q_num": 1444,
+        "label": "Kartu E 6/60 ukuran huruf E 88 mm, 84 mm, 17,6 mm",
+        "key": "peralatan_q1444"
+      },
+      {
+        "q_num": 1445,
+        "label": "Kartu warna MDF",
+        "key": "peralatan_q1445"
+      },
+      {
+        "q_num": 1446,
+        "label": "Kertas gambar HVS",
+        "key": "peralatan_q1446"
+      },
+      {
+        "q_num": 1447,
+        "label": "Kismis/butiran kacang/uang logam kecil, atau benda kecil lainnya",
+        "key": "peralatan_q1447"
+      },
+      {
+        "q_num": 1448,
+        "label": "Kubus ukuran 2,5×2,5×2,5 cm berwarna (kuning, hijau, putih, biru dan merah)",
+        "key": "peralatan_q1448"
+      },
+      {
+        "q_num": 1449,
+        "label": "Lonceng warna bertangkai",
+        "key": "peralatan_q1449"
+      },
+      {
+        "q_num": 1450,
+        "label": "Pensil warna",
+        "key": "peralatan_q1450"
+      },
+      {
+        "q_num": 1451,
+        "label": "Rattles atau kerincingan",
+        "key": "peralatan_q1451"
+      },
+      {
+        "q_num": 1452,
+        "label": "Sapu tangan",
+        "key": "peralatan_q1452"
+      },
+      {
+        "q_num": 1453,
+        "label": "Senter",
+        "key": "peralatan_q1453"
+      },
+      {
+        "q_num": 1454,
+        "label": "Tas tempat kit",
+        "key": "peralatan_q1454"
+      }
+    ]
+  },
+  {
+    "main_section": "Persyaratan Umum Peralatan",
+    "group_name": "Persyaratan Umum",
+    "group_type": "alat_tunggal",
+    "questions": [
+      {
+        "q_num": 1455,
+        "label": "Puskesmas sudah tidak menggunakan alat kesehatan yang mengandung air raksa (Hg) untuk tensimeter, termometer, amalgam gigi.",
+        "key": "peralatan_q1455"
+      },
+      {
+        "q_num": 1456,
+        "label": "Puskesmas menggunakan alat kesehatan yang mempunyai izin edar.",
+        "key": "peralatan_q1456"
+      },
+      {
+        "q_num": 1457,
+        "label": "Alat kesehatan Puskesmas yang telah selesai digunakan diletakan pada tempatnya dalam kondisi rapi dan bersih.",
+        "key": "peralatan_q1457"
+      },
+      {
+        "q_num": 1458,
+        "label": "Puskesmas telah menggunakan alat kesehatan produk dalam negeri.",
+        "key": "peralatan_q1458"
+      }
+    ]
+  },
+  {
+    "main_section": "III.F PENGISIAN ASPAK",
+    "group_name": "ASPAK",
+    "group_type": "individual_questions",
+    "questions": [
+      {
+        "q_num": 1459,
+        "label": "Melaksanakan pengisian dan update berkala Aplikasi Sarana, Prasarana, dan Peralatan Kesehatan (ASPAK).",
+        "key": "peralatan_q1459"
+      },
+      {
+        "q_num": 1460,
+        "label": "Jika Ya, Berapa pemenuhan Standar ASPAK",
+        "key": "peralatan_q1460"
+      }
+    ]
+  }
+]
