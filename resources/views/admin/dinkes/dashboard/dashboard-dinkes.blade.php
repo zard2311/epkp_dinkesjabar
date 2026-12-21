@@ -639,14 +639,14 @@
 
              </div>{{-- end .col-12 mt-4 --}}
 
-             {{-- TOP 10 PUSKESMAS PER KLASTER & KESELURUHAN --}}
+             {{-- KLASEMEN SELURUH PUSKESMAS PER KLASTER & KESELURUHAN --}}
              <div class="row mt-3">
                  <div class="col-12 mb-4">
                      <div class="card shadow border-0" style="border-radius: 16px;">
                          <div class="card-header bg-white border-0 pb-0 pt-4 px-4">
                              <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #a0aec0;">Peringkat Capaian</span>
-                             <h3 class="mb-1" style="color: #2d3748; font-weight: 700;">Top 10 Puskesmas Per Klaster &amp; Keseluruhan</h3>
-                             <small class="text-muted">Berdasarkan data {{ $type <= 4 ? 'Triwulan '.$type : ($type == 6 ? 'Tahunan (Berbasis TW 4)' : 'Tahunan') }} {{ $year }}</small>
+                             <h3 class="mb-1" style="color: #2d3748; font-weight: 700;">Klasemen Puskesmas Per Klaster &amp; Keseluruhan</h3>
+                             <small class="text-muted">Berdasarkan data {{ $type <= 4 ? 'Triwulan '.$type : ($type == 6 ? 'Tahunan (Berbasis TW 4)' : 'Tahunan') }} {{ $year }} &bull; Menampilkan seluruh {{ count($top10Overall ?? []) }} Puskesmas</small>
 
                              {{-- Nav Tabs --}}
                              <ul class="nav nav-tabs mt-3" id="top10ClusterTabs" role="tablist" style="border-bottom: 2px solid #e2e8f0;">
@@ -688,7 +688,7 @@
 
                                  {{-- ===== TAB: REKAP KESELURUHAN ===== --}}
                                  <div class="tab-pane fade show active" id="tab-overall" role="tabpanel">
-                                     <div class="table-responsive">
+                                     <div class="table-responsive dashboard-table-scroll" style="height: auto; max-height: 560px;">
                                          <table class="table table-hover align-middle mb-0" style="font-size: 13px; border-collapse: separate; border-spacing: 0;">
                                              <thead>
                                                  <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
@@ -868,7 +868,7 @@
                                                      — Capaian dalam persen (%)
                                                  @endif
                                              </p>
-                                             <div class="row">
+                                             <div class="row" style="max-height: 540px; overflow-y: auto; padding-right: 4px;">
                                                  @forelse($tabCfg['data'] as $idx => $rItem)
                                                      @php
                                                          $sc = $rItem['score'] ?? 0;

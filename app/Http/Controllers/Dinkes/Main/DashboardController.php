@@ -2771,13 +2771,14 @@ class DashboardController extends Controller
             return $b['overall'] <=> $a['overall'];
         });
 
-        $top10Rank     = array_slice($rankCluster1, 0, 10);
-        $top10Cluster1 = $top10Rank;
-        $top10Cluster2 = array_slice($rankCluster2, 0, 10);
-        $top10Cluster3 = array_slice($rankCluster3, 0, 10);
-        $top10Cluster4 = array_slice($rankCluster4, 0, 10);
-        $top10Cluster5 = array_slice($rankCluster5, 0, 10);
-        $top10Overall  = array_slice($rankOverall, 0, 10);
+        // Tampilkan seluruh klasemen puskesmas di Dashboard Kab/Kota (urut peringkat #1 s/d terakhir)
+        $top10Rank     = $rankCluster1;
+        $top10Cluster1 = $rankCluster1;
+        $top10Cluster2 = $rankCluster2;
+        $top10Cluster3 = $rankCluster3;
+        $top10Cluster4 = $rankCluster4;
+        $top10Cluster5 = $rankCluster5;
+        $top10Overall  = $rankOverall;
 
         // HITUNG ANALITIK KLASTER 1 PER INDIKATOR (NLG RULE-BASED)
         $totalPusk = $totalPuskesmas ?: 1;
