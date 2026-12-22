@@ -621,32 +621,54 @@
                                                                                     window.saveClusterListScrollPos();
                                                                                 }
                                                                                 // ── USE CAPTURED VALUES (not re-read from DOM) ──
-                                                                                var fd = new FormData();
-                                                                                fd.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
-                                                                                fd.append('value', capturedValue);
-                                                                                fd.append('i_id', '{{ Crypt::encryptString($item->id) }}');
-                                                                                fd.append('sa_id', '{{ Crypt::encryptString($sa_id) }}');
-                                                                                fd.append('tag', '#row{{ $item->id }}');
-                                                                                if (capturedFile) {
-                                                                                    fd.append('document', capturedFile);
-                                                                                }
-                                                                                if (capturedLink) {
-                                                                                    fd.append('document_link', capturedLink);
-                                                                                }
-                                                                                @if(request()->filled('search'))
-                                                                                fd.append('return_search', '{{ request("search") }}');
-                                                                                @endif
-                                                                                @if(request()->filled('status_filter'))
-                                                                                fd.append('return_status_filter', '{{ request("status_filter") }}');
-                                                                                @endif
-                                                                                fetch('{{ route("admin.main.management.store") }}', {
-                                                                                    method: 'POST',
-                                                                                    body: fd,
-                                                                                    headers: { 
-                                                                                        'X-Requested-With': 'XMLHttpRequest',
-                                                                                        'Accept': 'application/json'
+                                                                                function sendSaveRequest(csrfToken, retried) {
+                                                                                    var fd = new FormData();
+                                                                                    fd.append('_token', csrfToken);
+                                                                                    fd.append('value', capturedValue);
+                                                                                    fd.append('i_id', '{{ Crypt::encryptString($item->id) }}');
+                                                                                    fd.append('sa_id', '{{ Crypt::encryptString($sa_id) }}');
+                                                                                    fd.append('tag', '#row{{ $item->id }}');
+                                                                                    if (capturedFile) {
+                                                                                        fd.append('document', capturedFile);
                                                                                     }
-                                                                                }).then(function(res) {
+                                                                                    if (capturedLink) {
+                                                                                        fd.append('document_link', capturedLink);
+                                                                                    }
+                                                                                    @if(request()->filled('search'))
+                                                                                    fd.append('return_search', '{{ request("search") }}');
+                                                                                    @endif
+                                                                                    @if(request()->filled('status_filter'))
+                                                                                    fd.append('return_status_filter', '{{ request("status_filter") }}');
+                                                                                    @endif
+                                                                                    return fetch('{{ route("admin.main.management.store") }}', {
+                                                                                        method: 'POST',
+                                                                                        body: fd,
+                                                                                        credentials: 'same-origin',
+                                                                                        headers: {
+                                                                                            'X-Requested-With': 'XMLHttpRequest',
+                                                                                            'Accept': 'application/json',
+                                                                                            'X-CSRF-TOKEN': csrfToken
+                                                                                        }
+                                                                                    }).then(function(res) {
+                                                                                        if (res.status === 419 && !retried && typeof window.refreshCsrfToken === 'function') {
+                                                                                            return window.refreshCsrfToken().then(function(newToken) {
+                                                                                                if (newToken) {
+                                                                                                    return sendSaveRequest(newToken, true);
+                                                                                                }
+                                                                                                return res;
+                                                                                            }).catch(function() {
+                                                                                                return res;
+                                                                                            });
+                                                                                        }
+                                                                                        return res;
+                                                                                    });
+                                                                                }
+
+                                                                                var initialToken = (document.querySelector('meta[name="csrf-token"]') || {}).getAttribute
+                                                                                    ? document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                                                                    : '{{ csrf_token() }}';
+
+                                                                                sendSaveRequest(initialToken, false).then(function(res) {
                                                                                     return res.json().then(function(data) {
                                                                                         if (res.ok && data.success) {
                                                                                             swal({
@@ -656,6 +678,15 @@
                                                                                                 button: "Ok",
                                                                                             }).then(function() {
                                                                                                 window.location.href = data.redirect || window.location.href;
+                                                                                            });
+                                                                                        } else if (res.status === 419) {
+                                                                                            swal({
+                                                                                                title: "Sesi Kedaluwarsa",
+                                                                                                text: "Token keamanan halaman habis (atau ukuran file melebihi batas server). Halaman akan dimuat ulang.",
+                                                                                                icon: "warning",
+                                                                                                button: "Muat Ulang",
+                                                                                            }).then(function() {
+                                                                                                window.location.reload();
                                                                                             });
                                                                                         } else {
                                                                                             var errMsg = data.message || (data.errors ? Object.values(data.errors).flat().join("\n") : "Terjadi kesalahan. Coba lagi.");

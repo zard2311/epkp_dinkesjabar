@@ -376,6 +376,44 @@
             });
         });
     });
+
+    // Global CSRF Token Refresh & Keep-Alive (mencegah error 419 CSRF token mismatch)
+    window.refreshCsrfToken = function () {
+        @auth('admin')
+        return fetch('{{ route("admin.csrf.token") }}', {
+            method: 'GET',
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+        }).then(function (res) {
+            if (!res.ok) throw new Error('CSRF refresh failed: ' + res.status);
+            return res.json();
+        }).then(function (data) {
+            if (data && data.token) {
+                var meta = document.querySelector('meta[name="csrf-token"]');
+                if (meta) meta.setAttribute('content', data.token);
+                document.querySelectorAll('input[name="_token"]').forEach(function (inp) {
+                    inp.value = data.token;
+                });
+                return data.token;
+            }
+            return null;
+        });
+        @else
+        return Promise.resolve(null);
+        @endauth
+    };
+
+    @auth('admin')
+    setInterval(function () {
+        window.refreshCsrfToken().catch(function () {});
+    }, 15 * 60 * 1000);
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+            window.refreshCsrfToken().catch(function () {});
+        }
+    });
+    @endauth
 </script>
 <script defer src="{{ asset('js/recommendation-widget.js') }}"></script>
 @stack('js')

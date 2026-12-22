@@ -256,6 +256,10 @@ Route::prefix('admin')->group(function () {
             Route::get('/online-users', 'Dinkes\Main\DashboardController@onlineUsers')->name('admin.main.dashboard.online-users');
         });
     });
+
+    Route::get('/csrf-token', function () {
+        return response()->json(['token' => csrf_token()]);
+    })->name('admin.csrf.token');
 });
 
 Route::get('login/{provider}', 'Auth\LoginController@redirectToProvider')->where(
