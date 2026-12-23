@@ -133,7 +133,7 @@
 
                 @unless(auth('admin')->user()->hasRole('PTSP'))
                 <li class="nav-item">
-                    <a class="nav-link" href="https://api.whatsapp.com/send?phone=6285721508649" target="_blank" rel="noopener noreferrer" title="{{ __('Kontak Aduan') }}">
+                    <a class="nav-link" href="https://api.whatsapp.com/send?phone=6281294805402" target="_blank" rel="noopener noreferrer" title="{{ __('Kontak Aduan') }}">
                         <i class="fa-brands fa-whatsapp text-success mr-2" style="font-size: 1.1rem;"></i>
                         <span class="sidebar-text">{{ __('Kontak Aduan') }}</span>
                     </a>
