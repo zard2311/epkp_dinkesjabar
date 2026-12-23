@@ -21,6 +21,7 @@ use App\Jobs\DashboardPerformance;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -31,6 +32,8 @@ class DashboardController extends Controller
     protected $cachedIndicatorCounts = null;
     protected $cachedMgmtCategories = null;
     protected $cachedMgmtIndicatorCounts = null;
+    protected $livePerfCache = [];
+    protected $liveMgmtCache = [];
 
     protected function getCachedCategories()
     {
@@ -1116,48 +1119,47 @@ class DashboardController extends Controller
     {
         if (empty($assessmentIds)) return collect();
 
+        $cacheKey = md5(implode(',', $assessmentIds));
+        if (isset($this->livePerfCache[$cacheKey])) {
+            return $this->livePerfCache[$cacheKey];
+        }
+
         $indicators = Indicator::with('category')->get()->keyBy('id');
 
-        // Group performances by i_id, compute avg result
-        // Include status >= 1 (self assessment terisi), tidak hanya yang ada result
-        $rows = Performance::whereIn('a_id', $assessmentIds)
-            ->where(function($q) {
+        // Agregasi langsung di SQL agar tidak menghidrasi ratusan ribu model Eloquent ke memori
+        $rows = DB::table('performances')
+            ->whereIn('a_id', $assessmentIds)
+            ->where(function ($q) {
                 $q->whereNotNull('result')
-                  ->orWhere(function($q2) {
+                  ->orWhere(function ($q2) {
                       $q2->whereNotNull('numerator')->whereNotNull('denominator');
                   });
             })
-            ->select('i_id', 'result', 'numerator', 'denominator', 'status')
-            ->get()
-            ->groupBy('i_id');
+            ->selectRaw('
+                i_id,
+                COUNT(*) as total_assessment,
+                SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) as total_validated,
+                SUM(CASE WHEN COALESCE(result, 0) = 0 AND denominator > 0 THEN (numerator / denominator) * 100 ELSE COALESCE(result, 0) END) as sum_result,
+                SUM(CASE WHEN status = 2 THEN (CASE WHEN COALESCE(result, 0) = 0 AND denominator > 0 THEN (numerator / denominator) * 100 ELSE COALESCE(result, 0) END) ELSE 0 END) as sum_validated
+            ')
+            ->groupBy('i_id')
+            ->get();
 
         $collection = collect();
-        foreach ($rows as $iId => $perfs) {
-            $indicator = $indicators->get($iId);
+        foreach ($rows as $row) {
+            $indicator = $indicators->get($row->i_id);
             if (!$indicator) continue;
 
-            $totalAssessment = $perfs->count();
-            $totalValidated  = $perfs->where('status', 2)->count();
-
-            // Hitung result untuk setiap row jika null
-            $sumResult    = 0;
-            $sumValidated = 0;
-            foreach ($perfs as $p) {
-                $r = floatval($p->result);
-                if ($r == 0 && $p->denominator > 0) {
-                    $r = ($p->numerator / $p->denominator) * 100;
-                }
-                $sumResult += $r;
-                if ($p->status == 2) {
-                    $sumValidated += $r;
-                }
-            }
+            $totalAssessment = (int) $row->total_assessment;
+            $totalValidated  = (int) $row->total_validated;
+            $sumResult       = (float) $row->sum_result;
+            $sumValidated    = (float) $row->sum_validated;
 
             $result_sa_all        = $totalAssessment > 0 ? $sumResult / $totalAssessment : 0;
             $result_validated_all = $totalAssessment > 0 ? $sumValidated / $totalAssessment : 0;
 
             $obj = (object) [
-                'i_id'                       => $iId,
+                'i_id'                       => $row->i_id,
                 'c_id'                       => $indicator->c_id,
                 'indicator'                  => $indicator,
                 'total_assessment'           => $totalAssessment,
@@ -1169,6 +1171,8 @@ class DashboardController extends Controller
             ];
             $collection->push($obj);
         }
+
+        $this->livePerfCache[$cacheKey] = $collection;
         return $collection;
     }
 
@@ -1180,32 +1184,42 @@ class DashboardController extends Controller
     {
         if (empty($assessmentIds)) return collect();
 
+        $cacheKey = md5(implode(',', $assessmentIds));
+        if (isset($this->liveMgmtCache[$cacheKey])) {
+            return $this->liveMgmtCache[$cacheKey];
+        }
+
         $indicators = IndicatorManagement::with('category')->get()->keyBy('id');
 
-        // Include semua managements yang punya value (0 pun valid untuk manajemen)
-        $rows = Management::whereIn('a_id', $assessmentIds)
+        // Agregasi langsung di SQL agar tidak menghidrasi ratusan ribu model Eloquent ke memori
+        $rows = DB::table('managements')
+            ->whereIn('a_id', $assessmentIds)
             ->whereNotNull('value')
-            ->select('i_id', 'value', 'status')
-            ->get()
-            ->groupBy('i_id');
+            ->selectRaw('
+                i_id,
+                COUNT(*) as total_assessment,
+                SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) as total_validated,
+                SUM(COALESCE(value, 0)) as sum_value,
+                SUM(CASE WHEN status = 2 THEN COALESCE(value, 0) ELSE 0 END) as sum_validated
+            ')
+            ->groupBy('i_id')
+            ->get();
 
         $collection = collect();
-        foreach ($rows as $iId => $mgmts) {
-            $indicator = $indicators->get($iId);
+        foreach ($rows as $row) {
+            $indicator = $indicators->get($row->i_id);
             if (!$indicator) continue;
 
-            $totalAssessment = $mgmts->count();
-            $totalValidated  = $mgmts->where('status', 2)->count();
+            $totalAssessment = (int) $row->total_assessment;
+            $totalValidated  = (int) $row->total_validated;
+            $sumValue        = (float) $row->sum_value;
+            $sumValidated    = (float) $row->sum_validated;
 
-            $sumValue = $mgmts->sum(fn($m) => floatval($m->value));
-            $result_sa_all = $totalAssessment > 0 ? $sumValue / $totalAssessment : 0;
-
-            $validatedMgmts = $mgmts->where('status', 2);
-            $sumValidated = $validatedMgmts->sum(fn($m) => floatval($m->value));
+            $result_sa_all        = $totalAssessment > 0 ? $sumValue / $totalAssessment : 0;
             $result_validated_all = $totalAssessment > 0 ? $sumValidated / $totalAssessment : 0;
 
             $obj = (object) [
-                'i_id'                       => $iId,
+                'i_id'                       => $row->i_id,
                 'c_id'                       => $indicator->c_id,
                 'indicator'                  => $indicator,
                 'total_assessment'           => $totalAssessment,
@@ -1217,6 +1231,8 @@ class DashboardController extends Controller
             ];
             $collection->push($obj);
         }
+
+        $this->liveMgmtCache[$cacheKey] = $collection;
         return $collection;
     }
 
