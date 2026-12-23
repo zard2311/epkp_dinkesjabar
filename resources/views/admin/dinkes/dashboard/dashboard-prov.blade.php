@@ -177,7 +177,7 @@
                             @php
                                 $np = $nilaiAkhirProv;
                                 $npKelompok = $np['kelompok'] ?? 0;
-                                $npBadgeClass = $npKelompok == 1 ? 'badge-success' : ($npKelompok == 2 ? 'badge-warning' : ($npKelompok == 3 ? 'badge-danger' : 'badge-secondary'));
+                                $npBadgeClass = $npKelompok == 3 ? 'badge-success' : ($npKelompok == 2 ? 'badge-warning' : ($npKelompok == 1 ? 'badge-danger' : 'badge-secondary'));
                             @endphp
                             <div class="ml-auto text-right">
                                 <span class="badge {{ $npBadgeClass }} badge-lg" style="font-size:13px;padding:8px 16px;border-radius:8px;">
@@ -303,7 +303,12 @@
                     <div class="card shadow border-0" style="border-radius:16px;">
                         <div class="card-header bg-white border-0 pb-0 pt-4 px-4">
                             <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#a0aec0;">Peringkat Capaian</span>
-                            <h3 class="mb-1" style="color:#2d3748;font-weight:700;">Top 10 Kab/Kota Per Klaster &amp; Keseluruhan</h3>
+                            <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px;">
+                                <h3 class="mb-1" style="color:#2d3748;font-weight:700;">Klasemen Kab/Kota Per Klaster &amp; Keseluruhan</h3>
+                                <span class="badge badge-pill px-3 py-1" style="background:#edf2f7;color:#4a5568;font-size:11px;font-weight:700;">
+                                    Menampilkan semua {{ count($top10Overall ?? []) }} Kab/Kota
+                                </span>
+                            </div>
                             <small class="text-muted">Berdasarkan data {{ $type <= 4 ? 'Triwulan '.$type : ($type == 6 ? 'Tahunan (Berbasis TW 4)' : 'Tahunan') }} {{ $year }}</small>
 
                             <ul class="nav nav-tabs mt-3" id="top10ProvTabs" role="tablist" style="border-bottom:2px solid #e2e8f0;">
@@ -322,36 +327,36 @@
                                 {{-- TAB: REKAP KESELURUHAN --}}
                                 <div class="tab-pane fade show active" id="prov-tab-overall" role="tabpanel">
                                     <div class="table-responsive">
-                                        <table class="table table-hover align-middle mb-0" style="font-size:13px;">
+                                        <table class="table table-hover align-middle mb-0 w-100" style="font-size:12.5px;">
                                             <thead>
                                                 <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
-                                                    <th class="text-center py-3" style="width:60px;color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Rank</th>
-                                                    <th class="py-3" style="min-width:200px;color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Kabupaten / Kota</th>
-                                                    <th class="text-center py-3" style="min-width:110px;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#ebf8ff;color:#2b6cb0;font-size:11px;font-weight:700;">Klaster 1</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;font-weight:600;">Manajemen (0-10)</div>
+                                                    <th class="text-center py-3 px-2" style="width:50px;color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Rank</th>
+                                                    <th class="py-3 px-2" style="color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Kabupaten / Kota</th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#ebf8ff;color:#2b6cb0;font-size:10.5px;font-weight:700;">Klaster 1</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;font-weight:600;">Manajemen (0-10)</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:105px;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#f0fff4;color:#276749;font-size:11px;font-weight:700;">Klaster 2</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;">Ibu &amp; Anak</div>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#f0fff4;color:#276749;font-size:10.5px;font-weight:700;">Klaster 2</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Ibu &amp; Anak</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:105px;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#fff5f7;color:#b83280;font-size:11px;font-weight:700;">Klaster 3</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;">Usia Produktif</div>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#fff5f7;color:#b83280;font-size:10.5px;font-weight:700;">Klaster 3</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Usia Produktif</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:105px;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#faf5ff;color:#6b46c1;font-size:11px;font-weight:700;">Klaster 4</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;">Penyakit Menular</div>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#faf5ff;color:#6b46c1;font-size:10.5px;font-weight:700;">Klaster 4</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Penyakit Menular</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:105px;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#fffaf0;color:#c05621;font-size:11px;font-weight:700;">Lintas Klaster</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;">Klaster 5</div>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#fffaf0;color:#c05621;font-size:10.5px;font-weight:700;">Lintas Klaster</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Klaster 5</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:125px;background:#fffaf0;border-left:2px solid #feebc8;">
-                                                        <span class="badge badge-pill px-2 py-1" style="background:#dd6b20;color:#fff;font-size:11px;font-weight:700;">Nilai Kinerja</span>
-                                                        <div class="text-muted" style="font-size:10px;margin-top:2px;">Rata-rata Capaian</div>
+                                                    <th class="text-center py-3 px-2" style="background:#fffaf0;border-left:2px solid #feebc8;">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#dd6b20;color:#fff;font-size:10.5px;font-weight:700;">Nilai Kinerja</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Rata-rata Capaian</div>
                                                     </th>
-                                                    <th class="text-center py-3" style="min-width:90px;">Aksi</th>
+                                                    <th class="text-center py-3 px-2">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -518,7 +523,219 @@
                         </div>{{-- end card-body --}}
                     </div>{{-- end card --}}
                 </div>{{-- end col-12 --}}
-            </div>{{-- end row Top10 --}}
+            </div>{{-- end row Klasemen Kab/Kota --}}
+
+            {{-- ===== KLASEMEN 10 TERBAIK PUSKESMAS SE-JAWA BARAT ===== --}}
+            <div class="row mt-4 mb-4">
+                <div class="col-12">
+                    <div class="card shadow-sm" style="border-radius:16px;border:none;">
+                        <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                            <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#a0aec0;">Peringkat Puskesmas Tingkat Provinsi</span>
+                            <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px;">
+                                <h3 class="mb-1" style="color:#2d3748;font-weight:700;">Klasemen 10 Terbaik Puskesmas se-Jawa Barat</h3>
+                                <span class="badge badge-pill px-3 py-1" style="background:#e6fffa;color:#234e52;font-size:11px;font-weight:700;">
+                                    Top 10 Puskesmas Se-Jabar
+                                </span>
+                            </div>
+                            <small class="text-muted">Berdasarkan data {{ $type <= 4 ? 'Triwulan '.$type : ($type == 6 ? 'Tahunan (Berbasis TW 4)' : 'Tahunan') }} {{ $year }}</small>
+
+                            <ul class="nav nav-tabs mt-3" id="top10PuskProvTabs" role="tablist" style="border-bottom:2px solid #e2e8f0;">
+                                <li class="nav-item"><a class="nav-link active font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-overall" style="font-size:13px;"><i class="fas fa-trophy mr-1" style="color:#f6ad55;"></i> Rekap Keseluruhan</a></li>
+                                <li class="nav-item"><a class="nav-link font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-c1" style="font-size:13px;"><i class="fas fa-cogs mr-1" style="color:#4299e1;"></i> Klaster 1</a></li>
+                                <li class="nav-item"><a class="nav-link font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-c2" style="font-size:13px;"><i class="fas fa-baby mr-1" style="color:#68d391;"></i> Klaster 2</a></li>
+                                <li class="nav-item"><a class="nav-link font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-c3" style="font-size:13px;"><i class="fas fa-heartbeat mr-1" style="color:#ed64a6;"></i> Klaster 3</a></li>
+                                <li class="nav-item"><a class="nav-link font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-c4" style="font-size:13px;"><i class="fas fa-disease mr-1" style="color:#b794f4;"></i> Klaster 4</a></li>
+                                <li class="nav-item"><a class="nav-link font-weight-bold" data-toggle="tab" href="#pusk-prov-tab-c5" style="font-size:13px;"><i class="fas fa-hand-holding-heart mr-1" style="color:#f6ad55;"></i> Lintas Klaster</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="card-body px-4 pt-3">
+                            <div class="tab-content">
+
+                                {{-- TAB: REKAP KESELURUHAN PUSKESMAS SE-JABAR --}}
+                                <div class="tab-pane fade show active" id="pusk-prov-tab-overall" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 w-100" style="font-size:12.5px;">
+                                            <thead>
+                                                <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                                                    <th class="text-center py-3 px-2" style="width:50px;color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Rank</th>
+                                                    <th class="py-3 px-2" style="color:#4a5568;font-weight:700;text-transform:uppercase;font-size:11px;">Puskesmas &amp; Kab/Kota</th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#ebf8ff;color:#2b6cb0;font-size:10.5px;font-weight:700;">Klaster 1</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;font-weight:600;">Manajemen (0-10)</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#f0fff4;color:#276749;font-size:10.5px;font-weight:700;">Klaster 2</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Ibu &amp; Anak</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#fff5f7;color:#b83280;font-size:10.5px;font-weight:700;">Klaster 3</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Usia Produktif</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#faf5ff;color:#6b46c1;font-size:10.5px;font-weight:700;">Klaster 4</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Penyakit Menular</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#fffaf0;color:#c05621;font-size:10.5px;font-weight:700;">Lintas Klaster</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Klaster 5</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2" style="background:#fffaf0;border-left:2px solid #feebc8;">
+                                                        <span class="badge badge-pill px-2 py-1" style="background:#dd6b20;color:#fff;font-size:10.5px;font-weight:700;">Nilai Kinerja</span>
+                                                        <div class="text-muted" style="font-size:9.5px;margin-top:2px;">Rata-rata Capaian</div>
+                                                    </th>
+                                                    <th class="text-center py-3 px-2">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse($top10PuskOverall ?? [] as $i => $item)
+                                                    @php
+                                                        $bgRow = $i==0 ? 'background:#fffdf5;' : ($i==1 ? 'background:#fbfcfe;' : ($i==2 ? 'background:#f8fff9;' : ''));
+                                                        $rankBadges = [
+                                                            0 => ['bg'=>'#fffaf0','border'=>'#fbd38d','color'=>'#c05621','icon'=>'fas fa-trophy'],
+                                                            1 => ['bg'=>'#f7fafc','border'=>'#cbd5e0','color'=>'#4a5568','icon'=>'fas fa-medal'],
+                                                            2 => ['bg'=>'#fffff0','border'=>'#fefcbf','color'=>'#975a16','icon'=>'fas fa-award'],
+                                                        ];
+                                                        $katBadge = $item['kategori'] == 'Baik' ? 'background:#c6f6d5;color:#22543d;' : ($item['kategori'] == 'Cukup' ? 'background:#feebc8;color:#7b341e;' : ($item['kategori'] == 'Kurang' ? 'background:#fed7d7;color:#822727;' : 'background:#edf2f7;color:#4a5568;'));
+                                                    @endphp
+                                                    <tr style="{{ $bgRow }}border-bottom:1px solid #edf2f7;">
+                                                        <td class="text-center py-3">
+                                                            @if(isset($rankBadges[$i]))
+                                                                <span class="d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;border-radius:10px;background:{{ $rankBadges[$i]['bg'] }};border:1px solid {{ $rankBadges[$i]['border'] }};color:{{ $rankBadges[$i]['color'] }};">
+                                                                    <i class="{{ $rankBadges[$i]['icon'] }}"></i>
+                                                                </span>
+                                                            @else
+                                                                <span class="d-inline-flex align-items-center justify-content-center font-weight-bold" style="width:28px;height:28px;border-radius:8px;background:#f7fafc;color:#4a5568;border:1px solid #e2e8f0;font-size:12px;">
+                                                                    {{ $i + 1 }}
+                                                                </span>
+                                                            @endif
+                                                        </td>
+                                                        <td class="py-3">
+                                                            <div class="font-weight-bold text-dark" style="font-size:13.5px;">{{ $item['name'] }}</div>
+                                                            <div class="d-flex flex-wrap align-items-center mt-1" style="gap:6px;">
+                                                                <span class="badge px-2 py-1" style="{{ $katBadge }}font-size:10px;font-weight:700;border-radius:6px;">
+                                                                    {{ $item['kategori'] != '-' ? 'KATEGORI '.strtoupper($item['kategori']) : 'BELUM DINILAI' }}
+                                                                </span>
+                                                                <small class="text-muted"><i class="fas fa-map-marker-alt mr-1"></i>{{ $item['region_name'] }}</small>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <div class="font-weight-bold" style="color:#2b6cb0;">{{ number_format($item['mgmt_score'], 2) }}</div>
+                                                            <div class="mx-auto mt-1" style="width:65px;background:#edf2f7;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['mgmt_score']*10, 100) }}%;background:#4299e1;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <div class="font-weight-bold" style="color:#276749;">{{ number_format($item['c2_score'], 1) }}%</div>
+                                                            <div class="mx-auto mt-1" style="width:65px;background:#edf2f7;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['c2_score'], 100) }}%;background:#48bb78;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <div class="font-weight-bold" style="color:#b83280;">{{ number_format($item['c3_score'], 1) }}%</div>
+                                                            <div class="mx-auto mt-1" style="width:65px;background:#edf2f7;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['c3_score'], 100) }}%;background:#ed64a6;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <div class="font-weight-bold" style="color:#6b46c1;">{{ number_format($item['c4_score'], 1) }}%</div>
+                                                            <div class="mx-auto mt-1" style="width:65px;background:#edf2f7;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['c4_score'], 100) }}%;background:#9f7aea;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <div class="font-weight-bold" style="color:#c05621;">{{ number_format($item['c5_score'], 1) }}%</div>
+                                                            <div class="mx-auto mt-1" style="width:65px;background:#edf2f7;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['c5_score'], 100) }}%;background:#ed8936;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3" style="background:#fffaf0;border-left:2px solid #feebc8;">
+                                                            <div class="font-weight-bold" style="font-size:15px;color:#c05621;">{{ number_format($item['score'], 1) }}%</div>
+                                                            <div class="mx-auto mt-1" style="width:75px;background:#feebc8;border-radius:6px;height:5px;overflow:hidden;">
+                                                                <div style="width:{{ min($item['score'], 100) }}%;background:#dd6b20;height:100%;"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center py-3">
+                                                            <a href="{{ route('admin.main.dashboard.all', ['year_filter' => $year, 'type_filter' => $type, 'puskesmas' => $item['id']]) }}"
+                                                               class="btn btn-sm btn-detail-puskesmas">
+                                                                <i class="fas fa-chart-bar mr-1"></i>Detail
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr><td colspan="9" class="text-center text-muted py-5"><i class="fas fa-inbox fa-2x mb-2 text-gray-300 d-block"></i>Belum ada data capaian Puskesmas untuk periode ini</td></tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                {{-- TABS Klaster 1-5 Puskesmas se-Jabar --}}
+                                @php
+                                    $puskProvClusterTabs = [
+                                        'pusk-prov-tab-c1' => ['label'=>'Klaster 1 – Manajemen',         'data'=>$top10PuskCluster1 ?? [], 'scale'=>'10',  'unit'=>'',  'color'=>'linear-gradient(90deg,#4299e1,#63b3ed)', 'textColor'=>'#2b6cb0'],
+                                        'pusk-prov-tab-c2' => ['label'=>'Klaster 2 – Ibu, Hamil & Anak', 'data'=>$top10PuskCluster2 ?? [], 'scale'=>'100', 'unit'=>'%', 'color'=>'linear-gradient(90deg,#38a169,#68d391)', 'textColor'=>'#276749'],
+                                        'pusk-prov-tab-c3' => ['label'=>'Klaster 3 – Usia Produktif',    'data'=>$top10PuskCluster3 ?? [], 'scale'=>'100', 'unit'=>'%', 'color'=>'linear-gradient(90deg,#d53f8c,#f687b3)', 'textColor'=>'#b83280'],
+                                        'pusk-prov-tab-c4' => ['label'=>'Klaster 4 – Penyakit Menular',  'data'=>$top10PuskCluster4 ?? [], 'scale'=>'100', 'unit'=>'%', 'color'=>'linear-gradient(90deg,#805ad5,#b794f4)', 'textColor'=>'#6b46c1'],
+                                        'pusk-prov-tab-c5' => ['label'=>'Lintas Klaster',                'data'=>$top10PuskCluster5 ?? [], 'scale'=>'100', 'unit'=>'%', 'color'=>'linear-gradient(90deg,#dd6b20,#f6ad55)', 'textColor'=>'#c05621'],
+                                    ];
+                                @endphp
+
+                                @foreach($puskProvClusterTabs as $tabId => $tabCfg)
+                                    <div class="tab-pane fade" id="{{ $tabId }}" role="tabpanel">
+                                        <div class="px-1 py-2">
+                                            <p class="text-muted mb-3" style="font-size:12px;">
+                                                <i class="fas fa-info-circle mr-1"></i>{{ $tabCfg['label'] }}
+                                                @if($tabCfg['scale']=='10') — Top 10 Puskesmas se-Jawa Barat (Nilai skala 0–10) @else — Top 10 Puskesmas se-Jawa Barat (Capaian dalam %) @endif
+                                            </p>
+                                            <div class="row">
+                                                @forelse($tabCfg['data'] as $idx => $rItem)
+                                                    @php
+                                                        $sc = $rItem['score'] ?? 0;
+                                                        $barWidth = $tabCfg['scale']=='10' ? min($sc*10,100) : min($sc,100);
+                                                        $rankBg    = $idx==0 ? '#fff3cd' : ($idx==1 ? '#e2e8f0' : ($idx==2 ? '#f0fff4' : '#f7fafc'));
+                                                        $rankColor = $idx==0 ? '#b7791f' : ($idx==1 ? '#4a5568' : ($idx==2 ? '#22543d' : '#718096'));
+                                                        $rankBorder= $idx==0 ? '#fbe380' : ($idx==1 ? '#cbd5e0' : ($idx==2 ? '#c6f6d5' : '#e2e8f0'));
+                                                    @endphp
+                                                    <div class="col-md-6 col-lg-4 mb-3">
+                                                        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05);">
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="d-flex align-items-center justify-content-center mr-3 flex-shrink-0"
+                                                                     style="width:34px;height:34px;border-radius:9px;font-weight:800;font-size:14px;background:{{ $rankBg }};color:{{ $rankColor }};border:1px solid {{ $rankBorder }};">
+                                                                    {{ $idx+1 }}
+                                                                </div>
+                                                                <div class="flex-grow-1" style="min-width:0;">
+                                                                    <div class="d-flex justify-content-between align-items-center">
+                                                                        <span class="font-weight-bold text-dark text-truncate" style="font-size:12px;max-width:150px;" title="{{ $rItem['name'] }}">
+                                                                            {{ $rItem['name'] }}
+                                                                        </span>
+                                                                        <span class="font-weight-bold ml-1 flex-shrink-0" style="font-size:13px;color:{{ $tabCfg['textColor'] }};">
+                                                                            {{ number_format($sc, $tabCfg['scale']=='10' ? 2 : 1) }}{{ $tabCfg['unit'] }}
+                                                                        </span>
+                                                                    </div>
+                                                                    <div class="text-muted text-truncate mb-1" style="font-size:10.5px;">
+                                                                        <i class="fas fa-map-marker-alt mr-1"></i>{{ $rItem['region_name'] ?? '-' }}
+                                                                    </div>
+                                                                    <div style="background:#edf2f7;border-radius:10px;height:6px;overflow:hidden;">
+                                                                        <div style="width:{{ $barWidth }}%;background:{{ $tabCfg['color'] }};height:100%;border-radius:10px;transition:width .5s;"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @empty
+                                                    <div class="col-12 text-center text-muted py-4">Belum ada data peringkat untuk klaster ini</div>
+                                                @endforelse
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+
+                            </div>{{-- end tab-content --}}
+                        </div>{{-- end card-body --}}
+                    </div>{{-- end card --}}
+                </div>{{-- end col-12 --}}
+            </div>{{-- end row Klasemen 10 Terbaik Puskesmas se-Jawa Barat --}}
 
             {{-- ===== PIE KELOMPOK ===== --}}
             <div class="col-12 col-md-6 mb-5 mb-xl-0 mt-3">
@@ -742,9 +959,9 @@
                                                 </td>
                                                 <td class="text-center">
                                                     @php $kkProv = $nilaiAkhirProv['kelompok'] ?? 0; @endphp
-                                                    @if($kkProv == 1)<span class="badge badge-success">Kelompok 1: Baik</span>
+                                                    @if($kkProv == 3)<span class="badge badge-success">Kelompok 1: Baik</span>
                                                     @elseif($kkProv == 2)<span class="badge badge-warning">Kelompok 2: Cukup</span>
-                                                    @elseif($kkProv == 3)<span class="badge badge-danger">Kelompok 3: Kurang</span>
+                                                    @elseif($kkProv == 1)<span class="badge badge-danger">Kelompok 3: Kurang</span>
                                                     @else<span class="badge badge-secondary">Belum Selesai</span>@endif
                                                 </td>
                                                 <td class="text-center">{{ $nilaiAkhirProv['pusk_validated_count'] ?? 0 }} / {{ $nilaiAkhirProv['total_puskesmas'] ?? 0 }}</td>

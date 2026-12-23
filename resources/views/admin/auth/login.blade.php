@@ -12,86 +12,87 @@
     }
 
     .login-container {
-        min-height: calc(100vh - 120px);
+        min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 5.5rem 1rem 2rem 1rem;
+        padding: 4.25rem 1rem 1.25rem 1rem;
     }
 
     @media (max-width: 767.98px) {
         .login-container {
             min-height: 100vh;
-            align-items: flex-start;
-            padding: 5.25rem 0.9rem 2rem 0.9rem;
+            align-items: center;
+            padding: 4.5rem 0.9rem 1.5rem 0.9rem;
         }
         .login-header {
-            padding: 1.5rem 1.25rem 1.25rem 1.25rem !important;
+            padding: 1.15rem 1.25rem 0.95rem 1.25rem !important;
         }
         .login-header img {
-            height: 48px !important;
+            height: 42px !important;
         }
         .login-header h2 {
-            font-size: 1.15rem !important;
+            font-size: 1.1rem !important;
         }
         .login-body {
-            padding: 1.4rem 1.25rem !important;
+            padding: 1.15rem 1.25rem !important;
         }
     }
 
     .login-card {
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        border-radius: 24px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: 20px;
+        box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.28);
         overflow: hidden;
         width: 100%;
-        max-width: 480px;
+        max-width: 440px;
         margin: 0 auto;
     }
 
     .login-header {
         background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-        padding: 2.2rem 2rem 1.8rem 2rem;
+        padding: 1.25rem 1.75rem 1rem 1.75rem;
         text-align: center;
         border-bottom: 1px solid #e2e8f0;
     }
 
     .login-header img {
-        height: 60px;
+        height: 46px;
         width: auto;
         object-fit: contain;
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.45rem;
     }
 
     .login-header h2 {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
         font-weight: 800;
         color: #0f172a;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.15rem;
         letter-spacing: -0.02em;
     }
 
     .login-header p {
-        font-size: 0.82rem;
+        font-size: 0.75rem;
         color: #64748b;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
+        margin-bottom: 0;
     }
 
     .login-body {
-        padding: 2rem 2.2rem;
+        padding: 1.35rem 1.75rem 1.25rem 1.75rem;
     }
 
     /* Database Selector Cards */
     .db-selector-label {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 700;
         color: #334155;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.45rem;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -100,8 +101,8 @@
     .db-options-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 1.5rem;
+        gap: 8px;
+        margin-bottom: 1rem;
     }
 
     .db-option-card {
@@ -120,12 +121,13 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 10px 8px;
-        border-radius: 12px;
+        padding: 8px 6px;
+        border-radius: 10px;
         border: 2px solid #e2e8f0;
         background: #f8fafc;
         cursor: pointer;
         transition: all 0.2s ease;
+        margin-bottom: 0;
     }
 
     .db-card-label:hover {
@@ -166,14 +168,14 @@
 
     /* Form Inputs */
     .form-group-modern {
-        margin-bottom: 1.3rem;
+        margin-bottom: 0.9rem;
     }
 
     .form-label-modern {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 700;
         color: #334155;
-        margin-bottom: 0.45rem;
+        margin-bottom: 0.35rem;
         display: block;
     }
 
@@ -187,15 +189,15 @@
         position: absolute;
         left: 14px;
         color: #94a3b8;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         pointer-events: none;
     }
 
     .input-modern {
         width: 100%;
-        padding: 0.75rem 1rem 0.75rem 2.6rem;
-        font-size: 0.92rem;
-        border-radius: 12px;
+        padding: 0.62rem 1rem 0.62rem 2.5rem;
+        font-size: 0.88rem;
+        border-radius: 10px;
         border: 1.5px solid #cbd5e1;
         background: #ffffff;
         color: #0f172a;
@@ -225,17 +227,17 @@
 
     .btn-login-submit {
         width: 100%;
-        padding: 0.85rem;
-        border-radius: 12px;
+        padding: 0.72rem;
+        border-radius: 10px;
         background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
         color: white;
-        font-size: 1rem;
+        font-size: 0.95rem;
         font-weight: 700;
         border: none;
         cursor: pointer;
         box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.4);
         transition: all 0.25s ease;
-        margin-top: 0.5rem;
+        margin-top: 0.25rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -249,8 +251,8 @@
 
     .login-footer-link {
         text-align: center;
-        margin-top: 1.5rem;
-        font-size: 0.85rem;
+        margin-top: 0.9rem;
+        font-size: 0.8rem;
     }
 
     .login-footer-link a {
@@ -369,7 +371,7 @@
                 </div>
 
                 <!-- Remember Me -->
-                <div class="custom-control custom-control-alternative custom-checkbox mb-3">
+                <div class="custom-control custom-control-alternative custom-checkbox mb-2">
                     <input class="custom-control-input" name="remember" id="customCheckLogin" type="checkbox" {{ old('remember') ? 'checked' : '' }}>
                     <label class="custom-control-label" for="customCheckLogin">
                         <span class="text-muted" style="font-size: 0.85rem;">Ingat saya di perangkat ini</span>

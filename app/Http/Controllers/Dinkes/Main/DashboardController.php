@@ -389,24 +389,12 @@ class DashboardController extends Controller
                 'kategori'   => $kategoriKK,
             ];
 
-            if ($scoreC1 > 0) {
-                $rankCluster1[] = array_merge($regData, ['score' => $scoreC1]);
-            }
-            if ($scoreC2 > 0) {
-                $rankCluster2[] = array_merge($regData, ['score' => $scoreC2]);
-            }
-            if ($scoreC3 > 0) {
-                $rankCluster3[] = array_merge($regData, ['score' => $scoreC3]);
-            }
-            if ($scoreC4 > 0) {
-                $rankCluster4[] = array_merge($regData, ['score' => $scoreC4]);
-            }
-            if ($scoreC5 > 0) {
-                $rankCluster5[] = array_merge($regData, ['score' => $scoreC5]);
-            }
-            if ($scorePerf > 0 || $scoreC1 > 0) {
-                $rankOverall[] = $regData;
-            }
+            $rankCluster1[] = array_merge($regData, ['score' => $scoreC1]);
+            $rankCluster2[] = array_merge($regData, ['score' => $scoreC2]);
+            $rankCluster3[] = array_merge($regData, ['score' => $scoreC3]);
+            $rankCluster4[] = array_merge($regData, ['score' => $scoreC4]);
+            $rankCluster5[] = array_merge($regData, ['score' => $scoreC5]);
+            $rankOverall[]  = $regData;
         }
 
         // Urutkan ranking (Score tertinggi di atas)
@@ -428,12 +416,189 @@ class DashboardController extends Controller
             return $b['score'] <=> $a['score'];
         });
 
-        $top10Cluster1 = array_slice($rankCluster1, 0, 10);
-        $top10Cluster2 = array_slice($rankCluster2, 0, 10);
-        $top10Cluster3 = array_slice($rankCluster3, 0, 10);
-        $top10Cluster4 = array_slice($rankCluster4, 0, 10);
-        $top10Cluster5 = array_slice($rankCluster5, 0, 10);
-        $top10Overall  = array_slice($rankOverall,  0, 10);
+        // Tampilkan seluruh klasemen Kab/Kota (tidak dibatasi top 10)
+        $top10Cluster1 = $rankCluster1;
+        $top10Cluster2 = $rankCluster2;
+        $top10Cluster3 = $rankCluster3;
+        $top10Cluster4 = $rankCluster4;
+        $top10Cluster5 = $rankCluster5;
+        $top10Overall  = $rankOverall;
+
+        // ===== KLASEMEN 10 TERBAIK SELURUH PUSKESMAS DI JAWA BARAT =====
+        $allPuskesmasProv = Admins::with('region')
+            ->whereHas('ownRole', function ($q) {
+                $q->where('role_id', 5);
+            })
+            ->get();
+
+        $assessmentsByPuskProv = $assessmentsProv->groupBy('user_id');
+
+        $puskRankCluster1 = [];
+        $puskRankCluster2 = [];
+        $puskRankCluster3 = [];
+        $puskRankCluster4 = [];
+        $puskRankCluster5 = [];
+        $puskRankOverall  = [];
+
+        foreach ($allPuskesmasProv as $puskItem) {
+            $puskAsList = $assessmentsByPuskProv->get($puskItem->id) ?? collect();
+
+            if ($type == 5 || $type == 6) {
+                $c1Vals = [];
+                $cByTw = [2 => [], 3 => [], 4 => [], 5 => []];
+
+                foreach ($puskAsList as $asItem) {
+                    $tw = $asItem->type;
+                    if ($asItem->management && $asItem->management->sub_total_result !== null) {
+                        $c1Vals[] = floatval($asItem->management->sub_total_result);
+                    }
+                    if ($asItem->subAssessmentPerformance && $asItem->subAssessmentPerformance->partSubAssessment) {
+                        foreach ([2, 3, 4, 5] as $cType) {
+                            $part = $asItem->subAssessmentPerformance->partSubAssessment->firstWhere('cluster_type', $cType);
+                            if ($part && $part->sub_total_result !== null) {
+                                $cByTw[$cType][$tw] = floatval($part->sub_total_result);
+                            }
+                        }
+                    }
+                }
+
+                $pScoreC1 = count($c1Vals) ? round(array_sum($c1Vals) / count($c1Vals), 2) : 0;
+
+                $allTwFilled = [];
+                foreach ([2, 3, 4, 5] as $cType) {
+                    $allTwFilled = array_merge($allTwFilled, array_keys($cByTw[$cType]));
+                }
+                $allTwFilled = array_unique($allTwFilled);
+                $isKumulatifYear = ($year >= 2026);
+                $useDirectTw = $isKumulatifYear || ($type == 6) || (count($allTwFilled) === 1 && in_array(4, $allTwFilled));
+
+                $cFinalPusk = [];
+                foreach ([2, 3, 4, 5] as $cType) {
+                    if ($useDirectTw) {
+                        $targetTw = in_array(4, $allTwFilled) ? 4 : (!empty($allTwFilled) ? max($allTwFilled) : 4);
+                        $val = $cByTw[$cType][$targetTw] ?? 0;
+                        $cFinalPusk[$cType] = min(100, round(floatval($val), 2));
+                    } else {
+                        $sum = 0;
+                        for ($tw = 1; $tw <= 4; $tw++) {
+                            $val = $cByTw[$cType][$tw] ?? 0;
+                            $sum += min(max(0, $val), 25);
+                        }
+                        $cFinalPusk[$cType] = min(100, round($sum, 2));
+                    }
+                }
+
+                $pScoreC2 = $cFinalPusk[2];
+                $pScoreC3 = $cFinalPusk[3];
+                $pScoreC4 = $cFinalPusk[4];
+                $pScoreC5 = $cFinalPusk[5];
+                $pScorePerf = round(array_sum($cFinalPusk) / 4, 2);
+            } else {
+                $activeAs = $puskAsList->firstWhere('type', $type);
+                $pScoreC1 = ($activeAs && $activeAs->management) ? round(floatval($activeAs->management->sub_total_result), 2) : 0;
+
+                $pScoreC2 = 0; $pScoreC3 = 0; $pScoreC4 = 0; $pScoreC5 = 0; $pScorePerf = 0;
+                if ($activeAs && $activeAs->subAssessmentPerformance) {
+                    $pScorePerf = round(floatval($activeAs->subAssessmentPerformance->sub_total_result), 2);
+                    if ($activeAs->subAssessmentPerformance->partSubAssessment) {
+                        $p2 = $activeAs->subAssessmentPerformance->partSubAssessment->firstWhere('cluster_type', 2);
+                        if ($p2) $pScoreC2 = round(floatval($p2->sub_total_result), 2);
+                        $p3 = $activeAs->subAssessmentPerformance->partSubAssessment->firstWhere('cluster_type', 3);
+                        if ($p3) $pScoreC3 = round(floatval($p3->sub_total_result), 2);
+                        $p4 = $activeAs->subAssessmentPerformance->partSubAssessment->firstWhere('cluster_type', 4);
+                        if ($p4) $pScoreC4 = round(floatval($p4->sub_total_result), 2);
+                        $p5 = $activeAs->subAssessmentPerformance->partSubAssessment->firstWhere('cluster_type', 5);
+                        if ($p5) $pScoreC5 = round(floatval($p5->sub_total_result), 2);
+                    }
+                }
+            }
+
+            if ($pScorePerf <= 0) {
+                $clusterParts = array_filter([$pScoreC2, $pScoreC3, $pScoreC4, $pScoreC5], fn($v) => $v > 0);
+                if (count($clusterParts) > 0) {
+                    $pScorePerf = round(array_sum($clusterParts) / count($clusterParts), 2);
+                }
+            }
+
+            $regionName = optional($puskItem->region)->name ?? '-';
+
+            $puskRankCluster1[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScoreC1,
+            ];
+            $puskRankCluster2[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScoreC2,
+            ];
+            $puskRankCluster3[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScoreC3,
+            ];
+            $puskRankCluster4[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScoreC4,
+            ];
+            $puskRankCluster5[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScoreC5,
+            ];
+
+            $mgmtRankPusk = ($pScoreC1 >= 8.5) ? 3 : (($pScoreC1 >= 5.5) ? 2 : (($pScoreC1 > 0) ? 1 : 0));
+            $perfRankPusk = ($pScorePerf >= 90.0) ? 3 : (($pScorePerf >= 80.0) ? 2 : (($pScorePerf > 0) ? 1 : 0));
+            $minRankPusk  = ($mgmtRankPusk > 0 && $perfRankPusk > 0) ? min($mgmtRankPusk, $perfRankPusk) : 0;
+            $kategoriPuskProv = ($minRankPusk == 3) ? 'Baik' : (($minRankPusk == 2) ? 'Cukup' : (($minRankPusk == 1) ? 'Kurang' : '-'));
+
+            $puskRankOverall[] = [
+                'id'          => $puskItem->id,
+                'name'        => $puskItem->name,
+                'region_name' => $regionName,
+                'score'       => $pScorePerf,
+                'mgmt_score'  => $pScoreC1,
+                'c2_score'    => $pScoreC2,
+                'c3_score'    => $pScoreC3,
+                'c4_score'    => $pScoreC4,
+                'c5_score'    => $pScoreC5,
+                'kategori'    => $kategoriPuskProv,
+            ];
+        }
+
+        $sortPuskDesc = function (&$arr) {
+            usort($arr, function ($a, $b) {
+                if ($b['score'] == $a['score']) {
+                    $mgmtA = $a['mgmt_score'] ?? 0;
+                    $mgmtB = $b['mgmt_score'] ?? 0;
+                    if ($mgmtB != $mgmtA) {
+                        return $mgmtB <=> $mgmtA;
+                    }
+                    return strcmp($a['name'], $b['name']);
+                }
+                return $b['score'] <=> $a['score'];
+            });
+        };
+
+        $sortPuskDesc($puskRankCluster1);
+        $sortPuskDesc($puskRankCluster2);
+        $sortPuskDesc($puskRankCluster3);
+        $sortPuskDesc($puskRankCluster4);
+        $sortPuskDesc($puskRankCluster5);
+        $sortPuskDesc($puskRankOverall);
+
+        $top10PuskCluster1 = array_slice($puskRankCluster1, 0, 10);
+        $top10PuskCluster2 = array_slice($puskRankCluster2, 0, 10);
+        $top10PuskCluster3 = array_slice($puskRankCluster3, 0, 10);
+        $top10PuskCluster4 = array_slice($puskRankCluster4, 0, 10);
+        $top10PuskCluster5 = array_slice($puskRankCluster5, 0, 10);
+        $top10PuskOverall  = array_slice($puskRankOverall,  0, 10);
 
         // ===== SCORECARD PROVINSI =====
         // Hitung berapa Kab/Kota yang sudah mengisi assessment pada periode ini
@@ -523,9 +688,9 @@ class DashboardController extends Controller
         if ($mgmtScore > 0 && $perfScore > 0) {
             $kelompokProv = min($mgmtScore, $perfScore);
         }
-        $kelompokProvText = $kelompokProv == 1 ? 'Kelompok 1: Baik'
+        $kelompokProvText = $kelompokProv == 3 ? 'Kelompok 1: Baik'
             : ($kelompokProv == 2 ? 'Kelompok 2: Cukup'
-            : ($kelompokProv == 3 ? 'Kelompok 3: Kurang' : 'Belum Selesai'));
+            : ($kelompokProv == 1 ? 'Kelompok 3: Kurang' : 'Belum Selesai'));
         $mgmtStatusText = $mgmtScore == 3 ? 'Baik' : ($mgmtScore == 2 ? 'Cukup' : ($mgmtScore == 1 ? 'Kurang' : '-'));
         $perfStatusText  = $perfScore  == 3 ? 'Baik' : ($perfScore  == 2 ? 'Cukup' : ($perfScore  == 1 ? 'Kurang' : '-'));
 
@@ -570,6 +735,12 @@ class DashboardController extends Controller
                 'top10Cluster4',
                 'top10Cluster5',
                 'top10Overall',
+                'top10PuskCluster1',
+                'top10PuskCluster2',
+                'top10PuskCluster3',
+                'top10PuskCluster4',
+                'top10PuskCluster5',
+                'top10PuskOverall',
                 'scorecardProv',
                 'nilaiAkhirProv',
                 'regionListTable'
