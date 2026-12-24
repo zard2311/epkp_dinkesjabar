@@ -20,6 +20,7 @@ use App\Jobs\DashboardManagement;
 use App\Jobs\DashboardPerformance;
 use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 
@@ -159,6 +160,13 @@ class DashboardController extends Controller
             }
         }
 
+        $activeDb = session('active_epkp_db', config('database.connections.mysql.database', 'dinkes_epkp2026'));
+        $provCacheKey = "epkp_prov_viewdata_{$activeDb}_{$year}_{$type}";
+        if ($request->has('refresh')) {
+            Cache::forget($provCacheKey);
+        }
+
+        $viewData = Cache::remember($provCacheKey, 300, function () use ($title, $year, $type, $region, $regionId, $listRegion) {
         $performanceAll = $this->performanceIndicatorAll($listRegion, $year, $type);
         $managementAll = $this->managementIndicatorAll($listRegion, $year, $type);
         $spiderPerformance = $this->performanceAll($listRegion, $year, $type);
@@ -714,9 +722,7 @@ class DashboardController extends Controller
             'pusk_validated_count'  => $puskValidatedAll,
         ];
 
-        return view(
-            'admin.dinkes.dashboard.dashboard-prov',
-            compact(
+        $viewData = compact(
                 'title',
                 'year',
                 'type',
@@ -747,8 +753,11 @@ class DashboardController extends Controller
                 'scorecardProv',
                 'nilaiAkhirProv',
                 'regionListTable'
-            )
-        );
+            );
+        return $viewData;
+        });
+
+        return view('admin.dinkes.dashboard.dashboard-prov', $viewData);
     }
 
     public function onlineUsers(Request $request)
@@ -1124,7 +1133,7 @@ class DashboardController extends Controller
             return $this->livePerfCache[$cacheKey];
         }
 
-        $indicators = Indicator::with('category')->get()->keyBy('id');
+        $indicators = Indicator::with(['category', 'subCategory'])->get()->keyBy('id');
 
         // Agregasi langsung di SQL agar tidak menghidrasi ratusan ribu model Eloquent ke memori
         $rows = DB::table('performances')
@@ -1189,7 +1198,7 @@ class DashboardController extends Controller
             return $this->liveMgmtCache[$cacheKey];
         }
 
-        $indicators = IndicatorManagement::with('category')->get()->keyBy('id');
+        $indicators = IndicatorManagement::with(['category', 'subCategory'])->get()->keyBy('id');
 
         // Agregasi langsung di SQL agar tidak menghidrasi ratusan ribu model Eloquent ke memori
         $rows = DB::table('managements')
@@ -2362,12 +2371,20 @@ class DashboardController extends Controller
         $region = Region::where('id', $regionId)->first();
         $year = isset($request->year_filter) ? $request->year_filter : $this->getActiveYear();
         $type = isset($request->type_filter) ? $request->type_filter : $this->type;
+
+        $activeDb = session('active_epkp_db', config('database.connections.mysql.database', 'dinkes_epkp2026'));
+        $dinkesCacheKey = "epkp_dinkes_viewdata_{$activeDb}_{$regionId}_{$year}_{$type}";
+        if ($request->has('refresh')) {
+            Cache::forget($dinkesCacheKey);
+        }
+
+        $viewData = Cache::remember($dinkesCacheKey, 180, function () use ($region, $regionId, $year, $type, $listRegion) {
         if ($type == 5 || $type == 6) {
-            $performancePerRegionRaw = PerformancePerRegion::with('indicator')->where('year', $year)
+            $performancePerRegionRaw = PerformancePerRegion::with(['indicator.category', 'indicator.subCategory'])->where('year', $year)
                 ->whereIn('type', [1, 2, 3, 4])
                 ->where('region_id', $regionId)
                 ->get();
-            $managementPerRegionRaw = ManagementPerRegion::with('indicator')->where('year', $year)
+            $managementPerRegionRaw = ManagementPerRegion::with(['indicator.category', 'indicator.subCategory'])->where('year', $year)
                 ->whereIn('type', [1, 2, 3, 4])
                 ->where('region_id', $regionId)
                 ->get();
@@ -2411,11 +2428,11 @@ class DashboardController extends Controller
                 return $first;
             })->values();
         } else {
-            $performancePerRegion = PerformancePerRegion::with('indicator')->where('year', $year)
+            $performancePerRegion = PerformancePerRegion::with(['indicator.category', 'indicator.subCategory'])->where('year', $year)
                 ->where('type', $type)
                 ->where('region_id', $regionId)
                 ->get();
-            $managementPerRegion = ManagementPerRegion::with('indicator')->where('year', $year)
+            $managementPerRegion = ManagementPerRegion::with(['indicator.category', 'indicator.subCategory'])->where('year', $year)
                 ->where('type', $type)
                 ->where('region_id', $regionId)
                 ->get();
@@ -3261,9 +3278,7 @@ class DashboardController extends Controller
         ];
 
         $title = $this->title;
-        return view(
-            'admin.dinkes.dashboard.dashboard-dinkes',
-            compact(
+        return compact(
                 'title',
                 'year',
                 'type',
@@ -3299,8 +3314,10 @@ class DashboardController extends Controller
                 'klaster5IndikatorSummary',
                 'nilaiAkhirKabKota',
                 'revisedIndicators'
-            )
-        );
+            );
+        });
+
+        return view('admin.dinkes.dashboard.dashboard-dinkes', $viewData);
     }
 
     //batas akhir dashboard kab/kota
@@ -4060,12 +4077,16 @@ class DashboardController extends Controller
         } elseif ($assessment && isset($assessment->performance) && isset($assessment->management)) {
             $id = $assessment->performance->id;
             $data = Indicator::with([
+                'category',
+                'subCategory',
                 'performance' => function ($query) use ($id) {
                     $query->where('sa_id', $id);
                 }
             ])->orderBy('orders', 'asc')->get();
             $id = $assessment->management->id;
             $data2 = IndicatorManagement::with([
+                'category',
+                'subCategory',
                 'management' => function ($query) use ($id) {
                     $query->where('sa_id', $id);
                 }
