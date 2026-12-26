@@ -205,8 +205,16 @@ class DashboardController extends Controller
         $rankCluster5 = [];
         $rankOverall  = [];
 
+        $allPuskesmasProv = Admins::with('region')
+            ->whereHas('ownRole', function ($q) {
+                $q->where('role_id', 5);
+            })
+            ->get();
+        $puskCountByRegion = $allPuskesmasProv->groupBy('region_id')->map->count();
+
         foreach ($listRegion as $reg) {
             $regAssessments = $assessmentsByRegion->get($reg->id) ?? collect();
+            $totalPuskInReg = (int) ($puskCountByRegion->get($reg->id) ?? 0);
 
             // Hitung rata-rata per triwulan untuk grafik tren (TW 1 - 4)
             $regScoresMgmt = [null, null, null, null];
@@ -277,7 +285,10 @@ class DashboardController extends Controller
                     foreach ($pAsList as $asItem) {
                         $tw = $asItem->type;
                         if ($asItem->management && $asItem->management->sub_total_result !== null) {
-                            $c1Vals[] = floatval($asItem->management->sub_total_result);
+                            $mVal = floatval($asItem->management->sub_total_result);
+                            if ($year < 2026 || $mVal > 0) {
+                                $c1Vals[] = $mVal;
+                            }
                         }
                         if ($asItem->subAssessmentPerformance && $asItem->subAssessmentPerformance->partSubAssessment) {
                             foreach ([2, 3, 4, 5] as $cType) {
@@ -303,10 +314,27 @@ class DashboardController extends Controller
                     $isKumulatifYear = ($year >= 2026);
                     $useDirectTw = $isKumulatifYear || ($type == 6) || (count($allTwFilled) === 1 && in_array(4, $allTwFilled));
 
+                    if ($useDirectTw) {
+                        if ($type == 6) {
+                            $targetTw = 4;
+                        } else {
+                            // Pilih triwulan terbaru (4 -> 1) yang benar-benar memiliki nilai > 0 agar TW kosong tidak menimpa TW sebelumnya
+                            $targetTw = null;
+                            foreach ([4, 3, 2, 1] as $twCand) {
+                                $sumCand = ($clusterByTw[2][$twCand] ?? 0) + ($clusterByTw[3][$twCand] ?? 0) + ($clusterByTw[4][$twCand] ?? 0) + ($clusterByTw[5][$twCand] ?? 0);
+                                if ($sumCand > 0) {
+                                    $targetTw = $twCand;
+                                    break;
+                                }
+                            }
+                            if ($targetTw === null) {
+                                $targetTw = !empty($allTwFilled) ? max($allTwFilled) : 4;
+                            }
+                        }
+                    }
+
                     foreach ([2, 3, 4, 5] as $cType) {
                         if ($useDirectTw) {
-                            // Untuk 2026+ (indikator kumulatif) atau fallback TW 4: gunakan capaian penuh (skala 0 - 100%)
-                            $targetTw = in_array(4, $allTwFilled) ? 4 : (!empty($allTwFilled) ? max($allTwFilled) : 4);
                             $val = $clusterByTw[$cType][$targetTw] ?? 0;
                             $cFinal[$cType] = min(100, round(floatval($val), 2));
                         } else {
@@ -327,12 +355,13 @@ class DashboardController extends Controller
                     $puskPerfScores[] = array_sum($cFinal) / 4;
                 }
 
-                $scoreC1   = count($puskMgmtScores) ? round(array_sum($puskMgmtScores) / count($puskMgmtScores), 2) : 0;
-                $scoreC2   = count($puskC2Scores)   ? round(array_sum($puskC2Scores)   / count($puskC2Scores), 2) : 0;
-                $scoreC3   = count($puskC3Scores)   ? round(array_sum($puskC3Scores)   / count($puskC3Scores), 2) : 0;
-                $scoreC4   = count($puskC4Scores)   ? round(array_sum($puskC4Scores)   / count($puskC4Scores), 2) : 0;
-                $scoreC5   = count($puskC5Scores)   ? round(array_sum($puskC5Scores)   / count($puskC5Scores), 2) : 0;
-                $scorePerf = count($puskPerfScores) ? round(array_sum($puskPerfScores) / count($puskPerfScores), 2) : 0;
+                $divPusk   = $totalPuskInReg > 0 ? $totalPuskInReg : (count($puskPerfScores) ?: 1);
+                $scoreC1   = count($puskMgmtScores) ? round(array_sum($puskMgmtScores) / $divPusk, 2) : 0;
+                $scoreC2   = count($puskC2Scores)   ? round(array_sum($puskC2Scores)   / $divPusk, 2) : 0;
+                $scoreC3   = count($puskC3Scores)   ? round(array_sum($puskC3Scores)   / $divPusk, 2) : 0;
+                $scoreC4   = count($puskC4Scores)   ? round(array_sum($puskC4Scores)   / $divPusk, 2) : 0;
+                $scoreC5   = count($puskC5Scores)   ? round(array_sum($puskC5Scores)   / $divPusk, 2) : 0;
+                $scorePerf = count($puskPerfScores) ? round(array_sum($puskPerfScores) / $divPusk, 2) : 0;
             } else {
                 // Mode Triwulan Tertentu (1, 2, 3, 4)
                 $activeAsList = $regAssessments->where('type', $type);
@@ -348,7 +377,7 @@ class DashboardController extends Controller
                         $c1Values[] = floatval($activeAs->management->sub_total_result);
                     }
                     if ($activeAs->subAssessmentPerformance) {
-                        if ($activeAs->subAssessmentPerformance->sub_total_result !== null && floatval($activeAs->subAssessmentPerformance->sub_total_result) > 0) {
+                        if ($activeAs->subAssessmentPerformance->sub_total_result !== null) {
                             $perfValues[] = floatval($activeAs->subAssessmentPerformance->sub_total_result);
                         }
                         if ($activeAs->subAssessmentPerformance->partSubAssessment) {
@@ -364,12 +393,13 @@ class DashboardController extends Controller
                     }
                 }
 
-                $scoreC1 = count($c1Values) ? round(array_sum($c1Values) / count($c1Values), 2) : 0;
-                $scoreC2 = count($c2Values) ? round(array_sum($c2Values) / count($c2Values), 2) : 0;
-                $scoreC3 = count($c3Values) ? round(array_sum($c3Values) / count($c3Values), 2) : 0;
-                $scoreC4 = count($c4Values) ? round(array_sum($c4Values) / count($c4Values), 2) : 0;
-                $scoreC5 = count($c5Values) ? round(array_sum($c5Values) / count($c5Values), 2) : 0;
-                $scorePerf = count($perfValues) ? round(array_sum($perfValues) / count($perfValues), 2) : 0;
+                $divPusk   = $totalPuskInReg > 0 ? $totalPuskInReg : (count($activeAsList) ?: 1);
+                $scoreC1 = count($c1Values) ? round(array_sum($c1Values) / $divPusk, 2) : 0;
+                $scoreC2 = count($c2Values) ? round(array_sum($c2Values) / $divPusk, 2) : 0;
+                $scoreC3 = count($c3Values) ? round(array_sum($c3Values) / $divPusk, 2) : 0;
+                $scoreC4 = count($c4Values) ? round(array_sum($c4Values) / $divPusk, 2) : 0;
+                $scoreC5 = count($c5Values) ? round(array_sum($c5Values) / $divPusk, 2) : 0;
+                $scorePerf = count($perfValues) ? round(array_sum($perfValues) / $divPusk, 2) : 0;
             }
 
             // Fallback: jika scorePerf 0 tapi klaster 2-5 ada nilai
@@ -436,12 +466,6 @@ class DashboardController extends Controller
         $top10Overall  = $rankOverall;
 
         // ===== KLASEMEN 10 TERBAIK SELURUH PUSKESMAS DI JAWA BARAT =====
-        $allPuskesmasProv = Admins::with('region')
-            ->whereHas('ownRole', function ($q) {
-                $q->where('role_id', 5);
-            })
-            ->get();
-
         $assessmentsByPuskProv = $assessmentsProv->groupBy('user_id');
 
         $puskRankCluster1 = [];
@@ -461,7 +485,10 @@ class DashboardController extends Controller
                 foreach ($puskAsList as $asItem) {
                     $tw = $asItem->type;
                     if ($asItem->management && $asItem->management->sub_total_result !== null) {
-                        $c1Vals[] = floatval($asItem->management->sub_total_result);
+                        $mVal = floatval($asItem->management->sub_total_result);
+                        if ($year < 2026 || $mVal > 0) {
+                            $c1Vals[] = $mVal;
+                        }
                     }
                     if ($asItem->subAssessmentPerformance && $asItem->subAssessmentPerformance->partSubAssessment) {
                         foreach ([2, 3, 4, 5] as $cType) {
@@ -483,11 +510,29 @@ class DashboardController extends Controller
                 $isKumulatifYear = ($year >= 2026);
                 $useDirectTw = $isKumulatifYear || ($type == 6) || (count($allTwFilled) === 1 && in_array(4, $allTwFilled));
 
+                $targetTwPusk = 4;
+                if ($useDirectTw) {
+                    if ($type == 6) {
+                        $targetTwPusk = 4;
+                    } else {
+                        $targetTwPusk = null;
+                        foreach ([4, 3, 2, 1] as $twCand) {
+                            $sumCand = ($cByTw[2][$twCand] ?? 0) + ($cByTw[3][$twCand] ?? 0) + ($cByTw[4][$twCand] ?? 0) + ($cByTw[5][$twCand] ?? 0);
+                            if ($sumCand > 0) {
+                                $targetTwPusk = $twCand;
+                                break;
+                            }
+                        }
+                        if ($targetTwPusk === null) {
+                            $targetTwPusk = !empty($allTwFilled) ? max($allTwFilled) : 4;
+                        }
+                    }
+                }
+
                 $cFinalPusk = [];
                 foreach ([2, 3, 4, 5] as $cType) {
                     if ($useDirectTw) {
-                        $targetTw = in_array(4, $allTwFilled) ? 4 : (!empty($allTwFilled) ? max($allTwFilled) : 4);
-                        $val = $cByTw[$cType][$targetTw] ?? 0;
+                        $val = $cByTw[$cType][$targetTwPusk] ?? 0;
                         $cFinalPusk[$cType] = min(100, round(floatval($val), 2));
                     } else {
                         $sum = 0;
@@ -617,8 +662,16 @@ class DashboardController extends Controller
         $regionFilled      = 0; // Kab/Kota yang punya assessment pada periode ini
         $regionValidated   = 0; // Kab/Kota yang assessmentnya sudah ada nilai tervalidasi
 
+        $allPuskesmasProv = Admins::with('region')
+            ->whereHas('ownRole', function ($q) {
+                $q->where('role_id', 5);
+            })
+            ->get();
+        $puskCountByRegion = $allPuskesmasProv->groupBy('region_id')->map->count();
+
         foreach ($listRegion as $reg) {
             $regAssessments = $assessmentsByRegion->get($reg->id) ?? collect();
+            $totalPuskInReg = (int) ($puskCountByRegion->get($reg->id) ?? 0);
             $activePeriodAs = in_array($type, [5, 6])
                 ? $regAssessments
                 : $regAssessments->where('type', $type);
@@ -1619,16 +1672,24 @@ class DashboardController extends Controller
                 // --- 1. Manajemen: Rata-rata Triwulan yang terisi (skala 0-10) ---
                 $manSumSa = 0;
                 $manSumResult = 0;
+                $manTwCountSa = 0;
+                $manTwCountRes = 0;
                 if ($item->allSubAssessmentsManagement) {
                     foreach ($item->allSubAssessmentsManagement as $sub) {
-                        $manSumSa += $sub->sub_total_sa;
-                        $manSumResult += $sub->sub_total_result;
+                        $sSa = floatval($sub->sub_total_sa);
+                        $sRes = floatval($sub->sub_total_result);
+                        if ($year < 2026 || $sSa > 0) {
+                            $manSumSa += $sSa;
+                            $manTwCountSa++;
+                        }
+                        if ($year < 2026 || $sRes > 0) {
+                            $manSumResult += $sRes;
+                            $manTwCountRes++;
+                        }
                     }
                 }
-                $manTwCount = $item->allSubAssessmentsManagement ? $item->allSubAssessmentsManagement->count() : 1;
-                $manTwCount = $manTwCount > 0 ? $manTwCount : 1;
-                $arr[$key]['management_sa'] = round($manSumSa / $manTwCount, 2);
-                $arr[$key]['management'] = round($manSumResult / $manTwCount, 2);
+                $arr[$key]['management_sa'] = $manTwCountSa > 0 ? round($manSumSa / $manTwCountSa, 2) : 0;
+                $arr[$key]['management'] = $manTwCountRes > 0 ? round($manSumResult / $manTwCountRes, 2) : 0;
 
                 // --- 2. Pelayanan (Klaster 2, 3, 4, 5): Akumulasi Progres Triwulanan & Fallback TW 4 ---
                 $userParts = $annualPartSubsByAdmin[$item->id] ?? collect();
@@ -1641,12 +1702,30 @@ class DashboardController extends Controller
                     $useDirectTw = $isKumulatifYear || ($type == 6) || (count($filledTws) === 1 && in_array(4, $filledTws));
 
                     if ($useDirectTw) {
-                        // Untuk 2026+ (indikator kumulatif) atau fallback TW 4: nilai penuh TW 4 (atau TW terakhir)
-                        $targetTw = in_array(4, $filledTws) ? 4 : (!empty($filledTws) ? max($filledTws) : 4);
+                        // Untuk 2026+ (indikator kumulatif): pilih TW terbaru yang memiliki data > 0 (atau TW 4 jika type=6)
+                        if ($type == 6) {
+                            $targetTwRes = 4;
+                            $targetTwSa  = 4;
+                        } else {
+                            $targetTwRes = null;
+                            $targetTwSa  = null;
+                            foreach ([4, 3, 2, 1] as $twCand) {
+                                if ($targetTwRes === null && $userParts->where('tw', $twCand)->sum('sub_total_result') > 0) {
+                                    $targetTwRes = $twCand;
+                                }
+                                if ($targetTwSa === null && $userParts->where('tw', $twCand)->sum('sub_total_sa') > 0) {
+                                    $targetTwSa = $twCand;
+                                }
+                            }
+                            $fallbackTw = !empty($filledTws) ? max($filledTws) : 4;
+                            $targetTwRes = $targetTwRes ?? $fallbackTw;
+                            $targetTwSa  = $targetTwSa  ?? $fallbackTw;
+                        }
                         foreach ([2, 3, 4, 5] as $cType) {
-                            $p = $userParts->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTw);
-                            $clusterVal[$cType] = min(100, round(floatval($p ? $p->sub_total_result : 0), 2));
-                            $clusterSa[$cType]  = min(100, round(floatval($p ? $p->sub_total_sa : 0), 2));
+                            $pRes = $userParts->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTwRes);
+                            $pSa  = $userParts->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTwSa);
+                            $clusterVal[$cType] = min(100, round(floatval($pRes ? $pRes->sub_total_result : 0), 2));
+                            $clusterSa[$cType]  = min(100, round(floatval($pSa  ? $pSa->sub_total_sa      : 0), 2));
                         }
                     } else {
                         // Mode Standar: Akumulasi progres 4 triwulan
@@ -1878,9 +1957,22 @@ class DashboardController extends Controller
                     $q->where('year', $year)->whereIn('type', [1, 2, 3, 4])->where('deleted_at', null);
                 })->get();
 
-            $mgmtCount = $mgmtSubs->count() ?: 1;
-            $avgMgmt     = round($mgmtSubs->sum('sub_total_result') / $mgmtCount, 2);
-            $avgMgmtSa   = round($mgmtSubs->sum('sub_total_sa') / $mgmtCount, 2);
+            $mgmtResSum = 0; $mgmtResCnt = 0;
+            $mgmtSaSum  = 0; $mgmtSaCnt  = 0;
+            foreach ($mgmtSubs as $mSub) {
+                $vRes = floatval($mSub->sub_total_result);
+                $vSa  = floatval($mSub->sub_total_sa);
+                if ($year < 2026 || $vRes > 0) {
+                    $mgmtResSum += $vRes;
+                    $mgmtResCnt++;
+                }
+                if ($year < 2026 || $vSa > 0) {
+                    $mgmtSaSum += $vSa;
+                    $mgmtSaCnt++;
+                }
+            }
+            $avgMgmt   = $mgmtResCnt > 0 ? round($mgmtResSum / $mgmtResCnt, 2) : 0;
+            $avgMgmtSa = $mgmtSaCnt  > 0 ? round($mgmtSaSum  / $mgmtSaCnt,  2) : 0;
 
             // Pelayanan (Klaster 2, 3, 4, 5): Akumulasi progres triwulanan sum(min(Capaian TW_i, 25)) atau fallback TW 4
             $partSubs = \Illuminate\Support\Facades\DB::table('part_sub_assessments')
@@ -1903,12 +1995,30 @@ class DashboardController extends Controller
                 $useDirectTw = $isKumulatifYear || ($type == 6) || (count($filledTws) === 1 && in_array(4, $filledTws));
 
                 if ($useDirectTw) {
-                    // Untuk 2026+ (indikator kumulatif) atau fallback TW 4: nilai penuh TW 4 (atau TW terakhir)
-                    $targetTw = in_array(4, $filledTws) ? 4 : (!empty($filledTws) ? max($filledTws) : 4);
+                    // Untuk 2026+ (indikator kumulatif): pilih TW terbaru yang memiliki nilai > 0 (atau TW 4 jika type=6)
+                    if ($type == 6) {
+                        $targetTwRes = 4;
+                        $targetTwSa  = 4;
+                    } else {
+                        $targetTwRes = null;
+                        $targetTwSa  = null;
+                        foreach ([4, 3, 2, 1] as $twCand) {
+                            if ($targetTwRes === null && $partSubs->where('tw', $twCand)->sum('sub_total_result') > 0) {
+                                $targetTwRes = $twCand;
+                            }
+                            if ($targetTwSa === null && $partSubs->where('tw', $twCand)->sum('sub_total_sa') > 0) {
+                                $targetTwSa = $twCand;
+                            }
+                        }
+                        $fallbackTw = !empty($filledTws) ? max($filledTws) : 4;
+                        $targetTwRes = $targetTwRes ?? $fallbackTw;
+                        $targetTwSa  = $targetTwSa  ?? $fallbackTw;
+                    }
                     foreach ([2, 3, 4, 5] as $cType) {
-                        $p = $partSubs->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTw);
-                        $clusterVal[$cType] = min(100, round(floatval($p ? $p->sub_total_result : 0), 2));
-                        $clusterSa[$cType]  = min(100, round(floatval($p ? $p->sub_total_sa : 0), 2));
+                        $pRes = $partSubs->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTwRes);
+                        $pSa  = $partSubs->first(fn($x) => $x->cluster_type == $cType && $x->tw == $targetTwSa);
+                        $clusterVal[$cType] = min(100, round(floatval($pRes ? $pRes->sub_total_result : 0), 2));
+                        $clusterSa[$cType]  = min(100, round(floatval($pSa  ? $pSa->sub_total_sa      : 0), 2));
                     }
                 } else {
                     foreach ($partSubs as $ps) {
@@ -2715,11 +2825,14 @@ class DashboardController extends Controller
             $liveRevised = (int) ceil($liveRevised / 4);
         }
 
-        // Gunakan nilai terbesar antara data live vs data agregasi (untuk antisipasi keduanya valid)
+        // Gunakan data live (sudah dibagi 4 untuk mode tahunan); batasi agar tidak melebihi total indikator
         $aggregatedValidated = $performancePerRegion->sum('total_assessment_validated')
             + $managementPerRegion->sum('total_assessment_validated');
-        $scorecard['validated'] = max($liveValidated, (int) $aggregatedValidated);
-        $scorecard['revised'] = $liveRevised;
+        if ($type == 5 || $type == 6) {
+            $aggregatedValidated = (int) ceil($aggregatedValidated / 4);
+        }
+        $scorecard['validated'] = min($scorecard['total'], max($liveValidated, (int) $aggregatedValidated));
+        $scorecard['revised'] = min(max(0, $scorecard['total'] - $scorecard['validated']), $liveRevised);
         $scorecard['unvalidated'] = max(0, $scorecard['total'] - $scorecard['validated'] - $scorecard['revised']);
 
         $revisedIndicators = $this->getRevisedIndicatorsDinkes($assessmentIds);
@@ -2798,7 +2911,10 @@ class DashboardController extends Controller
                 foreach ($puskAssessments as $asItem) {
                     $tw = $asItem->type;
                     if ($asItem->management && $asItem->management->sub_total_result !== null) {
-                        $c1Values[] = floatval($asItem->management->sub_total_result);
+                        $mVal = floatval($asItem->management->sub_total_result);
+                        if ($year < 2026 || $mVal > 0) {
+                            $c1Values[] = $mVal;
+                        }
                     }
                     if ($asItem->subAssessmentPerformance && $asItem->subAssessmentPerformance->partSubAssessment) {
                         foreach ([2, 3, 4, 5] as $cType) {
@@ -2822,11 +2938,29 @@ class DashboardController extends Controller
                 $isKumulatifYear = ($year >= 2026);
                 $useDirectTw = $isKumulatifYear || ($type == 6) || (count($allTwFilled) === 1 && in_array(4, $allTwFilled));
 
+                $targetTwDinkes = 4;
+                if ($useDirectTw) {
+                    if ($type == 6) {
+                        $targetTwDinkes = 4;
+                    } else {
+                        $targetTwDinkes = null;
+                        foreach ([4, 3, 2, 1] as $twCand) {
+                            $sumCand = ($clusterByTw[2][$twCand] ?? 0) + ($clusterByTw[3][$twCand] ?? 0) + ($clusterByTw[4][$twCand] ?? 0) + ($clusterByTw[5][$twCand] ?? 0);
+                            if ($sumCand > 0) {
+                                $targetTwDinkes = $twCand;
+                                break;
+                            }
+                        }
+                        if ($targetTwDinkes === null) {
+                            $targetTwDinkes = !empty($allTwFilled) ? max($allTwFilled) : 4;
+                        }
+                    }
+                }
+
                 foreach ([2, 3, 4, 5] as $cType) {
                     if ($useDirectTw) {
                         // Untuk 2026+ (indikator kumulatif) atau fallback TW 4: gunakan capaian penuh (skala 0 - 100%)
-                        $targetTw = in_array(4, $allTwFilled) ? 4 : (!empty($allTwFilled) ? max($allTwFilled) : 4);
-                        $val = $clusterByTw[$cType][$targetTw] ?? 0;
+                        $val = $clusterByTw[$cType][$targetTwDinkes] ?? 0;
                         $cFinal[$cType] = min(100, round(floatval($val), 2));
                     } else {
                         // Mode Standar (2025 ke bawah): Akumulasi progres 4 triwulan (sum min(TW, 25))
