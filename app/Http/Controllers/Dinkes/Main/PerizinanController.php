@@ -5483,7 +5483,12 @@ class PerizinanController extends Controller
             abort(403);
         }
 
-        $identity = PerizinanIdentity::findOrFail($identityId);
+        $identity = PerizinanIdentity::with('admin')->findOrFail($identityId);
+        if ($user->hasRole('Kabupaten') && !$user->hasRole('SuperAdmin')) {
+            if (!$identity->admin || (int) $identity->admin->region_id !== (int) $user->region_id) {
+                abort(403, 'Anda hanya dapat memvalidasi RTL Puskesmas di wilayah Kab/Kota Anda.');
+            }
+        }
 
         $upload = \App\Dinkes\PerizinanRtlUpload::where('id', $uploadId)
             ->where('identity_id', $identity->id)
@@ -5499,16 +5504,17 @@ class PerizinanController extends Controller
 
     public function rtlPerbaikanDownload($identityId, $uploadId)
     {
-        $identity = PerizinanIdentity::findOrFail($identityId);
+        $identity = PerizinanIdentity::with('admin')->findOrFail($identityId);
 
-        // Access control: Puskesmas owner, SuperAdmin, Kabupaten, or Dinkes Provinsi
+        // Access control: Puskesmas owner, SuperAdmin, Kabupaten (wilayah sendiri), or Dinkes Provinsi
         $user = Auth::user();
         $isAuthorized = false;
 
         if ($user->hasRole('Puskesmas') && $identity->admin_id === $user->id) {
             $isAuthorized = true;
-        } elseif ($user->hasRole('SuperAdmin') || $user->hasRole('Kabupaten') || $user->hasRole('dpmtsp')) {
-            // Dinkes / admin can view it
+        } elseif ($user->hasRole('SuperAdmin') || $user->hasRole('dpmtsp')) {
+            $isAuthorized = true;
+        } elseif ($user->hasRole('Kabupaten') && $identity->admin && (int) $identity->admin->region_id === (int) $user->region_id) {
             $isAuthorized = true;
         }
 
@@ -5529,14 +5535,16 @@ class PerizinanController extends Controller
 
     public function rtlPerbaikanViewFile($identityId, $uploadId)
     {
-        $identity = PerizinanIdentity::findOrFail($identityId);
+        $identity = PerizinanIdentity::with('admin')->findOrFail($identityId);
 
         $user = Auth::user();
         $isAuthorized = false;
 
         if ($user->hasRole('Puskesmas') && $identity->admin_id === $user->id) {
             $isAuthorized = true;
-        } elseif ($user->hasRole('SuperAdmin') || $user->hasRole('Kabupaten') || $user->hasRole('dpmtsp')) {
+        } elseif ($user->hasRole('SuperAdmin') || $user->hasRole('dpmtsp')) {
+            $isAuthorized = true;
+        } elseif ($user->hasRole('Kabupaten') && $identity->admin && (int) $identity->admin->region_id === (int) $user->region_id) {
             $isAuthorized = true;
         }
 
@@ -5563,11 +5571,17 @@ class PerizinanController extends Controller
 
     public function provRtlMonitoringDetail(Request $request, $identityId)
     {
-        if (!Auth::user()->hasRole('SuperAdmin') && !Auth::user()->hasRole('Kabupaten') && !Auth::user()->hasRole('dpmtsp')) {
+        $user = Auth::user();
+        if (!$user->hasRole('SuperAdmin') && !$user->hasRole('Kabupaten') && !$user->hasRole('dpmtsp')) {
             abort(403);
         }
 
-        $identity = PerizinanIdentity::findOrFail($identityId);
+        $identity = PerizinanIdentity::with('admin')->findOrFail($identityId);
+        if ($user->hasRole('Kabupaten') && !$user->hasRole('SuperAdmin')) {
+            if (!$identity->admin || (int) $identity->admin->region_id !== (int) $user->region_id) {
+                abort(403, 'Anda hanya dapat memantau & memvalidasi RTL Puskesmas di wilayah Kab/Kota Anda.');
+            }
+        }
         $title = 'Detail Monitoring RTL — ' . $identity->nama_puskesmas;
 
         $rtls = $identity->prov_validation_data['rtls'] ?? [];

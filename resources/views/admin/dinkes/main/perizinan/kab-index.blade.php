@@ -284,6 +284,145 @@
                     @include('admin.dinkes.main.perizinan.partials._card_table_footer')
                 </div>
 
+                {{-- Monitoring & Validasi Perbaikan RTL (Dinkes Kab/Kota) --}}
+                @php
+                    $kabPublishedRtls = $baIdentities->filter(function($v) {
+                        return !empty($v->prov_validation_data['ba_published_at']);
+                    })->map(function($v) {
+                        $rtlList = $v->prov_validation_data['rtls'] ?? [];
+                        $rtlCount = count($rtlList);
+                        $uploads = \App\Dinkes\PerizinanRtlUpload::where('identity_id', $v->id)->get();
+
+                        $completedRtlsCount = 0;
+                        $hasLateUpload = false;
+                        $acceptedCount = 0;
+
+                        for ($i = 0; $i < $rtlCount; $i++) {
+                            $rtl = $rtlList[$i];
+                            $rtlUploads = $uploads->where('rtl_index', $i);
+                            if ($rtlUploads->count() > 0) {
+                                $completedRtlsCount++;
+                                if ($rtlUploads->where('is_accepted', true)->count() > 0) {
+                                    $acceptedCount++;
+                                }
+                                $deadline = $rtl['date'] ?? null;
+                                if ($deadline && strtotime($deadline) !== false) {
+                                    $deadlineTime = strtotime($deadline . ' 23:59:59');
+                                    foreach ($rtlUploads as $up) {
+                                        if ($up->created_at->timestamp > $deadlineTime) {
+                                            $hasLateUpload = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if ($rtlCount === 0) {
+                            $statusLabel = 'Tidak Ada RTL';
+                            $statusClass = 'badge-secondary';
+                            $statusKey = 'tidak_ada';
+                        } elseif ($completedRtlsCount === $rtlCount) {
+                            $statusLabel = $hasLateUpload ? 'Lengkap (Terlambat)' : 'Lengkap (Tepat Waktu)';
+                            $statusClass = $hasLateUpload ? 'badge-warning text-dark' : 'badge-success';
+                            $statusKey = $hasLateUpload ? 'lengkap_lambat' : 'lengkap_tepat';
+                        } elseif ($completedRtlsCount > 0) {
+                            $statusLabel = 'Proses Perbaikan';
+                            $statusClass = 'badge-info';
+                            $statusKey = 'proses';
+                        } else {
+                            $statusLabel = 'Belum Upload';
+                            $statusClass = 'badge-danger';
+                            $statusKey = 'belum';
+                        }
+
+                        $v->computedRtlStatusLabel = $statusLabel;
+                        $v->computedRtlStatusClass = $statusClass;
+                        $v->computedRtlStatusKey = $statusKey;
+                        $v->computedRtlAcceptedCount = $acceptedCount;
+                        $v->computedRtlTotalCount = $rtlCount;
+
+                        return $v;
+                    });
+
+                    $kabRtlStatusFilter = request('rtl_status', 'semua');
+                    if ($kabRtlStatusFilter !== 'semua') {
+                        $kabPublishedRtls = $kabPublishedRtls->filter(function($v) use ($kabRtlStatusFilter) {
+                            return $v->computedRtlStatusKey === $kabRtlStatusFilter;
+                        });
+                    }
+                @endphp
+
+                <div class="card shadow card-paginated-container mt-4" id="kab-monitoring-rtl-section">
+                    <div class="card-header border-0 bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+                            <div>
+                                <h3 class="mb-0 text-primary"><i class="fas fa-tasks mr-2"></i> Monitoring &amp; Validasi Perbaikan RTL</h3>
+                                <small class="text-muted">Pantau dan validasi bukti perbaikan rencana tindak lanjut (RTL) Puskesmas di wilayah Kab/Kota Anda</small>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center mt-3 mt-lg-0">
+                                <form method="get" action="{{ url()->current() }}" class="d-flex flex-wrap align-items-center mr-2">
+                                    @foreach(request()->except(['rtl_status']) as $key => $val)
+                                        <input type="hidden" name="{{ $key }}" value="{{ $val }}">
+                                    @endforeach
+                                    <div class="d-flex align-items-center">
+                                        <label class="mb-0 mr-2 text-sm text-muted">Status RTL</label>
+                                        <select name="rtl_status" class="form-control form-control-sm w-auto" onchange="this.form.submit()">
+                                            <option value="semua" @if($kabRtlStatusFilter === 'semua') selected @endif>Semua</option>
+                                            <option value="belum" @if($kabRtlStatusFilter === 'belum') selected @endif>Belum Upload</option>
+                                            <option value="proses" @if($kabRtlStatusFilter === 'proses') selected @endif>Proses Perbaikan</option>
+                                            <option value="lengkap_tepat" @if($kabRtlStatusFilter === 'lengkap_tepat') selected @endif>Lengkap (Tepat Waktu)</option>
+                                            <option value="lengkap_lambat" @if($kabRtlStatusFilter === 'lengkap_lambat') selected @endif>Lengkap (Terlambat)</option>
+                                        </select>
+                                    </div>
+                                </form>
+                                @include('admin.dinkes.main.perizinan.partials._card_table_toolbar')
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush card-paginated-table">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Puskesmas</th>
+                                    <th class="text-center">Tahun</th>
+                                    <th class="text-center">Progres Validasi</th>
+                                    <th class="text-center">Status RTL</th>
+                                    <th class="text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($kabPublishedRtls as $v)
+                                    <tr>
+                                        <td>
+                                            <div class="font-weight-bold">{{ $v->nama_puskesmas }}</div>
+                                            <small class="text-muted">{{ optional($v->admin)->name ?? '—' }}</small>
+                                        </td>
+                                        <td class="text-center">{{ $v->year }}</td>
+                                        <td class="text-center">
+                                            <span class="font-weight-bold text-sm">{{ $v->computedRtlAcceptedCount }}/{{ $v->computedRtlTotalCount }} diterima</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge {{ $v->computedRtlStatusClass }}">
+                                                {{ $v->computedRtlStatusLabel }}
+                                            </span>
+                                        </td>
+                                        <td class="text-right">
+                                            <a class="btn btn-sm btn-warning text-dark font-weight-bold" href="{{ route('admin.main.perizinan.prov.monitoring-rtl.detail', $v->id) }}">
+                                                <i class="fas fa-clipboard-check mr-1"></i> Validasi RTL
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr class="empty-data-row">
+                                        <td colspan="5" class="text-center text-muted py-4">Belum ada RTL Puskesmas yang dipublikasikan untuk tahun ini.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                    @include('admin.dinkes.main.perizinan.partials._card_table_footer')
+                </div>
+
             </div>
         </div>
     </div>
