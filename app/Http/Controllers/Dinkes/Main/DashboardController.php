@@ -280,12 +280,14 @@ class DashboardController extends Controller
 
                 foreach ($puskAssessmentsGroup as $uId => $pAsList) {
                     $c1Vals = [];
+                    $c1ByTw = [];
                     $clusterByTw = [2 => [], 3 => [], 4 => [], 5 => []];
 
                     foreach ($pAsList as $asItem) {
                         $tw = $asItem->type;
                         if ($asItem->management && $asItem->management->sub_total_result !== null) {
                             $mVal = floatval($asItem->management->sub_total_result);
+                            $c1ByTw[$tw] = $mVal;
                             if ($year < 2026 || $mVal > 0) {
                                 $c1Vals[] = $mVal;
                             }
@@ -300,7 +302,19 @@ class DashboardController extends Controller
                         }
                     }
 
-                    if (count($c1Vals) > 0) {
+                    if ($year >= 2026) {
+                        // Khusus 2026+: gunakan nilai input capaian Klaster 1 terakhir yang > 0 (tidak dirata-rata)
+                        $latestC1 = 0;
+                        foreach ([4, 3, 2, 1] as $twCand) {
+                            if (($c1ByTw[$twCand] ?? 0) > 0) {
+                                $latestC1 = $c1ByTw[$twCand];
+                                break;
+                            }
+                        }
+                        if ($latestC1 > 0 || !empty($c1ByTw)) {
+                            $puskMgmtScores[] = $latestC1;
+                        }
+                    } elseif (count($c1Vals) > 0) {
                         $puskMgmtScores[] = array_sum($c1Vals) / count($c1Vals);
                     }
 
@@ -480,12 +494,14 @@ class DashboardController extends Controller
 
             if ($type == 5 || $type == 6) {
                 $c1Vals = [];
+                $c1ByTw = [];
                 $cByTw = [2 => [], 3 => [], 4 => [], 5 => []];
 
                 foreach ($puskAsList as $asItem) {
                     $tw = $asItem->type;
                     if ($asItem->management && $asItem->management->sub_total_result !== null) {
                         $mVal = floatval($asItem->management->sub_total_result);
+                        $c1ByTw[$tw] = $mVal;
                         if ($year < 2026 || $mVal > 0) {
                             $c1Vals[] = $mVal;
                         }
@@ -500,7 +516,18 @@ class DashboardController extends Controller
                     }
                 }
 
-                $pScoreC1 = count($c1Vals) ? round(array_sum($c1Vals) / count($c1Vals), 2) : 0;
+                if ($year >= 2026) {
+                    // Khusus 2026+: gunakan nilai input capaian Klaster 1 terakhir yang > 0 (tidak dirata-rata)
+                    $pScoreC1 = 0;
+                    foreach ([4, 3, 2, 1] as $twCand) {
+                        if (($c1ByTw[$twCand] ?? 0) > 0) {
+                            $pScoreC1 = round($c1ByTw[$twCand], 2);
+                            break;
+                        }
+                    }
+                } else {
+                    $pScoreC1 = count($c1Vals) ? round(array_sum($c1Vals) / count($c1Vals), 2) : 0;
+                }
 
                 $allTwFilled = [];
                 foreach ([2, 3, 4, 5] as $cType) {
@@ -1052,14 +1079,24 @@ class DashboardController extends Controller
         $result = [];
         foreach ($managementIndicator as $key => $indicator) {
             $mgmts = $allMgmts->get($indicator->id);
-            // Untuk type 5 tahunan: rata-rata per region dari TW yang tersedia
+            // Untuk type 5 tahunan: 2026+ gunakan nilai input capaian TW terakhir (tidak dirata-rata); 2025 rata-rata
             if ($type == 5 && $mgmts) {
                 $sum_sa = 0;
                 $sum_validated = 0;
-                foreach ($mgmts->groupBy('region_id') as $rMgmts) {
-                    $twCount = $rMgmts->count();
-                    $sum_sa += $twCount > 0 ? $rMgmts->sum('result_sa_all') / $twCount : 0;
-                    $sum_validated += $twCount > 0 ? $rMgmts->sum('result_validated_all') / $twCount : 0;
+                if ($year >= 2026) {
+                    foreach ($mgmts->groupBy('region_id') as $rMgmts) {
+                        $sorted = $rMgmts->sortByDesc('type');
+                        $latestSa = $sorted->first(fn($x) => floatval($x->result_sa_all) > 0) ?? $sorted->first();
+                        $latestVal = $sorted->first(fn($x) => floatval($x->result_validated_all) > 0) ?? $sorted->first();
+                        $sum_sa += $latestSa ? floatval($latestSa->result_sa_all) : 0;
+                        $sum_validated += $latestVal ? floatval($latestVal->result_validated_all) : 0;
+                    }
+                } else {
+                    foreach ($mgmts->groupBy('region_id') as $rMgmts) {
+                        $twCount = $rMgmts->count();
+                        $sum_sa += $twCount > 0 ? $rMgmts->sum('result_sa_all') / $twCount : 0;
+                        $sum_validated += $twCount > 0 ? $rMgmts->sum('result_validated_all') / $twCount : 0;
+                    }
                 }
             } else {
                 $sum_sa = $mgmts ? $mgmts->sum('result_sa_all') : 0;
@@ -1613,6 +1650,7 @@ class DashboardController extends Controller
         $admins = $admins->get();
 
         $annualPartSubsByAdmin = collect();
+        $annualMgmtSubsByAdmin = collect();
         if (($type == 5 || $type == 6) && $admins->isNotEmpty()) {
             $adminIds = $admins->pluck('id')->toArray();
             $annualPartSubsByAdmin = \Illuminate\Support\Facades\DB::table('part_sub_assessments')
@@ -1628,6 +1666,22 @@ class DashboardController extends Controller
                     'assessments.type as tw',
                     'part_sub_assessments.sub_total_result',
                     'part_sub_assessments.sub_total_sa'
+                )
+                ->get()
+                ->groupBy('user_id');
+
+            $annualMgmtSubsByAdmin = \Illuminate\Support\Facades\DB::table('sub_assessments')
+                ->join('assessments', 'sub_assessments.a_id', '=', 'assessments.id')
+                ->whereIn('sub_assessments.user_id', $adminIds)
+                ->where('sub_assessments.name', 'MANAGEMENT')
+                ->where('assessments.year', $year)
+                ->whereIn('assessments.type', [1, 2, 3, 4])
+                ->whereNull('assessments.deleted_at')
+                ->select(
+                    'sub_assessments.user_id',
+                    'assessments.type as tw',
+                    'sub_assessments.sub_total_result',
+                    'sub_assessments.sub_total_sa'
                 )
                 ->get()
                 ->groupBy('user_id');
@@ -1669,27 +1723,39 @@ class DashboardController extends Controller
             if ($type == 5 || $type == 6) {
                 $arr[$key]['assessment_id'] = null;
 
-                // --- 1. Manajemen: Rata-rata Triwulan yang terisi (skala 0-10) ---
-                $manSumSa = 0;
-                $manSumResult = 0;
-                $manTwCountSa = 0;
-                $manTwCountRes = 0;
-                if ($item->allSubAssessmentsManagement) {
-                    foreach ($item->allSubAssessmentsManagement as $sub) {
-                        $sSa = floatval($sub->sub_total_sa);
-                        $sRes = floatval($sub->sub_total_result);
-                        if ($year < 2026 || $sSa > 0) {
-                            $manSumSa += $sSa;
-                            $manTwCountSa++;
+                // --- 1. Manajemen: Khusus 2026+ gunakan nilai input terakhir yang > 0 (tidak dirata-rata); 2025 rata-rata ---
+                if ($year >= 2026) {
+                    $userMgmtSubs = $annualMgmtSubsByAdmin[$item->id] ?? collect();
+                    $latestSa = 0;
+                    $latestRes = 0;
+                    $twOrder = ($type == 6) ? [4] : [4, 3, 2, 1];
+                    foreach ($twOrder as $twCand) {
+                        $rowTw = $userMgmtSubs->firstWhere('tw', $twCand);
+                        if ($latestSa == 0 && $rowTw && floatval($rowTw->sub_total_sa) > 0) {
+                            $latestSa = floatval($rowTw->sub_total_sa);
                         }
-                        if ($year < 2026 || $sRes > 0) {
-                            $manSumResult += $sRes;
+                        if ($latestRes == 0 && $rowTw && floatval($rowTw->sub_total_result) > 0) {
+                            $latestRes = floatval($rowTw->sub_total_result);
+                        }
+                    }
+                    $arr[$key]['management_sa'] = round($latestSa, 2);
+                    $arr[$key]['management'] = round($latestRes, 2);
+                } else {
+                    $manSumSa = 0;
+                    $manSumResult = 0;
+                    $manTwCountSa = 0;
+                    $manTwCountRes = 0;
+                    if ($item->allSubAssessmentsManagement) {
+                        foreach ($item->allSubAssessmentsManagement as $sub) {
+                            $manSumSa += floatval($sub->sub_total_sa);
+                            $manTwCountSa++;
+                            $manSumResult += floatval($sub->sub_total_result);
                             $manTwCountRes++;
                         }
                     }
+                    $arr[$key]['management_sa'] = $manTwCountSa > 0 ? round($manSumSa / $manTwCountSa, 2) : 0;
+                    $arr[$key]['management'] = $manTwCountRes > 0 ? round($manSumResult / $manTwCountRes, 2) : 0;
                 }
-                $arr[$key]['management_sa'] = $manTwCountSa > 0 ? round($manSumSa / $manTwCountSa, 2) : 0;
-                $arr[$key]['management'] = $manTwCountRes > 0 ? round($manSumResult / $manTwCountRes, 2) : 0;
 
                 // --- 2. Pelayanan (Klaster 2, 3, 4, 5): Akumulasi Progres Triwulanan & Fallback TW 4 ---
                 $userParts = $annualPartSubsByAdmin[$item->id] ?? collect();
@@ -1951,28 +2017,42 @@ class DashboardController extends Controller
     {
         // Untuk laporan Tahunan (type=5 atau 6), gunakan akumulasi target triwulanan atau fallback TW 4 jika hanya isi TW 4
         if ($type == 5 || $type == 6) {
-            $mgmtSubs = \App\Dinkes\SubAssessment::where('user_id', $userId)
-                ->where('name', 'MANAGEMENT')
-                ->whereHas('assessment', function ($q) use ($year) {
-                    $q->where('year', $year)->whereIn('type', [1, 2, 3, 4])->where('deleted_at', null);
-                })->get();
+            $mgmtSubs = \Illuminate\Support\Facades\DB::table('sub_assessments')
+                ->join('assessments', 'sub_assessments.a_id', '=', 'assessments.id')
+                ->where('sub_assessments.user_id', $userId)
+                ->where('sub_assessments.name', 'MANAGEMENT')
+                ->where('assessments.year', $year)
+                ->whereIn('assessments.type', [1, 2, 3, 4])
+                ->whereNull('assessments.deleted_at')
+                ->select('assessments.type as tw', 'sub_assessments.sub_total_result', 'sub_assessments.sub_total_sa')
+                ->get();
 
-            $mgmtResSum = 0; $mgmtResCnt = 0;
-            $mgmtSaSum  = 0; $mgmtSaCnt  = 0;
-            foreach ($mgmtSubs as $mSub) {
-                $vRes = floatval($mSub->sub_total_result);
-                $vSa  = floatval($mSub->sub_total_sa);
-                if ($year < 2026 || $vRes > 0) {
-                    $mgmtResSum += $vRes;
-                    $mgmtResCnt++;
+            if ($year >= 2026) {
+                // Khusus 2026+: gunakan nilai input capaian Klaster 1 terakhir yang > 0 (tidak dirata-rata)
+                $avgMgmt = 0;
+                $avgMgmtSa = 0;
+                $twOrder = ($type == 6) ? [4] : [4, 3, 2, 1];
+                foreach ($twOrder as $twCand) {
+                    $mRow = $mgmtSubs->firstWhere('tw', $twCand);
+                    if ($avgMgmt == 0 && $mRow && floatval($mRow->sub_total_result) > 0) {
+                        $avgMgmt = round(floatval($mRow->sub_total_result), 2);
+                    }
+                    if ($avgMgmtSa == 0 && $mRow && floatval($mRow->sub_total_sa) > 0) {
+                        $avgMgmtSa = round(floatval($mRow->sub_total_sa), 2);
+                    }
                 }
-                if ($year < 2026 || $vSa > 0) {
-                    $mgmtSaSum += $vSa;
+            } else {
+                $mgmtResSum = 0; $mgmtResCnt = 0;
+                $mgmtSaSum  = 0; $mgmtSaCnt  = 0;
+                foreach ($mgmtSubs as $mSub) {
+                    $mgmtResSum += floatval($mSub->sub_total_result);
+                    $mgmtResCnt++;
+                    $mgmtSaSum += floatval($mSub->sub_total_sa);
                     $mgmtSaCnt++;
                 }
+                $avgMgmt   = $mgmtResCnt > 0 ? round($mgmtResSum / $mgmtResCnt, 2) : 0;
+                $avgMgmtSa = $mgmtSaCnt  > 0 ? round($mgmtSaSum  / $mgmtSaCnt,  2) : 0;
             }
-            $avgMgmt   = $mgmtResCnt > 0 ? round($mgmtResSum / $mgmtResCnt, 2) : 0;
-            $avgMgmtSa = $mgmtSaCnt  > 0 ? round($mgmtSaSum  / $mgmtSaCnt,  2) : 0;
 
             // Pelayanan (Klaster 2, 3, 4, 5): Akumulasi progres triwulanan sum(min(Capaian TW_i, 25)) atau fallback TW 4
             $partSubs = \Illuminate\Support\Facades\DB::table('part_sub_assessments')
@@ -2524,17 +2604,29 @@ class DashboardController extends Controller
                 return $first;
             })->values();
 
-            $managementPerRegion = $managementPerRegionRaw->groupBy('i_id')->map(function ($items) {
+            $managementPerRegion = $managementPerRegionRaw->groupBy('i_id')->map(function ($items) use ($year) {
                 $first = $items->first();
-                // Non-kumulatif: rata-rata dari TW yang tersedia
-                $twCount = $items->count();
-                $divisor = $twCount > 0 ? $twCount : 1;
-                $first->total_assessment = ceil($items->sum('total_assessment') / $divisor);
-                $first->total_assessment_validated = ceil($items->sum('total_assessment_validated') / $divisor);
-                $first->result_sa_all = $items->sum('result_sa_all') / $divisor;
-                $first->result_validated_all = $items->sum('result_validated_all') / $divisor;
-                $first->result_sa_isi = $items->sum('result_sa_isi') / $divisor;
-                $first->result_validated_isi = $items->sum('result_validated_isi') / $divisor;
+                if ($year >= 2026) {
+                    // Khusus 2026+: gunakan nilai input capaian Klaster 1 TW terakhir (tidak dirata-rata)
+                    $sorted = $items->sortByDesc('type');
+                    $latest = $sorted->first(fn($x) => floatval($x->result_validated_all) > 0 || floatval($x->result_sa_all) > 0) ?? $sorted->first();
+                    $first->total_assessment = $latest->total_assessment;
+                    $first->total_assessment_validated = $latest->total_assessment_validated;
+                    $first->result_sa_all = $latest->result_sa_all;
+                    $first->result_validated_all = $latest->result_validated_all;
+                    $first->result_sa_isi = $latest->result_sa_isi;
+                    $first->result_validated_isi = $latest->result_validated_isi;
+                } else {
+                    // Non-kumulatif (2025): rata-rata dari TW yang tersedia
+                    $twCount = $items->count();
+                    $divisor = $twCount > 0 ? $twCount : 1;
+                    $first->total_assessment = ceil($items->sum('total_assessment') / $divisor);
+                    $first->total_assessment_validated = ceil($items->sum('total_assessment_validated') / $divisor);
+                    $first->result_sa_all = $items->sum('result_sa_all') / $divisor;
+                    $first->result_validated_all = $items->sum('result_validated_all') / $divisor;
+                    $first->result_sa_isi = $items->sum('result_sa_isi') / $divisor;
+                    $first->result_validated_isi = $items->sum('result_validated_isi') / $divisor;
+                }
                 return $first;
             })->values();
         } else {
@@ -2906,12 +2998,14 @@ class DashboardController extends Controller
             if ($type == 5 || $type == 6) {
                 // Mode Tahunan: Akumulasi progres triwulan untuk Pelayanan (Klaster 2-5) & Rata-rata untuk Manajemen (Klaster 1)
                 $c1Values = [];
+                $c1ByTw = [];
                 $clusterByTw = [2 => [], 3 => [], 4 => [], 5 => []];
 
                 foreach ($puskAssessments as $asItem) {
                     $tw = $asItem->type;
                     if ($asItem->management && $asItem->management->sub_total_result !== null) {
                         $mVal = floatval($asItem->management->sub_total_result);
+                        $c1ByTw[$tw] = $mVal;
                         if ($year < 2026 || $mVal > 0) {
                             $c1Values[] = $mVal;
                         }
@@ -2926,7 +3020,19 @@ class DashboardController extends Controller
                     }
                 }
 
-                $scoreC1 = count($c1Values) ? round(array_sum($c1Values) / count($c1Values), 2) : 0;
+                if ($year >= 2026) {
+                    // Khusus 2026+: gunakan nilai input capaian Klaster 1 terakhir yang > 0 (tidak dirata-rata)
+                    $scoreC1 = 0;
+                    $twOrderC1 = ($type == 6) ? [4] : [4, 3, 2, 1];
+                    foreach ($twOrderC1 as $twCand) {
+                        if (($c1ByTw[$twCand] ?? 0) > 0) {
+                            $scoreC1 = round($c1ByTw[$twCand], 2);
+                            break;
+                        }
+                    }
+                } else {
+                    $scoreC1 = count($c1Values) ? round(array_sum($c1Values) / count($c1Values), 2) : 0;
+                }
 
                 $cFinal = [];
                 // Deteksi periode kumulatif (2026+) atau puskesmas hanya mengisi TW 4
