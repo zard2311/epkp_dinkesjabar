@@ -679,6 +679,15 @@
                                                                                             }).then(function() {
                                                                                                 window.location.href = data.redirect || window.location.href;
                                                                                             });
+                                                                                        } else if (res.status === 401) {
+                                                                                            swal({
+                                                                                                title: "Sesi Berakhir",
+                                                                                                text: data.message || "Sesi login Anda telah berakhir. Silakan login kembali.",
+                                                                                                icon: "warning",
+                                                                                                button: "Login",
+                                                                                            }).then(function() {
+                                                                                                window.location.href = '{{ route("admin.login") }}';
+                                                                                            });
                                                                                         } else if (res.status === 419) {
                                                                                             swal({
                                                                                                 title: "Sesi Kedaluwarsa",
@@ -689,7 +698,7 @@
                                                                                                 window.location.reload();
                                                                                             });
                                                                                         } else {
-                                                                                            var errMsg = data.message || (data.errors ? Object.values(data.errors).flat().join("\n") : "Terjadi kesalahan. Coba lagi.");
+                                                                                            var errMsg = data.message || data.error || (data.errors ? Object.values(data.errors).flat().join("\n") : "Terjadi kesalahan (HTTP " + res.status + "). Coba lagi.");
                                                                                             swal({
                                                                                                 title: "Opps!",
                                                                                                 text: errMsg,

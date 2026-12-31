@@ -244,7 +244,7 @@ class ManagementController extends Controller
             'sa_id' => 'required',
             'i_id' => 'required',
             'tag' => 'required',
-            'document' => 'max:20480|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png',
+            'document' => 'nullable|max:20480|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png',
             'document_link' => 'nullable',
         ]);
 
@@ -265,6 +265,7 @@ class ManagementController extends Controller
             $sa_id = Crypt::decryptString($request->sa_id);
             $subAssessment = SubAssessment::with('assessment', 'admins')->find($sa_id);
             if (!$subAssessment) {
+                DB::rollback();
                 if ($isAjax)
                     return response()->json(['success' => false, 'message' => 'ID Sub Assessment tidak valid'], 422);
                 alert()->error('ID Sub Assessment tidak valid', 'Opps!');
@@ -274,6 +275,7 @@ class ManagementController extends Controller
             $i_id = Crypt::decryptString($request->i_id);
             $indicator = IndicatorManagement::find($i_id);
             if (!$indicator) {
+                DB::rollback();
                 if ($isAjax)
                     return response()->json(['success' => false, 'message' => 'ID Indikator tidak valid'], 422);
                 alert()->error('ID Indikator tidak valid', 'Opps!');
@@ -287,6 +289,7 @@ class ManagementController extends Controller
                 ->where('sa_id', $subAssessment->id)
                 ->first();
             if ($check) {
+                DB::rollback();
                 if ($isAjax)
                     return response()->json(['success' => false, 'message' => 'Data sudah terinput'], 422);
                 alert()->error('Data sudah terinput', 'Opps!');
@@ -296,6 +299,7 @@ class ManagementController extends Controller
             if (!Auth::user()->hasPermissionTo('assessment-admin')) {
                 if (Auth::user()->hasPermissionTo('assessment-kabupaten')) {
                     if ($subAssessment->admins->region_id != Auth::user()->region_id) {
+                        DB::rollback();
                         if ($isAjax)
                             return response()->json(['success' => false, 'message' => 'Anda tidak berada di daerah yang sama'], 403);
                         alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
@@ -303,6 +307,7 @@ class ManagementController extends Controller
                     }
                 } else {
                     if ($subAssessment->user_id != Auth::user()->id) {
+                        DB::rollback();
                         if ($isAjax)
                             return response()->json(['success' => false, 'message' => 'Anda tidak dapat mengubah data puskesmas lain'], 403);
                         alert()->error('Anda tidak dapat mengubah data puskesmas lain', 'Opps!');
@@ -343,6 +348,7 @@ class ManagementController extends Controller
                     $data->save();
                 } else {
                     if ($request->document_link == null) {
+                        DB::rollback();
                         if ($isAjax)
                             return response()->json(['success' => false, 'message' => 'Dokumen Pendukung Diperlukan'], 422);
                         alert()->error('Dokumen Pendukung Diperlukan', 'Opps!');
@@ -354,16 +360,24 @@ class ManagementController extends Controller
             $subAssessment->total_filled += 1;
             $update = $this->countSubTotalResult($subAssessment);
             if (!$update) {
+                DB::rollback();
                 if ($isAjax)
-                    return response()->json(['success' => false, 'message' => 'Something Went Wrong!'], 500);
+                    return response()->json(['success' => false, 'message' => 'Gagal menghitung ulang nilai sub-total manajemen.'], 500);
                 alert()->error('Something Went Wrong!', 'Opps!');
                 return $this->redirectToManagementCluster($request)->with('warning', 'Something Went Wrong!');
             }
 
             DB::commit();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollback();
+            \Log::error('[StoreManagement] ' . $e->getMessage(), [
+                'i_id' => $request->i_id,
+                'sa_id' => $request->sa_id,
+                'user_id' => optional(Auth::user())->id,
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
             if ($isAjax)
                 return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
             alert()->error('Terjadi kesalahan: ' . $e->getMessage(), 'Opps!');
@@ -424,7 +438,12 @@ class ManagementController extends Controller
             }
             $subAssessment->save();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            \Log::error('[ManagementController@countSubTotalResult] ' . $e->getMessage(), [
+                'sa_id' => optional($subAssessment)->id,
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
             return false;
         }
         return true;
