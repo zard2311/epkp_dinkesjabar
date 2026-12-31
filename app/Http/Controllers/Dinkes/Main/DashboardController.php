@@ -98,6 +98,17 @@ class DashboardController extends Controller
                     'exportDashboardDinkes',
                 ]
         ]);
+        $this->middleware('permission:assessment-admin', [
+            'only' =>
+                [
+                    'indexProv',
+                    'generatePerformanceDinkesKabKota',
+                    'generateManagementDinkesKabKota',
+                    'generateNewPerformanceDinkesKabKota',
+                    'generateNewManagementDinkesKabKota',
+                    'exportDashboardProv',
+                ]
+        ]);
         $this->middleware('permission:assessment-user', [
             'only' =>
                 ['index', 'spiderManagementPuskesmas', 'spiderPerformancePuskesmas', 'exportDashboardPuskesmas']
@@ -4671,7 +4682,12 @@ class DashboardController extends Controller
                 $filename
             );
         } catch (\Throwable $e) {
-            dd($e->getMessage(), $e->getFile(), $e->getLine());
+            \Log::error('[exportDashboardProv] ' . $e->getMessage(), [
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+            alert()->error('Gagal mengekspor data Dashboard Provinsi. Silakan coba lagi.', 'Opps!');
+            return redirect()->back();
         }
     }
 
@@ -5728,7 +5744,7 @@ class DashboardController extends Controller
                 ]);
             }
         }
-        dd('finished');
+        return response()->json(['status' => 'finished']);
     }
 
     public function generateManagementDinkesKabKota() // untuk nge refresh dashboard
@@ -5859,20 +5875,20 @@ class DashboardController extends Controller
                 ]);
             }
         }
-        dd('finished');
+        return response()->json(['status' => 'finished']);
     }
 
     public function generateNewManagementDinkesKabKota()
     {
         DashboardManagement::dispatch()->onQueue('dinkes');
-        dd('finished');
+        return response()->json(['status' => 'finished']);
     }
 
 
     public function generateNewPerformanceDinkesKabKota()
     {
         DashboardPerformance::dispatch()->onQueue('dinkes');
-        dd('finished');
+        return response()->json(['status' => 'finished']);
     }
 
     /**

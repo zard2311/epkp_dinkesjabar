@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', 'LandingController@index')->name('landing');
 Route::get('/landing', 'LandingController@index')->name('landing.page');
 
-Auth::routes();
+Auth::routes(['register' => false]);
 
 Route::get('/verify-ba/{token}', 'Dinkes\Main\PerizinanController@provBaVerify')->name('admin.main.perizinan.prov.ba-verify');
 

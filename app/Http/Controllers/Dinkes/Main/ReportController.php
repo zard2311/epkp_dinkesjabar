@@ -130,7 +130,7 @@ class ReportController extends Controller
             $subAssessment->update(['sub_total_result' => $resultValidated, 'sub_total_sa' => $resultSA]);
         }
 
-        dd('finish');
+        return response()->json(['status' => 'finished']);
     }
 
     public function convertScoreCustom()
@@ -247,7 +247,7 @@ class ReportController extends Controller
             $subAssessment->update(['sub_total_result' => $resultValidated, 'sub_total_sa' => $resultSA]);
         }
 
-        dd('finish');
+        return response()->json(['status' => 'finished']);
     }
 
     public function kabCirebonAllValid()
@@ -303,7 +303,7 @@ class ReportController extends Controller
                 'status' => $sa->status_sa
             ]);
         }
-        dd('finish');
+        return response()->json(['status' => 'finished']);
     }
 
     public function statusOpen()
@@ -313,7 +313,7 @@ class ReportController extends Controller
         foreach ($listAssessments as $sa) {
             $sa->update(['is_open' => 0]);
         }
-        dd('finished');
+        return response()->json(['status' => 'finished']);
 
     }
 

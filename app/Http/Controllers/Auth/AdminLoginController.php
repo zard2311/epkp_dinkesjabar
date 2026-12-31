@@ -51,6 +51,7 @@ class AdminLoginController extends Controller
 
       // Attempt to log the user in
       if (Auth::guard('admin')->attempt(['email' => $email, 'password' => $request->password], $request->filled('remember'))) {
+        $request->session()->regenerate();
         session(['auth_admin_email' => $email]);
         if (auth('admin')->user()->status == 1) {
           // Cek apakah password yang digunakan saat login memenuhi kebijakan kata sandi baru
@@ -103,6 +104,7 @@ class AdminLoginController extends Controller
                 $matchedUser = \App\Admins::whereRaw('LOWER(TRIM(email)) = ?', [$cleanEmail])->first();
 
                 if ($matchedUser) {
+                    $request->session()->regenerate();
                     Auth::guard('admin')->setUser($matchedUser);
                     session([Auth::guard('admin')->getName() => $matchedUser->getKey()]);
                     session(['auth_admin_email' => $matchedUser->email]);
@@ -116,11 +118,13 @@ class AdminLoginController extends Controller
         return redirect()->route('admin.main.assessment.index');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         session()->forget('auth_admin_email');
         session()->forget('force_password_change');
         Auth::guard('admin')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('admin.login');
     }
 }

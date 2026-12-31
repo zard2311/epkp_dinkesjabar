@@ -543,7 +543,7 @@
                                                             @if ($item->performance->note)
                                                                 <span class="font-weight-bold">Note:</span><br>
                                                                 <div class="text-justify">
-                                                                    {!! nl2br($item->performance->note) !!}
+                                                                    {!! nl2br(e($item->performance->note)) !!}
                                                                 </div>
                                                             @endif
                                                         </div>

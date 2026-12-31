@@ -105,6 +105,7 @@ class AdminController extends Controller
                 alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
                 return redirect()->back()->withInput();
             }
+            $this->assertCanManageRoles((array) $request->input('roles'));
         }
 
         // Cek apakah email ini pernah dipakai oleh akun yang sudah dihapus (soft-deleted)
@@ -155,8 +156,8 @@ class AdminController extends Controller
         }
         $data = Admins::findOrFail($id);
         if (!Auth::user()->hasPermissionTo('setting-superadmin')) {
-            if ($data->region_id != Auth::user()->region_id) {
-                alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
+            if ($data->region_id != Auth::user()->region_id || $data->hasRole('SuperAdmin')) {
+                alert()->error('Anda tidak memiliki akses ke akun ini', 'Opps!');
                 return redirect()->back();
             }
         }
@@ -198,10 +199,15 @@ class AdminController extends Controller
         }
         $admin = Admins::findOrFail($id);
         if (!Auth::user()->hasPermissionTo('setting-superadmin')) {
-            if ($admin->region_id != Auth::user()->region_id) {
-                alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
+            if ($admin->region_id != Auth::user()->region_id || $admin->hasRole('SuperAdmin')) {
+                alert()->error('Anda tidak memiliki akses ke akun ini', 'Opps!');
                 return redirect()->back();
             }
+            if ($request->region_id != Auth::user()->region_id) {
+                alert()->error('Anda tidak dapat memindahkan akun ke wilayah lain', 'Opps!');
+                return redirect()->back()->withInput();
+            }
+            $this->assertCanManageRoles((array) $request->input('roles'));
         }
         $oldEmail = $admin->email;
 
@@ -236,8 +242,8 @@ class AdminController extends Controller
     {
         $admins = Admins::findOrFail($id);
         if (!Auth::user()->hasPermissionTo('setting-superadmin')) {
-            if ($admins->region_id != Auth::user()->region_id) {
-                alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
+            if ($admins->region_id != Auth::user()->region_id || $admins->hasRole('SuperAdmin')) {
+                alert()->error('Anda tidak memiliki akses ke akun ini', 'Opps!');
                 return redirect()->back();
             }
         }
@@ -257,8 +263,8 @@ class AdminController extends Controller
     {
         $admins = Admins::findOrFail($id);
         if (!Auth::user()->hasPermissionTo('setting-superadmin')) {
-            if ($admins->region_id != Auth::user()->region_id) {
-                alert()->error('Anda tidak berada di daerah yang sama', 'Opps!');
+            if ($admins->region_id != Auth::user()->region_id || $admins->hasRole('SuperAdmin')) {
+                alert()->error('Anda tidak memiliki akses ke akun ini', 'Opps!');
                 return redirect()->back();
             }
         }
@@ -299,8 +305,8 @@ class AdminController extends Controller
     {
         $admins = Admins::findOrFail($id);
         if (!Auth::user()->hasPermissionTo('setting-superadmin')) {
-            if ($admins->region_id != Auth::user()->region_id) {
-                alert()->error('Opps!', 'Anda tidak berada di daerah yang sama');
+            if ($admins->region_id != Auth::user()->region_id || $admins->hasRole('SuperAdmin')) {
+                alert()->error('Opps!', 'Anda tidak memiliki akses ke akun ini');
                 return redirect()->back();
             }
         }
@@ -328,9 +334,9 @@ class AdminController extends Controller
             \LogActivity::addToLog('Reset Password Akun ID-'.$id.' ('.$admins->name.')');
             alert()->success('Berhasil', 'Password akun "' . $admins->name . '" berhasil direset di semua database!');
             return redirect()->route('admin.admin_account');
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \Log::error('Reset password error for ID ' . $id . ': ' . $e->getMessage());
-            alert()->error('Terjadi Kesalahan', 'Gagal mereset password: ' . $e->getMessage());
+            alert()->error('Terjadi Kesalahan', 'Gagal mereset password. Silakan coba lagi.');
             return redirect()->back();
         }
     }
@@ -429,6 +435,36 @@ class AdminController extends Controller
         }
 
         return back();
+    }
+
+    /**
+     * Cegah admin non-SuperAdmin menetapkan role SuperAdmin atau role setara/lebih tinggi.
+     */
+    private function assertCanManageRoles(array $requestedRoles): void
+    {
+        $currentLevel = Auth::user()->roles->min('level') ?? 99;
+        $clean = array_filter(array_map('strval', $requestedRoles), fn($v) => $v !== '');
+        if (empty($clean)) {
+            abort(403, 'Role tidak valid.');
+        }
+
+        $numericIds = array_filter($clean, 'ctype_digit');
+        $roleModels = Role::where(function ($q) use ($clean, $numericIds) {
+            $q->whereIn('name', $clean);
+            if (!empty($numericIds)) {
+                $q->orWhereIn('id', array_map('intval', $numericIds));
+            }
+        })->get();
+
+        if ($roleModels->isEmpty()) {
+            abort(403, 'Role tidak ditemukan.');
+        }
+
+        foreach ($roleModels as $role) {
+            if (strtolower($role->name) === 'superadmin' || ($role->level !== null && $role->level <= $currentLevel)) {
+                abort(403, 'Anda tidak diizinkan menetapkan role tersebut.');
+            }
+        }
     }
 
 }

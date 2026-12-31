@@ -951,7 +951,8 @@ class AssessmentController extends Controller
                 return redirect()->back()->with('warning', 'Something Went Wrong!');
             }
         }
-        dd('DONE');
+        alert()->success('Success', 'Generate laporan selesai.');
+        return redirect()->route('admin.main.assessment.index');
     }
 
     public function StoreReport(Request $request, $id)

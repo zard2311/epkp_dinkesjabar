@@ -35,6 +35,8 @@ class RecommendationController extends Controller
      */
     public function showIndicator(Request $request, int $puskesmasId, int $indicatorId)
     {
+        $this->authorizePuskesmasAccess($puskesmasId);
+
         $year = (int) $request->input('year', date('Y'));
         $triwulan = (int) $request->input('triwulan', $this->currentTriwulan());
         $versionLabel = $request->input('version', 'v2_2026q2');
@@ -73,6 +75,8 @@ class RecommendationController extends Controller
      */
     public function showPuskesmas(Request $request, int $puskesmasId)
     {
+        $this->authorizePuskesmasAccess($puskesmasId);
+
         $year = (int) $request->input('year', date('Y'));
         $triwulan = (int) $request->input('triwulan', $this->currentTriwulan());
         $clusterFilter = $request->input('cluster'); // optional: 2|3|4|5
@@ -132,6 +136,8 @@ class RecommendationController extends Controller
      */
     public function apiShow(int $puskesmasId, int $indicatorId, Request $request)
     {
+        $this->authorizePuskesmasAccess($puskesmasId);
+
         $year = (int) $request->input('year', date('Y'));
         $triwulan = (int) $request->input('triwulan', $this->currentTriwulan());
         $versionLabel = $request->input('version', 'v2_2026q2');
@@ -141,6 +147,34 @@ class RecommendationController extends Controller
                 $puskesmasId, $indicatorId, $year, $triwulan, $versionLabel
             )
         );
+    }
+
+    private function authorizePuskesmasAccess(int $puskesmasId): void
+    {
+        $user = \Illuminate\Support\Facades\Auth::guard('admin')->user();
+        if (!$user) {
+            abort(401, 'Unauthenticated.');
+        }
+
+        if ($user->hasPermissionTo('assessment-admin')) {
+            return;
+        }
+
+        $target = DB::table('admins')->where('id', $puskesmasId)->first(['id', 'region_id']);
+        if (!$target) {
+            abort(404, 'Puskesmas tidak ditemukan.');
+        }
+
+        if ($user->hasPermissionTo('assessment-kabupaten')) {
+            if ((int) $target->region_id !== (int) $user->region_id) {
+                abort(403, 'Anda tidak memiliki akses ke rekomendasi wilayah lain.');
+            }
+            return;
+        }
+
+        if ((int) $target->id !== (int) $user->id) {
+            abort(403, 'Anda tidak memiliki akses ke rekomendasi Puskesmas lain.');
+        }
     }
 
     /**

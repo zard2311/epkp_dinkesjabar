@@ -63,9 +63,11 @@
                                     Login
                                 </button>
                             </div>
+                            @if (Route::has('register'))
                             <div class="mt-4 text-center">
                                 Belum punya akun? <a href="{{ route('register') }}">Registrasi Akun</a>
                             </div>
+                            @endif
                             <div class="text-center">
                                 atau terhubung dengan
                             </div>

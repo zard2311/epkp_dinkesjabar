@@ -30,11 +30,21 @@ class SecurityHeaders
         // Aktifkan proteksi XSS bawaan browser (legacy)
         $response->headers->set('X-XSS-Protection', '1; mode=block');
 
-        // Paksa HTTPS (HSTS) — aktifkan hanya jika sudah full HTTPS
-        $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        // Paksa HTTPS (HSTS) hanya ketika request benar-benar HTTPS
+        if ($request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
 
-        // Batasi fitur browser yang dapat diakses halaman
-        $response->headers->set('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+        // Batasi fitur browser (izinkan microphone=(self) untuk fitur voice typing RTL)
+        $response->headers->set('Permissions-Policy', 'geolocation=(), microphone=(self), camera=()');
+
+        // Rollout bertahap CSP dalam mode Report-Only agar tidak memutus chart/CDN yang ada
+        if (!$response->headers->has('Content-Security-Policy-Report-Only')) {
+            $response->headers->set(
+                'Content-Security-Policy-Report-Only',
+                "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self';"
+            );
+        }
 
         return $response;
     }

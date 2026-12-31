@@ -546,7 +546,7 @@
                                                                 <br>
                                                                 <span class="font-weight-bold">Note:</span><br>
                                                                 <div class="text-justify">
-                                                                    {!! nl2br($item->management->note) !!}
+                                                                    {!! nl2br(e($item->management->note)) !!}
                                                                 </div>
                                                             @endif
                                                         @endif

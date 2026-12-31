@@ -29,3 +29,14 @@
 <IfModule mod_php.c>
     php_value memory_limit 512M
 </IfModule>
+
+# Blokir akses langsung ke file sensitif / backup / diagnostik
+<FilesMatch "^\.(env|git|htaccess)|.*\.(sql|csv|log|bak|old|swp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

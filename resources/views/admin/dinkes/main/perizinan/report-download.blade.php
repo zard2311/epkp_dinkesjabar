@@ -354,10 +354,10 @@
                                                         <input type="hidden" name="id[]" value="{{$p->id}}">
                                                         <textarea name="recomendation[]" id="" cols="30" rows="10"
                                                                   class="form-control only-screen">{{ $p->recomendation }}</textarea>
-                                                        <span class="only-print">{!!nl2br($p->recomendation)!!}</span>
+                                                        <span class="only-print">{!! nl2br(e($p->recomendation)) !!}</span>
                                                         @else
                                                             <span
-                                                                class="only-print">{!!nl2br($p->recomendation)!!}</span>
+                                                                class="only-print">{!! nl2br(e($p->recomendation)) !!}</span>
                                                             @endhasanyrole
                                                     </td>
                                                 </tr>

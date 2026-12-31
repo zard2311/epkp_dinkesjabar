@@ -2499,10 +2499,21 @@ class PerizinanController extends Controller
                     } catch (\Exception $fpdiEx) {
                         \Log::warning('FPDI read error: ' . $fpdiEx->getMessage() . '. Attempting Ghostscript downgrade.');
                         
-                        $gsBin = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? 'gswin64c' : 'gs';
+                        $finfo = function_exists('finfo_open') ? finfo_open(FILEINFO_MIME_TYPE) : false;
+                        $detectedMime = $finfo ? finfo_file($finfo, $tempUploadedPath) : 'application/pdf';
+                        if ($finfo) {
+                            finfo_close($finfo);
+                        }
+                        if ($detectedMime !== 'application/pdf') {
+                            throw new \RuntimeException('File bukan PDF yang valid.');
+                        }
+
+                        $isWin = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
+                        $gsBin = $isWin ? 'gswin64c' : 'gs';
                         $tempDowngradedPath = tempnam(sys_get_temp_dir(), 'gs_down') . '.pdf';
-                        
-                        $cmd = escapeshellcmd($gsBin) . " -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dNOPAUSE -dQUIET -dBATCH -sOutputFile=" . escapeshellarg($tempDowngradedPath) . " " . escapeshellarg($tempUploadedPath) . " 2>&1";
+
+                        $gsCmd = escapeshellcmd($gsBin) . " -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dNOPAUSE -dQUIET -dBATCH -dSAFER -sOutputFile=" . escapeshellarg($tempDowngradedPath) . " " . escapeshellarg($tempUploadedPath) . " 2>&1";
+                        $cmd = $isWin ? $gsCmd : ("timeout 15 " . $gsCmd);
                         exec($cmd, $output, $returnVar);
                         
                         if ($returnVar === 0 && file_exists($tempDowngradedPath) && filesize($tempDowngradedPath) > 0) {
@@ -3857,7 +3868,8 @@ class PerizinanController extends Controller
                 return redirect()->back()->with('warning', 'Something Went Wrong!');
             }
         }
-        dd('DONE');
+        alert()->success('Success', 'Generate laporan selesai.');
+        return redirect()->route('admin.main.perizinan.index');
     }
 
     public function StoreReport(Request $request, $id)

@@ -379,8 +379,8 @@ class ManagementController extends Controller
                 'line' => $e->getLine(),
             ]);
             if ($isAjax)
-                return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
-            alert()->error('Terjadi kesalahan: ' . $e->getMessage(), 'Opps!');
+                return response()->json(['success' => false, 'message' => 'Terjadi kesalahan saat menyimpan data. Silakan coba lagi.'], 500);
+            alert()->error('Terjadi kesalahan saat menyimpan data. Silakan coba lagi.', 'Opps!');
             return $this->redirectToManagementCluster($request)->with('warning', 'Something Went Wrong!');
         }
 
