@@ -210,6 +210,17 @@ Route::prefix('admin')->group(function () {
             Route::get('/download/{id}', 'Dinkes\Main\PerformanceController@download')->name('admin.main.performance.download');
             Route::get('/preview/{id}', 'Dinkes\Main\PerformanceController@preview')->name('admin.main.performance.preview');
             Route::patch('/validation/{id}', 'Dinkes\Main\PerformanceController@validation')->name('admin.main.performance.validation');
+            Route::get('/validation/{id}', function ($id) {
+                try {
+                    $perfId = \Illuminate\Support\Facades\Crypt::decryptString($id);
+                    $perf = \App\Dinkes\Performance::find($perfId);
+                    if ($perf && $perf->sa_id) {
+                        return redirect()->route('admin.main.performance.index', \Illuminate\Support\Facades\Crypt::encryptString($perf->sa_id));
+                    }
+                } catch (\Throwable $e) {
+                }
+                return redirect()->route('admin.main.assessment.index');
+            });
             Route::get('/export/{id}', 'Dinkes\Main\PerformanceController@export')->name('admin.main.performance.export');
             Route::post('/non-active', 'Dinkes\Main\PerformanceController@nonActive')->name('admin.main.performance.non_active');
         });
@@ -222,6 +233,17 @@ Route::prefix('admin')->group(function () {
             Route::get('/download/{id}', 'Dinkes\Main\ManagementController@download')->name('admin.main.management.download');
             Route::get('/preview/{id}', 'Dinkes\Main\ManagementController@preview')->name('admin.main.management.preview');
             Route::patch('/validation/{id}', 'Dinkes\Main\ManagementController@validation')->name('admin.main.management.validation');
+            Route::get('/validation/{id}', function ($id) {
+                try {
+                    $mgmtId = \Illuminate\Support\Facades\Crypt::decryptString($id);
+                    $mgmt = \App\Dinkes\Management::find($mgmtId);
+                    if ($mgmt && $mgmt->sa_id) {
+                        return redirect()->route('admin.main.management.index', \Illuminate\Support\Facades\Crypt::encryptString($mgmt->sa_id));
+                    }
+                } catch (\Throwable $e) {
+                }
+                return redirect()->route('admin.main.assessment.index');
+            });
             Route::get('/export/{id}', 'Dinkes\Main\ManagementController@export')->name('admin.main.management.export');
             Route::post('/non-active', 'Dinkes\Main\ManagementController@nonActive')->name('admin.main.management.non_active');
         });
